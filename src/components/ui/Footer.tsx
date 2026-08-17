@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Pacifico } from "next/font/google";
 import { Instagram, Facebook, MessageCircle } from "lucide-react";
+import { openCookieConsent } from "@/components/CookieConsent";
 
 // Font import
 const pacifico = Pacifico({ subsets: ["latin"], weight: "400" });
@@ -162,7 +163,7 @@ const Footer = () => (
       {/* Bottom row */}
       <div className="w-full flex flex-col md:flex-row items-center justify-between text-xs px-2 gap-2">
         <span className="text-center md:text-left">
-          Swediana AB © 2025. All rights reserved
+          Swediana AB © 2026. All rights reserved
         </span>
         <span className="flex items-center gap-4">
           <Link
@@ -171,6 +172,13 @@ const Footer = () => (
           >
             Integritetspolicy
           </Link>
+          <button
+            type="button"
+            onClick={openCookieConsent}
+            className="hover:text-[#00ada1] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007a7b] rounded"
+          >
+            Cookie-inställningar
+          </button>
           <span className="text-black/50">Powered by Drifa</span>
         </span>
       </div>

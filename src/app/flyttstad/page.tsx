@@ -11,6 +11,7 @@ import CleaningSummaryCard from "@/components/CleaningSummaryCard";
 import { useCleaningStore } from "@/stores/cleaningStore";
 import { initialCleaningSchema } from "../schema/schema";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { pushDataLayer } from "@/lib/analytics";
 
 const CleaningPage = () => {
   const {
@@ -71,6 +72,7 @@ const CleaningPage = () => {
     // }
 
     // All valid - proceed
+    pushDataLayer({ event: "booking_start", service: "Flyttstäd" });
     setIsLoading(true);
     try {
       setSize(sz);
@@ -107,7 +109,7 @@ const CleaningPage = () => {
               ref={sizeRef}
               defaultValue={size || ""}
               type="number"
-              placeholder="Storlek (m³)"
+              placeholder="Storlek (m²)"
               className={`w-full h-10 sm:h-11 text-sm sm:text-base ${
                 errors.size ? "border-red-500" : ""
               }`}

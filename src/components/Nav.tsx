@@ -34,6 +34,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
+import { pushDataLayer } from "@/lib/analytics";
 
 // Service items with icons
 const services = [
@@ -253,6 +254,7 @@ const MobileNav = () => {
               <a 
                 href="tel:+46108085625" 
                 className="text-teal-300 hover:text-teal-200 font-medium text-sm transition-colors"
+                onClick={() => pushDataLayer({ event: "click_phone", location: "nav_mobile" })}
               >
                 Ring oss: 10-808 5625
               </a>
@@ -427,7 +429,10 @@ const Nav = () => {
               className="text-white hover:bg-white/10 font-medium"
               asChild
             >
-              <a href="tel:+46108085625">
+              <a 
+                href="tel:+46108085625"
+                onClick={() => pushDataLayer({ event: "click_phone", location: "nav_desktop" })}
+              >
                 <Phone className="mr-2 h-4 w-4" />
                 Ring Oss
               </a>

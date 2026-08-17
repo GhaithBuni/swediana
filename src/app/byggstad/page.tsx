@@ -12,6 +12,7 @@ import ByggSummaryCard from "@/components/byggSummaryCard";
 import { useCleaningStore } from "@/stores/byggStore";
 import { initialCleaningSchema } from "../schema/schema";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { pushDataLayer } from "@/lib/analytics";
 
 const Page = () => {
   const {
@@ -72,6 +73,7 @@ const Page = () => {
     }
 
     // All valid - proceed
+    pushDataLayer({ event: "booking_start", service: "Byggstäd" });
     setIsLoading(true);
     try {
       setSize(sz);
@@ -110,7 +112,7 @@ const Page = () => {
               ref={sizeRef}
               defaultValue={size || ""}
               type="number"
-              placeholder="Storlek (m³)"
+              placeholder="Storlek (m²)"
               className={`w-full h-10 sm:h-11 text-sm sm:text-base ${
                 errors.size ? "border-red-500" : ""
               }`}

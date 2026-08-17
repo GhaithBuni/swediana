@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useCleaningStore } from "@/stores/byggStore";
 import { ByggDetailsSchema } from "@/app/schema/schema";
+import { pushDataLayer } from "@/lib/analytics";
 import { useRouter } from "next/navigation";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -223,6 +224,13 @@ export default function BookingDetailsBygg() {
 
               const bookingId = res?.data?.bookingNumber;
 
+              // Primary conversion: only fires after confirmed backend success.
+              pushDataLayer({
+                event: "booking_complete",
+                service: "Byggstäd",
+                booking_id: String(bookingId),
+              });
+
               const qs = new URLSearchParams({
                 order: String(bookingId),
                 service: "Byggstäd",
@@ -236,7 +244,7 @@ export default function BookingDetailsBygg() {
               setSelected(undefined);
               resetCleaning();
 
-              router.replace(`/thanks?${qs}`);
+              router.replace(`/bokning-tack?${qs}`);
             } catch (err: any) {
               setStatus({
                 type: "error",

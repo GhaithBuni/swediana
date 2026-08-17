@@ -5,6 +5,7 @@ import Nav from "../components/Nav";
 import Footer from "@/components/ui/Footer";
 import { Toaster } from "sonner";
 import Script from "next/script";
+import CookieConsent from "@/components/CookieConsent";
 
 export const metadata: Metadata = {
   title: {
@@ -76,6 +77,32 @@ export default function RootLayout({
     <html lang="sv" className="h-full">
       <head>
         <meta name="apple-mobile-web-app-title" content="Swediana" />
+
+        {/* Google Consent Mode defaults — must run before GTM bootstrap */}
+        <Script id="consent-default" strategy="afterInteractive">
+          {`
+            (function() {
+              window.dataLayer = window.dataLayer || [];
+              function gtag(){dataLayer.push(arguments);}
+              var consent = {};
+              try {
+                var raw = window.localStorage.getItem('swediana-consent');
+                if (raw) consent = JSON.parse(raw);
+              } catch (e) {
+                consent = {};
+              }
+              var adGranted = consent.advertising === true ? 'granted' : 'denied';
+              var analyticsGranted = consent.analytics === true ? 'granted' : 'denied';
+              gtag('consent', 'default', {
+                ad_storage: adGranted,
+                ad_user_data: adGranted,
+                ad_personalization: adGranted,
+                analytics_storage: analyticsGranted
+              });
+            })();
+          `}
+        </Script>
+
         {/* Google Tag Manager script */}
         <Script id="gtm-script" strategy="afterInteractive">
           {`
@@ -120,6 +147,7 @@ export default function RootLayout({
         <main className="flex-1">{children}</main>
         <Footer />
         <Toaster position="top-right" />
+        <CookieConsent />
       </body>
     </html>
   );

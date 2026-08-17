@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { useCleaningStore } from "@/stores/cleaningStore";
 import { bookingDetailsSchema } from "@/app/schema/schema";
+import { pushDataLayer } from "@/lib/analytics";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
 import {
@@ -241,6 +242,13 @@ export default function BookingDetailsCleaning() {
 
               const bookingId = res?.data?.bookingNumber;
 
+              // Primary conversion: only fires after confirmed backend success.
+              pushDataLayer({
+                event: "booking_complete",
+                service: "Flyttstäd",
+                booking_id: String(bookingId ?? ""),
+              });
+
               const qs = new URLSearchParams({
                 order: String(bookingId ?? ""),
                 service: "Flyttstäd",
@@ -254,7 +262,7 @@ export default function BookingDetailsCleaning() {
               setSelected(undefined);
               resetCleaning();
 
-              router.replace(`/thanks?${qs}`);
+              router.replace(`/bokning-tack?${qs}`);
             } catch (err: any) {
               setStatus({
                 type: "error",

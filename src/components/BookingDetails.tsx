@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useBookingStore } from "@/stores/bookingStore";
 import { bookingDetailsSchema } from "../app/schema/schema";
+import { pushDataLayer } from "@/lib/analytics";
 import { useRouter } from "next/navigation";
 import {
   Popover,
@@ -237,6 +238,13 @@ export default function BookingDetails() {
 
               console.log(res);
 
+              // Primary conversion: only fires after confirmed backend success.
+              pushDataLayer({
+                event: "booking_complete",
+                service: "Flytthjälp",
+                booking_id: String(bookingId),
+              });
+
               // Build query string for the Thanks page
               const qs = new URLSearchParams({
                 order: String(bookingId),
@@ -250,7 +258,7 @@ export default function BookingDetails() {
 
               form.reset();
               resetBooking();
-              router.replace(`/thanks?${qs}`);
+              router.replace(`/bokning-tack?${qs}`);
             } catch (err: any) {
               setStatus({
                 type: "error",

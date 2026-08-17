@@ -27,6 +27,8 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useContactStore } from "@/stores/contactStore";
+import { pushDataLayer } from "@/lib/analytics";
+
 export default function Page() {
   type KontaktFormValues = z.infer<typeof kontaktSchema>;
   const { isSubmitting, submitContact } = useContactStore();
@@ -46,13 +48,8 @@ const onSubmit = async (data: KontaktFormValues) => {
     await submitContact(data);
 
     // Trigger till Google Tag Manager
-    if (typeof window !== "undefined") {
-      window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({
-        event: "contact_form_submit",
-        form_name: "kontakt",
-      });
-    }
+    pushDataLayer({ event: "contact_form_submit", form_name: "kontakt" });
+    pushDataLayer({ event: "generate_lead", form_name: "kontakt" });
 
     form.reset();
   } catch (error) {
@@ -257,6 +254,7 @@ const onSubmit = async (data: KontaktFormValues) => {
                             <a
                               href="tel:+46108085625"
                               className="text-white hover:text-[#0c8a84] transition-colors duration-200"
+                              onClick={() => pushDataLayer({ event: "click_phone", location: "kontakt_page" })}
                             >
                               +46 10 808 56 25
                             </a>
