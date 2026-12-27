@@ -117,7 +117,7 @@ export default function FlytthjalpUppsalaPage() {
               { icon: "📦", title: "Antal rum & volym" },
               { icon: "📍", title: "Avstånd" },
               { icon: "🏋️", title: "Bärhjälp (trappor/hiss, långt bäravstånd)" },
-              { icon: "📋", title: "Packning/uppackning" },
+              { icon: "🧹", title: "Flyttstädning" },
               { icon: "🔧", title: "Tilläggstjänster (t.ex. montering)" }
             ].map((item, idx) => (
               <div 
@@ -186,7 +186,7 @@ export default function FlytthjalpUppsalaPage() {
               <div className="space-y-6 mb-8">
                 <p className="text-lg text-gray-700 leading-relaxed">
                   Flytthjälp räknas som hushållsnära tjänst, vilket betyder att du kan använda RUT-avdrag 
-                  på arbetstiden (bärhjälp, packning, uppackning).
+                  på arbetstiden (bärhjälp och transport).
                 </p>
                 
                 <p className="text-lg text-gray-700 leading-relaxed">
@@ -232,9 +232,9 @@ export default function FlytthjalpUppsalaPage() {
                 <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#007a7b] to-[#006566] flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
                   <span className="text-3xl">📦</span>
                 </div>
-                <h3 className="text-2xl font-black text-gray-900">Packhjälp</h3>
+                <h3 className="text-2xl font-black text-gray-900">Flyttstädning</h3>
               </div>
-              <p className="text-lg text-gray-700">proffsig packning av ömtåligt och värdefullt</p>
+              <p className="text-lg text-gray-700">komplett flyttstädning med 14 dagars besiktningsgaranti</p>
             </div>
             
             {/* Service 3 */}
