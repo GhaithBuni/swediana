@@ -67,23 +67,6 @@ export default function ExtraServices({
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
         {/* Moving extras */}
         <div>
-          <p className="mb-3 text-foreground">Behöver du hjälp att packa?</p>
-          <YesNoPills
-            value={value.packa ?? null}
-            onChange={(v) => setField("packa", v)}
-          />
-        </div>
-        <div>
-          <p className="mb-3 text-foreground">
-            Behöver du hjälp att packa (Bara Kök)?
-          </p>
-          <YesNoPills
-            value={value.packaKitchen ?? null}
-            onChange={(v) => setField("packaKitchen", v)}
-          />
-        </div>
-
-        <div>
           <p className="mb-3 text-foreground">
             Behöver du hjälp att Montera/Nedmontera?
           </p>

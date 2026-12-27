@@ -30,9 +30,9 @@ const items: Item[] = [
     title: "Flytthjälp",
     icon: "/flytthjalp.png",
     body:
-      "Behöver du hjälp med flytten? Vår pålitliga flytthjälp gör det enkelt att byta boende utan stress. Vi hjälper med packning, transport och städning så att du kan fokusera på ditt nya hem.",
+      "Behöver du hjälp med flytten? Vår pålitliga flytthjälp gör det enkelt att byta boende utan stress. Vi hjälper med bärhjälp, transport och städning så att du kan fokusera på ditt nya hem.",
     href: "/flytthjalpinfo",
-    features: ["Packning & transport", "Möbel montering", "Försäkrad"],
+    features: ["Bärhjälp & transport", "Möbel montering", "Försäkrad"],
     popular: true,
   },
   {
