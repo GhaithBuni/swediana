@@ -112,7 +112,7 @@ export default function Page() {
       {/* Pris */}
       <section className="px-4 sm:px-6 lg:px-8 pb-4 text-center">
         <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#007a7b]">
-          Företagsstädning: 400 kr/timme
+          Företagsstädning: 400 kr/timme exkl. moms
         </p>
         <p className="mt-2 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
           Fast timpris utan dolda avgifter. Ring{" "}
