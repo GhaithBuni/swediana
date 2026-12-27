@@ -22,9 +22,9 @@ export const metadata: Metadata = {
 };
 
 const prices = [
-  { size: "Upp till 60 kvm", perKvm: "35 kr/kvm", example: "50 kvm = 1 750 kr" },
-  { size: "61–120 kvm", perKvm: "30 kr/kvm", example: "80 kvm = 2 400 kr" },
-  { size: "Över 120 kvm", perKvm: "28 kr/kvm", example: "150 kvm = 4 200 kr" },
+  { size: "De första 60 kvm", perKvm: "35 kr/kvm", example: "60 kvm = 2 100 kr" },
+  { size: "Därefter upp till 120 kvm", perKvm: "30 kr/kvm", example: "80 kvm = 2 700 kr" },
+  { size: "Däröver (över 120 kvm)", perKvm: "28 kr/kvm", example: "150 kvm = 4 740 kr" },
 ];
 
 const included = [
@@ -39,7 +39,7 @@ const included = [
 const faqs = [
   {
     q: "Vad kostar flyttstädning i Uppsala?",
-    a: "Priset efter RUT-avdrag är 35 kr/kvm upp till 60 kvm, 30 kr/kvm för 61–120 kvm och 28 kr/kvm över 120 kvm. Minimipriset är 1 750 kr efter RUT.",
+    a: "Priset efter RUT-avdrag räknas kumulativt: 35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm och 28 kr/kvm däröver. Minimipriset är 1 750 kr efter RUT. Exempel: 70 kvm = 2 400 kr och 150 kvm = 4 740 kr efter RUT.",
   },
   {
     q: "Ingår fönsterputs?",
@@ -113,8 +113,10 @@ export default function FlyttstadningUppsalaPage() {
           Pris för flyttstädning efter RUT
         </h2>
         <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-3xl">
-          Fast pris baserat på bostadens yta. RUT-avdraget är redan avdraget i
-          priserna nedan.
+          Fast pris baserat på bostadens yta. Priset räknas kumulativt:
+          35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm
+          och 28 kr/kvm däröver. RUT-avdraget är redan avdraget i priserna
+          nedan.
         </p>
         <div className="mt-8 overflow-x-auto">
           <table className="min-w-full border border-gray-300 text-left text-sm sm:text-base">
@@ -137,7 +139,8 @@ export default function FlyttstadningUppsalaPage() {
           </table>
         </div>
         <p className="mt-4 text-sm sm:text-base">
-          Minimipris 1 750 kr efter RUT.
+          Minimipris 1 750 kr efter RUT (till exempel 50 kvm = 1 750 kr).
+          Exempel: 70 kvm = 2 400 kr, 120 kvm = 3 900 kr efter RUT.
         </p>
       </section>
 
