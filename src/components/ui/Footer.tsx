@@ -57,8 +57,13 @@ const Footer = () => (
           <h4 className="text-2xl font-semibold mb-2">Våra tjänster</h4>
           <ul className="space-y-2">
             <li>
-              <Link href="/flyttstad" className="hover:text-[#00ada1]">
-                Flyttstäd
+              <Link href="/flyttstadning-uppsala" className="hover:text-[#00ada1]">
+                Flyttstädning Uppsala
+              </Link>
+            </li>
+            <li>
+              <Link href="/flyttstadning-stockholm" className="hover:text-[#00ada1]">
+                Flyttstädning Stockholm
               </Link>
             </li>
             <li>
