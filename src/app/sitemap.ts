@@ -9,6 +9,8 @@ const routes = [
   "",
   "/flyttstadning-uppsala",
   "/flyttstadning-stockholm",
+  "/flyttstadning-knivsta",
+  "/uppsalaflytt",
   "/flytthjalpinfo",
   "/byggstadinfo",
   "/foretagstad",
@@ -16,6 +18,7 @@ const routes = [
   "/omOss",
   "/faq",
   "/kontakt",
+  "/offert",
   "/integritetspolicy",
 ];
 

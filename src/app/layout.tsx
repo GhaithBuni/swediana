@@ -7,14 +7,17 @@ import { Toaster } from "sonner";
 import Script from "next/script";
 import CookieConsent from "@/components/CookieConsent";
 import AnalyticsEvents from "@/components/AnalyticsEvents";
+import MobileStickyBar from "@/components/MobileStickyBar";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.swediana.se"),
   title: {
-    default: "Swediana - Flytthjälp, Städning & Bygg i Uppsala",
+    default: "Flyttstädning, flytthjälp & städning i Uppsala och Knivsta | Swediana",
     template: "%s | Swediana",
   },
   description:
-    "Swediana erbjuder professionell flytthjälp, flyttstäd, byggstäd och företagsstädning i Uppsala.",
+    "Swediana AB: flyttstädning från 1 750 kr efter RUT med 14 dagars besiktningsgaranti, flytthjälp, byggstäd och företagsstädning i Uppsala, Knivsta och Stockholm.",
+  alternates: { canonical: "https://www.swediana.se" },
   keywords: [
     "Swediana",
     "flytthjälp Uppsala",
@@ -46,9 +49,9 @@ export const metadata: Metadata = {
     locale: "sv_SE",
     url: "https://www.swediana.se",
     siteName: "Swediana",
-    title: "Swediana - Flytthjälp, Städning & Bygg i Uppsala",
+    title: "Flyttstädning, flytthjälp & städning i Uppsala och Knivsta | Swediana",
     description:
-      "Professionell flytthjälp, flyttstäd, byggstäd och företagsstädning i Uppsala.",
+      "Flyttstädning från 1 750 kr efter RUT. Fast pris för komplett flyttstädning enligt checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti. Uppsala, Knivsta och Stockholm.",
     images: [
       {
         url: "/og_image.png",
@@ -60,7 +63,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Swediana - Flytthjälp, Städning & Bygg i Uppsala",
+    title: "Flyttstädning, flytthjälp & städning i Uppsala och Knivsta | Swediana",
     description:
       "Professionell flytthjälp, flyttstäd, byggstäd och företagsstädning i Uppsala.",
     images: ["/og_image.png"],
@@ -81,7 +84,10 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "CleaningService",
+              "@id": "https://www.swediana.se/#business",
               name: "Swediana AB",
+              logo: "https://www.swediana.se/logo.svg",
+              image: "https://www.swediana.se/og_image.png",
               url: "https://www.swediana.se",
               telephone: "+46108085625",
               email: "info@swediana.se",
@@ -94,6 +100,7 @@ export default function RootLayout({
               },
               areaServed: [
                 { "@type": "City", name: "Uppsala" },
+                { "@type": "City", name: "Knivsta" },
                 { "@type": "City", name: "Stockholm" },
               ],
               sameAs: [
@@ -106,8 +113,11 @@ export default function RootLayout({
         />
 
 
-        {/* Google Consent Mode defaults — must run before GTM bootstrap */}
-        <Script id="consent-default" strategy="afterInteractive">
+        {/* Google Consent Mode defaults — beforeInteractive so the
+            defaults are set before GTM/gtag.js can fire any tag.
+            All four keys default to denied unless a stored choice
+            grants them (CookieConsent updates on choice). */}
+        <Script id="consent-default" strategy="beforeInteractive">
           {`
             (function() {
               window.dataLayer = window.dataLayer || [];
@@ -125,7 +135,8 @@ export default function RootLayout({
                 ad_storage: adGranted,
                 ad_user_data: adGranted,
                 ad_personalization: adGranted,
-                analytics_storage: analyticsGranted
+                analytics_storage: analyticsGranted,
+                wait_for_update: 500
               });
             })();
           `}
@@ -174,6 +185,7 @@ export default function RootLayout({
         <Nav />
         <main className="flex-1">{children}</main>
         <Footer />
+        <MobileStickyBar />
         <Toaster position="top-right" />
         <CookieConsent />
         {/* Global tel:/mailto: click tracking -> GA4 phone_click/email_click */}

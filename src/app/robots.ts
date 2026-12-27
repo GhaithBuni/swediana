@@ -5,7 +5,8 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: "*",
       allow: "/",
-      disallow: ["/boka-flyttstadning", "/bokning-tack", "/thanks", "/demo"],
+      // Booking and thank-you pages carry meta noindex; they must stay
+      // crawlable or Google never sees the noindex. Do not disallow them.
     },
     sitemap: "https://www.swediana.se/sitemap.xml",
   };
