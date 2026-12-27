@@ -2,14 +2,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import PriceCalculator from "@/components/PriceCalculator";
+import {
+  BreadcrumbSchema,
+  FaqSchema,
+  ServiceSchema,
+} from "@/components/SeoSchema";
 
 export const metadata: Metadata = {
   title: "Flyttstädning Uppsala – fast pris från 1 750 kr efter RUT",
   description:
-    "Flyttstädning i Uppsala med fast pris efter RUT, allt ingår inklusive fönsterputs, tvättmaskin och torktumlare. 14 dagars besiktningsgaranti. Ring 010-808 56 25.",
-  alternates: {
-    canonical: "https://www.swediana.se/flyttstadning-uppsala",
-  },
+    "Flyttstädning i Uppsala med fast pris efter RUT, komplett enligt checklista, fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti. Ring 010-808 56 25.",
+  alternates: { canonical: "https://www.swediana.se/flyttstadning-uppsala" },
   openGraph: {
     type: "website",
     locale: "sv_SE",
@@ -17,7 +20,7 @@ export const metadata: Metadata = {
     siteName: "Swediana",
     title: "Flyttstädning Uppsala – fast pris från 1 750 kr efter RUT | Swediana",
     description:
-      "Allt ingår, fönsterputs inkluderat och 14 dagars besiktningsgaranti. Fast pris efter RUT i Uppsala och Stockholm.",
+      "Fast pris för komplett flyttstädning enligt checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti. Fast pris efter RUT i Uppsala och Stockholm.",
   },
 };
 
@@ -27,96 +30,94 @@ const prices = [
   { size: "Däröver (över 120 kvm)", perKvm: "28 kr/kvm", example: "150 kvm = 4 740 kr" },
 ];
 
+const trustItems = ["ISO 9001", "ISO 14001", "ID06 på all personal", "F-skatt", "Ansvarsförsäkring"];
+
+const checklist = [
+  { room: "Kök", items: ["Spis, ugn och fläkt rengörs", "Kyl och frys rengörs in- och utvändigt", "Skåp och lådor rengörs in- och utvändigt", "Diskbänk, kakel och arbetsytor torkas av", "Golv dammsugs och våttorkas"] },
+  { room: "Badrum", items: ["Dusch och badkar rengörs", "Toalett och handfat rengörs", "Speglar och badrumsglas putsas", "Kakel och fogar rengörs", "Golv dammsugs och våttorkas"] },
+  { room: "Sovrum", items: ["Golv dammsugs och våttorkas", "Garderober rengörs in- och utvändigt", "Lister, dörrar och handtag torkas av", "Fönsterbrädor torkas av"] },
+  { room: "Vardagsrum", items: ["Golv dammsugs och våttorkas", "Lister, dörrar och handtag torkas av", "Fönsterbrädor torkas av", "Element torkas av"] },
+  { room: "Hall", items: ["Golv dammsugs och våttorkas", "Garderober rengörs in- och utvändigt", "Lister, dörrar och handtag torkas av"] },
+  { room: "Fönster", items: ["Fönsterputs ingår i priset", "Fönster putsas in- och utvändigt", "Karmar och bågar torkas av"] },
+  { room: "Vitvaror", items: ["Tvättmaskin och torktumlare rengörs", "Kyl och frys rengörs in- och utvändigt", "Ugn och spis rengörs", "Diskmaskin rengörs in- och utvändigt"] },
+];
+
 const included = [
   "Fönsterputs ingår i priset",
   "Tvättmaskin och torktumlare rengörs",
   "Badrumsglas och speglar putsas",
   "Kök, badrum och alla rum städas noggrant",
   "Städmaterial och utrustning ingår",
-  "Inga dolda tillägg – extra avgift endast om bostaden är mycket smutsig",
+  "Eventuella tillägg godkänns alltid av dig i förväg",
 ];
 
 const faqs = [
-  {
-    q: "Vad kostar flyttstädning i Uppsala?",
-    a: "Priset efter RUT-avdrag räknas kumulativt: 35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm och 28 kr/kvm däröver. Minimipriset är 1 750 kr efter RUT. Exempel: 70 kvm = 2 400 kr och 150 kvm = 4 740 kr efter RUT.",
-  },
-  {
-    q: "Ingår fönsterputs?",
-    a: "Ja, fönsterputs ingår i priset för flyttstädning.",
-  },
-  {
-    q: "Vad innebär besiktningsgarantin?",
-    a: "Garantin gäller i 14 dagar. Om besiktningen får anmärkningar på städningen kommer vi tillbaka och åtgärdar dem utan extra kostnad.",
-  },
-  {
-    q: "Hur betalar jag?",
-    a: "Du betalar mot faktura efter utfört arbete, med RUT-avdraget redan avdraget om du har RUT-utrymme kvar.",
-  },
-  {
-    q: "Kan jag avboka?",
-    a: "Ja, avbokning 24 timmar innan är inget problem.",
-  },
-  {
-    q: "Vilka områden städar ni i?",
-    a: "Vi arbetar i Uppsala och Stockholm, alla tider inklusive helger. Vi talar svenska, engelska, arabiska och turkiska.",
-  },
+  { q: "Vad kostar flyttstädning i Uppsala?", a: "Priset efter RUT-avdrag räknas kumulativt: 35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm och 28 kr/kvm däröver. Minimipriset är 1 750 kr efter RUT. Exempel: 70 kvm = 2 400 kr och 150 kvm = 4 740 kr efter RUT." },
+  { q: "Vad ingår – och vad kostar extra?", a: "Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår. Tillval som persienner, extra badrum/toalett och inglasad duschhörna, liksom städning av balkong, förråd eller garage, ingår inte i grundpriset. Eventuella tillägg godkänns alltid av dig i förväg – du får aldrig en extra avgift du inte godkänt." },
+  { q: "Ingår fönsterputs?", a: "Ja, fönsterputs ingår i priset för flyttstädning." },
+  { q: "Vad innebär besiktningsgarantin?", a: "Garantin gäller i 14 dagar. Om besiktningen får anmärkningar på städningen kommer vi tillbaka och åtgärdar dem utan extra kostnad." },
+  { q: "Hur gör jag om besiktningen får anmärkningar?", a: "Kontakta oss inom 14 dagar efter städtillfället, via telefon 010-808 56 25 eller e-post info@swediana.se, och beskriv anmärkningarna. Skicka gärna besiktningsprotokollet om du har ett. Vi bokar då en omstädning och åtgärdar anmärkningarna utan extra kostnad." },
+  { q: "Hur betalar jag?", a: "Du betalar mot faktura efter utfört arbete. Priserna visas efter RUT-avdrag och förutsätter att du har RUT-utrymme kvar och uppfyller Skatteverkets villkor – vi ansöker om avdraget åt dig. Saknar du RUT-utrymme betalar du priset före RUT-avdrag." },
+  { q: "Kan jag avboka?", a: "Ja, avbokning 24 timmar innan är inget problem." },
+  { q: "Vilka områden städar ni i?", a: "Vi arbetar i Uppsala och Stockholm, alla tider inklusive helger. Vi talar svenska, engelska, arabiska och turkiska." },
 ];
+
+function TrustLine({ className = "" }: { className?: string }) {
+  return (
+    <p className={className}>
+      {trustItems.join(" · ")} ·{" "}
+      <a href="https://www.reco.se/swediana-ab" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
+        4,3/5 på Reco (38 omdömen)
+      </a>
+    </p>
+  );
+}
 
 export default function FlyttstadningUppsalaPage() {
   return (
     <div className="overflow-x-hidden">
+      <ServiceSchema
+        name="Flyttstädning i Uppsala"
+        description="Flyttstädning i Uppsala med fast pris efter RUT. Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti."
+        path="/flyttstadning-uppsala"
+        areaServed={["Uppsala"]}
+        priceFromSek={1750}
+        priceNote="Minimipris efter RUT-avdrag; 70 kvm = 2 400 kr efter RUT."
+      />
+      <FaqSchema faqs={faqs} />
+      <BreadcrumbSchema
+        items={[{ name: "Flyttstädning Uppsala", path: "/flyttstadning-uppsala" }]}
+      />
       <section className="bg-gradient-to-br from-[#007a7b] to-teal-600 text-white">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-24 sm:py-32">
           <h1 className="text-3xl sm:text-5xl font-bold leading-tight max-w-3xl">
-            Flyttstädning i Uppsala – fast pris, allt ingår
+            Flyttstädning i Uppsala – fast pris enligt checklista
           </h1>
           <p className="mt-6 text-base sm:text-xl max-w-3xl leading-relaxed">
-            Från 1 750 kr efter RUT. Fönsterputs, tvättmaskin, torktumlare och
-            badrumsglas ingår – inga dolda tillägg. 14 dagars
-            besiktningsgaranti.
+            Fast pris från 1 750 kr efter RUT. Fast pris för komplett
+            flyttstädning enligt vår checklista. Fönsterputs och städmaterial
+            ingår, inklusive tvättmaskin, torktumlare och badrumsglas.
+            Eventuella tillägg godkänns alltid av dig i förväg. 14 dagars
+            besiktningsgaranti och betala efter utfört arbete.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
-            <Link
-              href="/boka-flyttstadning"
-              className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition"
-            >
-              Begär gratis offert
-            </Link>
-            <a
-              href="tel:+46108085625"
-              className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-8 py-4 font-bold shadow-lg hover:scale-105 transition"
-            >
-              Ring 010-808 56 25
-            </a>
+            <a href="#pris" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Räkna ut ditt pris</a>
+            <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Ring 010-808 56 25</a>
           </div>
-          <p className="mt-6 text-sm sm:text-base text-teal-50">
-            ISO 9001 och ISO 14001 · ID06 på all personal · Uppsala och Stockholm ·
-            <a
-              href="https://www.reco.se/swediana-ab"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold underline underline-offset-4 hover:text-[#28ebde]"
-            >
-              4,3/5 på Reco (38 omdömen)
-            </a>
-          </p>
+          <TrustLine className="mt-6 text-sm sm:text-base text-teal-50" />
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14">
+      <section id="pris" className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14 scroll-mt-24">
         <PriceCalculator city="Uppsala" />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
-        <h2 className="text-2xl sm:text-4xl font-bold">
-          Pris för flyttstädning efter RUT
-        </h2>
+        <h2 className="text-2xl sm:text-4xl font-bold">Pris för flyttstädning efter RUT</h2>
         <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-3xl">
-          Fast pris baserat på bostadens yta. Priset räknas kumulativt:
-          35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm
-          och 28 kr/kvm däröver. RUT-avdraget är redan avdraget i priserna
-          nedan.
+          Fast pris baserat på bostadens yta. Priset räknas kumulativt: 35 kr/kvm för de första
+          60 kvm, därefter 30 kr/kvm upp till 120 kvm och 28 kr/kvm däröver. RUT-avdraget är
+          redan avdraget i priserna nedan, och du betalar mot faktura efter utfört arbete.
         </p>
         <div className="mt-8 overflow-x-auto">
           <table className="min-w-full border border-gray-300 text-left text-sm sm:text-base">
@@ -139,46 +140,65 @@ export default function FlyttstadningUppsalaPage() {
           </table>
         </div>
         <p className="mt-4 text-sm sm:text-base">
-          Minimipris 1 750 kr efter RUT (till exempel 50 kvm = 1 750 kr).
-          Exempel: 70 kvm = 2 400 kr, 120 kvm = 3 900 kr efter RUT.
+          Minimipris 1 750 kr efter RUT (till exempel 50 kvm = 1 750 kr). Exempel: 70 kvm =
+          2 400 kr, 80 kvm = 2 700 kr, 120 kvm = 3 900 kr efter RUT.
         </p>
       </section>
 
       <section className="bg-[#e6f7f5]">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
           <h2 className="text-2xl sm:text-4xl font-bold">
-            Allt ingår i vår flyttstädning
+            Detta ingår i vår flyttstädning
           </h2>
           <ul className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4 text-base sm:text-lg">
             {included.map((item) => (
               <li key={item} className="flex gap-3">
-                <span aria-hidden className="text-teal-700 font-bold">
-                  ✓
-                </span>
+                <span aria-hidden className="text-teal-700 font-bold">✓</span>
                 <span>{item}</span>
               </li>
             ))}
           </ul>
-          <div className="mt-10 rounded-2xl bg-white p-6 sm:p-8 shadow">
-            <h3 className="text-xl sm:text-2xl font-bold">
-              14 dagars besiktningsgaranti
-            </h3>
-            <p className="mt-3 text-base sm:text-lg leading-relaxed">
-              Om besiktningen får anmärkningar på städningen kommer vi tillbaka
-              och åtgärdar dem utan extra kostnad. Kontakta oss inom 14 dagar
-              efter städtillfället.
-            </p>
+
+          <h3 className="mt-12 text-xl sm:text-3xl font-bold">Checklista – så städar vi varje rum</h3>
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {checklist.map((group) => (
+              <div key={group.room} className="rounded-2xl bg-white p-6 shadow">
+                <h4 className="text-lg font-bold text-teal-800">{group.room}</h4>
+                <ul className="mt-4 space-y-2 text-sm sm:text-base">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-2">
+                      <span aria-hidden className="text-teal-700 font-bold">✓</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
+
+          <div className="mt-10 rounded-2xl bg-white p-6 sm:p-8 shadow">
+            <h3 className="text-xl sm:text-2xl font-bold">14 dagars besiktningsgaranti – så fungerar reklamationen</h3>
+            <ol className="mt-4 list-decimal space-y-3 pl-6 text-base sm:text-lg leading-relaxed">
+              <li>
+                Kontakta oss inom 14 dagar efter städtillfället om besiktningen får anmärkningar
+                på städningen – ring{" "}
+                <a href="tel:+46108085625" className="font-semibold text-teal-700 underline underline-offset-4">010-808 56 25</a>{" "}
+                eller mejla info@swediana.se.
+              </li>
+              <li>Beskriv anmärkningarna och skicka gärna besiktningsprotokollet om du har ett.</li>
+              <li>Vi bokar en omstädning och kommer tillbaka och åtgärdar anmärkningarna utan extra kostnad.</li>
+            </ol>
+          </div>
+
+          <TrustLine className="mt-8 text-center text-sm sm:text-base font-semibold" />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
-        <h2 className="text-2xl sm:text-4xl font-bold">
-          Möt teamet bakom Swediana
-        </h2>
+        <h2 className="text-2xl sm:text-4xl font-bold">Möt teamet bakom Swediana</h2>
         <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-3xl">
-          Vi är ett lokalt team som arbetar i Uppsala och Stockholm, alla tider
-          inklusive helger. Vi talar svenska, engelska, arabiska och turkiska.
+          Vi är ett lokalt team som arbetar i Uppsala och Stockholm, alla tider inklusive helger.
+          Vi talar svenska, engelska, arabiska och turkiska.
         </p>
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
           <figure>
@@ -188,6 +208,7 @@ export default function FlyttstadningUppsalaPage() {
               width={900}
               height={1200}
               loading="lazy"
+              sizes="(min-width: 640px) 50vw, 100vw"
               className="w-full h-80 object-cover object-top rounded-2xl shadow"
             />
             <figcaption className="mt-3 text-sm sm:text-base text-gray-600">
@@ -201,6 +222,7 @@ export default function FlyttstadningUppsalaPage() {
               width={900}
               height={1200}
               loading="lazy"
+              sizes="(min-width: 640px) 50vw, 100vw"
               className="w-full h-80 object-cover rounded-2xl shadow"
             />
             <figcaption className="mt-3 text-sm sm:text-base text-gray-600">
@@ -215,28 +237,26 @@ export default function FlyttstadningUppsalaPage() {
         <h2 className="text-2xl sm:text-4xl font-bold">Vanliga frågor</h2>
         <div className="mt-8 space-y-4">
           {faqs.map((faq) => (
-            <details
-              key={faq.q}
-              className="rounded-xl border border-gray-200 p-5"
-            >
+            <details key={faq.q} className="rounded-xl border border-gray-200 p-5">
               <summary className="font-semibold cursor-pointer">{faq.q}</summary>
               <p className="mt-3 leading-relaxed">{faq.a}</p>
             </details>
           ))}
         </div>
-        <div className="mt-12 flex flex-col sm:flex-row gap-4">
-          <Link
-            href="/boka-flyttstadning"
-            className="inline-flex items-center justify-center rounded-full bg-[#007a7b] text-white px-8 py-4 font-bold shadow-lg hover:scale-105 transition"
-          >
-            Begär gratis offert
-          </Link>
-          <a
-            href="tel:+46108085625"
-            className="inline-flex items-center justify-center rounded-full border-2 border-[#007a7b] text-teal-700 px-8 py-4 font-bold hover:scale-105 transition"
-          >
-            Ring 010-808 56 25
-          </a>
+      </section>
+
+      <section className="bg-gradient-to-br from-[#007a7b] to-teal-600 text-white">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14 text-center">
+          <h2 className="text-2xl sm:text-4xl font-bold">Boka din flyttstädning i Uppsala</h2>
+          <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+            Fast pris från 1 750 kr efter RUT, fönsterputs ingår och 14 dagars
+            besiktningsgaranti. Betala efter utfört arbete.
+          </p>
+          <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
+            <Link href="/boka-flyttstadning" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Boka direkt</Link>
+            <Link href="/kontakt" className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Få gratis offert</Link>
+            <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full border-2 border-white px-8 py-4 font-bold hover:scale-105 transition">Ring 010-808 56 25</a>
+          </div>
         </div>
       </section>
     </div>
