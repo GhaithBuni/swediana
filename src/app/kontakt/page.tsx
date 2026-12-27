@@ -1,12 +1,7 @@
 // app/kontakt/page.tsx
 "use client";
 
-declare global {
-  interface Window {
-    dataLayer: Array<Record<string, unknown>>;
-  }
-}
-
+import { useState } from "react";
 import Image from "next/image";
 import { Instagram, Facebook, Music2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -27,11 +22,13 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { useContactStore } from "@/stores/contactStore";
-import { pushDataLayer } from "@/lib/analytics";
+import { newIdempotencyKey, trackEventOnce } from "@/lib/analytics";
+import { useRef } from "react";
 
 export default function Page() {
   type KontaktFormValues = z.infer<typeof kontaktSchema>;
   const { isSubmitting, submitContact } = useContactStore();
+  const [status, setStatus] = useState<null | "success" | "error">(null);
   const form = useForm<KontaktFormValues>({
     resolver: zodResolver(kontaktSchema),
     defaultValues: {
@@ -43,17 +40,23 @@ export default function Page() {
     },
   });
 
+const leadKeyRef = useRef(newIdempotencyKey());
 const onSubmit = async (data: KontaktFormValues) => {
+  setStatus(null);
   try {
     await submitContact(data);
-
-    // Trigger till Google Tag Manager
-    pushDataLayer({ event: "contact_form_submit", form_name: "kontakt" });
-    pushDataLayer({ event: "generate_lead", form_name: "kontakt" });
-
+    // One generate_lead per successful submission (no PII, no legacy
+    // contact_form_submit / dataLayer duplicate).
+    trackEventOnce(`generate_lead_${leadKeyRef.current}`, "generate_lead", {
+      form_name: "kontakt",
+    });
+    leadKeyRef.current = newIdempotencyKey();
+    setStatus("success");
     form.reset();
-  } catch (error) {
-    console.error("Form submission error:", error);
+  } catch {
+    setStatus("error");
+    // Store shows a Swedish error toast with the phone number;
+    // entered data is preserved (no reset on failure).
   }
 };
   return (
@@ -94,10 +97,10 @@ const onSubmit = async (data: KontaktFormValues) => {
                 <div className="lg:col-span-2 p-8 md:p-12 bg-white">
                   <div className="mb-8">
                     <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mb-2">
-                      Kontakta Oss
+                      Kontakta oss
                     </h2>
                     <p className="text-slate-600">
-                      Fyll i formuläret nedan så hör vi av oss
+                      Fyll i formuläret nedan så hör vi av oss. Namn, telefon och tjänst är obligatoriska – e-post och meddelande är valfria.
                     </p>
                   </div>
 
@@ -133,12 +136,12 @@ const onSubmit = async (data: KontaktFormValues) => {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel className="text-slate-700 font-medium text-sm">
-                                E-post *
+                                E-post (valfritt)
                               </FormLabel>
                               <FormControl>
                                 <Input
                                   type="email"
-                                  placeholder="din@email.se"
+                                  placeholder="din@epost.se"
                                   className="h-11 bg-white border-slate-300 focus:border-[#0c8a84] focus:ring-[#0c8a84]"
                                   {...field}
                                 />
@@ -154,14 +157,21 @@ const onSubmit = async (data: KontaktFormValues) => {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel className="text-slate-700 font-medium text-sm">
-                                Ämne *
+                                Tjänst *
                               </FormLabel>
                               <FormControl>
-                                <Input
-                                  placeholder="Vad gäller det?"
-                                  className="h-11 bg-white border-slate-300 focus:border-[#0c8a84] focus:ring-[#0c8a84]"
+                                <select
+                                  className="flex h-11 w-full rounded-md border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#0c8a84] focus:outline-none focus:ring-1 focus:ring-[#0c8a84]"
                                   {...field}
-                                />
+                                >
+                                  <option value="">Välj tjänst</option>
+                                  <option value="Flyttstädning">Flyttstädning</option>
+                                  <option value="Flytthjälp">Flytthjälp</option>
+                                  <option value="Företagsstädning">Företagsstädning</option>
+                                  <option value="Byggstädning">Byggstädning</option>
+                                  <option value="Fönsterputs">Fönsterputs</option>
+                                  <option value="Annat">Annat</option>
+                                </select>
                               </FormControl>
                               <FormMessage />
                             </FormItem>
@@ -179,7 +189,7 @@ const onSubmit = async (data: KontaktFormValues) => {
                               <FormControl>
                                 <Input
                                   type="tel"
-                                  placeholder="+46 70 123 45 67"
+                                  placeholder="070-123 45 67"
                                   className="h-11 bg-white border-slate-300 focus:border-[#0c8a84] focus:ring-[#0c8a84]"
                                   {...field}
                                 />
@@ -196,7 +206,7 @@ const onSubmit = async (data: KontaktFormValues) => {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="text-slate-700 font-medium text-sm">
-                              Meddelande *
+                              Meddelande (valfritt)
                             </FormLabel>
                             <FormControl>
                               <Textarea
@@ -210,6 +220,25 @@ const onSubmit = async (data: KontaktFormValues) => {
                           </FormItem>
                         )}
                       />
+
+                      <div aria-live="polite">
+                        {status === "success" && (
+                          <p className="rounded-xl bg-teal-50 border border-teal-200 px-4 py-3 text-teal-900">
+                            Tack! Ditt meddelande har skickats. Vi återkommer
+                            så snart som möjligt.
+                          </p>
+                        )}
+                        {status === "error" && (
+                          <p className="rounded-xl bg-red-50 border border-red-200 px-4 py-3 text-red-900">
+                            Det gick inte att skicka meddelandet just nu.
+                            Försök igen, eller ring oss på{" "}
+                            <a href="tel:+46108085625" className="font-semibold underline underline-offset-2">
+                              010-808 56 25
+                            </a>{" "}
+                            så hjälper vi dig direkt.
+                          </p>
+                        )}
+                      </div>
 
                       <div className="pt-4">
                         <Button
@@ -241,7 +270,7 @@ const onSubmit = async (data: KontaktFormValues) => {
                         <p className="text-white font-medium leading-relaxed">
                           Emil Sjögrens väg 16A
                           <br />
-                          74143 Knivsta
+                          741 43 Knivsta
                         </p>
                       </div>
 
@@ -254,9 +283,8 @@ const onSubmit = async (data: KontaktFormValues) => {
                             <a
                               href="tel:+46108085625"
                               className="text-white hover:text-[#0c8a84] transition-colors duration-200"
-                              onClick={() => pushDataLayer({ event: "click_phone", location: "kontakt_page" })}
                             >
-                              +46 10 808 56 25
+                              010-808 56 25
                             </a>
                           </p>
                           <p className="font-medium">
