@@ -22,7 +22,7 @@ const items: Item[] = [
     icon: "/flyttstadning.png",
     body:
       "Vår flyttstädning gör din flytt enkel, smidig och stressfri. Vi lämnar bostaden skinande ren och redo för nästa boende, enligt mäklarnas och hyresvärdarnas krav.",
-    href: "/flyttstadinfo",
+    href: "/flyttstadning-uppsala",
     features: ["RUT-avdrag 50%", "Garanti godkänd", "Samma dag möjligt"],
     popular: true,
   },
@@ -156,7 +156,7 @@ export default function Services() {
         >
           Upptäck våra städtjänster som är anpassade för både privatpersoner och företag. 
           Vi erbjuder flyttstädning, flytthjälp, företagsstädning, byggstädning och fönsterputs 
-          i Stockholm, Uppsala och Västerås. Alltid med{" "}
+          i Stockholm och Uppsala. Alltid med{" "}
           <motion.span 
             animate={prefersReducedMotion ? {} : pulseAnimation}
             className="text-[#28ebde] font-semibold whitespace-nowrap inline-block"

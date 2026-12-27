@@ -45,10 +45,16 @@ const services = [
     description: "Professionell hjälp med er flytt"
   },
   {
-    href: "/flyttstadinfo",
-    label: "Flyttstädning",
+    href: "/flyttstadning-uppsala",
+    label: "Flyttstädning Uppsala",
     icon: Sparkles,
     description: "Totalstädning efter flytt"
+  },
+  {
+    href: "/flyttstadning-stockholm",
+    label: "Flyttstädning Stockholm",
+    icon: Sparkles,
+    description: "Totalstädning efter flytt i Stockholm"
   },
   {
     href: "/foretagstad",
