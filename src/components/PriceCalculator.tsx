@@ -4,20 +4,27 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 
 /**
- * Fast pris för flyttstädning efter RUT-avdrag:
- * - upp till 60 kvm: 35 kr/kvm
- * - 61–120 kvm:     30 kr/kvm
- * - över 120 kvm:   28 kr/kvm
- * - minimipris:     1 750 kr
+ * Fast pris för flyttstädning efter RUT-avdrag, kumulativ trappa:
+ * - de första 60 kvm:        35 kr/kvm
+ * - därefter upp till 120 kvm: 30 kr/kvm
+ * - däröver:                 28 kr/kvm
+ * - minimipris:              1 750 kr
+ * Exempel: 60 kvm = 2 100 kr, 70 kvm = 2 400 kr, 150 kvm = 4 740 kr.
  * Priset avrundas till närmaste 10 kr.
  */
 export function calculateFlyttstadningPrice(kvm: number): number {
-  const rate = kvm <= 60 ? 35 : kvm <= 120 ? 30 : 28;
-  return Math.max(1750, Math.round((kvm * rate) / 10) * 10);
+  const firstTier = Math.min(kvm, 60) * 35;
+  const secondTier = Math.min(Math.max(kvm - 60, 0), 60) * 30;
+  const thirdTier = Math.max(kvm - 120, 0) * 28;
+  const total = firstTier + secondTier + thirdTier;
+  return Math.max(1750, Math.round(total / 10) * 10);
 }
 
-function rateFor(kvm: number): number {
-  return kvm <= 60 ? 35 : kvm <= 120 ? 30 : 28;
+function tariffBreakdown(kvm: number): string {
+  if (kvm <= 60) return `${kvm} kvm × 35 kr/kvm efter RUT`;
+  if (kvm <= 120)
+    return `60 kvm × 35 kr + ${kvm - 60} kvm × 30 kr efter RUT`;
+  return `60 kvm × 35 kr + 60 kvm × 30 kr + ${kvm - 120} kvm × 28 kr efter RUT`;
 }
 
 function clampKvm(value: number): number {
@@ -139,10 +146,14 @@ export default function PriceCalculator({ city }: { city?: string }) {
           {priceFormatter.format(price)} kr
         </p>
         <p className="mt-2 text-sm sm:text-base">
-          {kvm} kvm × {rateFor(kvm)} kr/kvm efter RUT
-          {kvm * rateFor(kvm) < 1750
+          {tariffBreakdown(kvm)}
+          {calculateFlyttstadningPrice(kvm) <= 1750 && kvm * 35 < 1750
             ? " · Minimipris 1 750 kr gäller"
             : ""}
+        </p>
+        <p className="mt-1 text-xs text-gray-600 sm:text-sm">
+          35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm
+          och 28 kr/kvm däröver. Minimipris 1 750 kr efter RUT.
         </p>
         <ul className="mt-4 flex flex-col items-center justify-center gap-2 text-base font-semibold sm:flex-row sm:gap-6">
           <li>
