@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import BookingThanks from "@/components/BookingThanks";
+import ThankYouConversion from "@/components/ThankYouConversion";
 
 export const metadata: Metadata = {
   title: {
@@ -13,5 +15,13 @@ export const metadata: Metadata = {
 };
 
 export default function BokningTackPage() {
-  return <BookingThanks />;
+  return (
+    <>
+      {/* GA4 generate_lead, once per booking (see ThankYouConversion) */}
+      <Suspense fallback={null}>
+        <ThankYouConversion />
+      </Suspense>
+      <BookingThanks />
+    </>
+  );
 }
