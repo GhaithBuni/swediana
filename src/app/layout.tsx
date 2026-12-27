@@ -6,6 +6,7 @@ import Footer from "@/components/ui/Footer";
 import { Toaster } from "sonner";
 import Script from "next/script";
 import CookieConsent from "@/components/CookieConsent";
+import AnalyticsEvents from "@/components/AnalyticsEvents";
 
 export const metadata: Metadata = {
   title: {
@@ -175,6 +176,8 @@ export default function RootLayout({
         <Footer />
         <Toaster position="top-right" />
         <CookieConsent />
+        {/* Global tel:/mailto: click tracking -> GA4 phone_click/email_click */}
+        <AnalyticsEvents />
       </body>
     </html>
   );
