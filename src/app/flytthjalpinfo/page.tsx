@@ -84,7 +84,7 @@ export default function Page() {
             <p className="relative mt-4 sm:mt-6 text-sm sm:text-base lg:text-lg leading-relaxed">
               En av de vanligaste frågorna är: "Vad kostar flytthjälp?" Priset
               beror på omfattningen av din flytt (antal rum, volym, avstånd och
-              eventuella tilläggstjänster som packning). Vi arbetar alltid med
+              eventuella tilläggstjänster som montering). Vi arbetar alltid med
               tydliga offerter utan dolda kostnader, så du vet exakt vad det
               kostar att anlita flytthjälp i förväg.
             </p>
@@ -94,7 +94,7 @@ export default function Page() {
                 "Antal rum & volym",
                 "Avstånd",
                 "Bärhjälp",
-                "Packning/uppackning",
+                "Flyttstädning",
                 "Tilläggstjänster",
               ].map((chip) => (
                 <span
@@ -130,7 +130,7 @@ export default function Page() {
               </li>
               <li className="flex items-start gap-2 sm:gap-3">
                 <span className="mt-1 inline-block h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-white flex-shrink-0" />
-                <span>Avdraget gäller arbetstimmar (bärhjälp, packning, uppackning).</span>
+                <span>Avdraget gäller arbetstimmar (bärhjälp och transport).</span>
               </li>
               <li className="flex items-start gap-2 sm:gap-3">
                 <span className="mt-1 inline-block h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-white flex-shrink-0" />
@@ -296,9 +296,9 @@ export default function Page() {
                 </p>
 
                 <p className="mt-2 sm:mt-3 text-sm sm:text-base lg:text-lg leading-relaxed">
-                  <span className="font-semibold">Packhjälp:</span>{" "}
-                  Professionell packning av porslin, kläder och ömtåliga
-                  föremål.
+                  <span className="font-semibold">Flyttstädning:</span>{" "}
+                  Komplett flyttstädning med fönsterputs och 14 dagars
+                  besiktningsgaranti.
                 </p>
 
                 <p className="mt-2 sm:mt-3 text-sm sm:text-base lg:text-lg leading-relaxed">
