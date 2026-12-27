@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     siteName: "Swediana",
     title: "Flyttstädning Uppsala – fast pris från 1 750 kr efter RUT | Swediana",
     description:
-      "Allt ingår, fönsterputs inkluderat och 14 dagars besiktningsgaranti. Fast pris efter RUT i Uppsala, Stockholm och Västerås.",
+      "Allt ingår, fönsterputs inkluderat och 14 dagars besiktningsgaranti. Fast pris efter RUT i Uppsala och Stockholm.",
   },
 };
 
@@ -57,7 +57,7 @@ const faqs = [
   },
   {
     q: "Vilka områden städar ni i?",
-    a: "Vi arbetar i Uppsala, Stockholm och Västerås, alla tider inklusive helger. Vi talar svenska, engelska, arabiska och turkiska.",
+    a: "Vi arbetar i Uppsala och Stockholm, alla tider inklusive helger. Vi talar svenska, engelska, arabiska och turkiska.",
   },
 ];
 
@@ -89,8 +89,7 @@ export default function FlyttstadningUppsalaPage() {
             </a>
           </div>
           <p className="mt-6 text-sm sm:text-base text-teal-50">
-            ISO 9001 och ISO 14001 · ID06 på all personal · Uppsala, Stockholm
-            och Västerås
+            ISO 9001 och ISO 14001 · ID06 på all personal · Uppsala och Stockholm
           </p>
         </div>
       </section>
