@@ -72,7 +72,7 @@ export default function FlytthjalpUppsalaPage() {
             
             <div className="flex flex-wrap gap-4 items-center">
               <Link 
-                href="/flytthjalp"
+                href="/boka-flytthjalp"
                 className="group relative px-8 py-5 bg-[#95fff8] text-[#007a7b] font-black text-lg rounded-full overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-2xl shadow-xl"
               >
                 <span className="relative z-10 flex items-center gap-2">
@@ -84,7 +84,7 @@ export default function FlytthjalpUppsalaPage() {
               </Link>
               
               <Link
-                href="/flytthjalp"
+                href="/boka-flytthjalp"
                 className="px-8 py-5 bg-transparent text-white font-bold text-lg rounded-full border-2 border-white hover:bg-white hover:text-[#007a7b] transition-all duration-300"
               >
                 Boka flytthjälp
@@ -137,7 +137,7 @@ export default function FlytthjalpUppsalaPage() {
               Du får alltid en <strong className="text-[#95fff8]">gratis offert</strong> – så du vet exakt vad flytten kostar innan du bestämmer dig.
             </p>
             <Link
-              href="/flytthjalp"
+              href="/boka-flytthjalp"
               className="inline-block bg-[#95fff8] text-[#007a7b] font-black text-lg px-10 py-4 rounded-full hover:scale-105 transition-all duration-300 shadow-xl"
             >
               Få offert med RUT-pris
@@ -266,7 +266,7 @@ export default function FlytthjalpUppsalaPage() {
               💡 Boka flytthjälp + flyttstädning och få 15% rabatt på flyttstädningen.
             </p>
             <Link
-              href="/flytthjalp"
+              href="/boka-flytthjalp"
               className="inline-block bg-[#95fff8] text-[#007a7b] font-black text-lg px-10 py-4 rounded-full hover:scale-105 transition-all duration-300 shadow-xl"
             >
               Boka paket & spara 15%
@@ -333,7 +333,7 @@ export default function FlytthjalpUppsalaPage() {
           </p>
           
           <Link
-            href="/flytthjalp"
+            href="/boka-flytthjalp"
             className="inline-block bg-[#95fff8] text-[#007a7b] font-black text-xl px-12 py-5 rounded-full hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-[#95fff8]/50"
           >
             Begär offert – flytthjälp i Uppsala →
