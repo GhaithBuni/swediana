@@ -7,6 +7,16 @@ import SafetyGuarantee from "@/components/SafetyGuarantee";
 import { faqItemsFlytthjalp } from "../util/items";
 import FAQTilesCollapsing from "@/components/FAQTiles";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Flytthjälp i Uppsala & Stockholm – bärhjälp och transport",
+  description:
+    "Flytthjälp i Uppsala och Stockholm: bärhjälp, transport och flyttstädning med 14 dagars besiktningsgaranti. Ring 010-808 56 25 för fast pris.",
+  alternates: { canonical: "https://www.swediana.se/flytthjalpinfo" },
+};
+
+
 export default function Page() {
   const saftyTitle = "Vår trygghetsgaranti för flytthjälp";
   const subtitleSafty =
@@ -32,7 +42,7 @@ export default function Page() {
               Flytthjälp
             </h1>
             <Link
-              href="/flytthjalp"
+              href="/boka-flytthjalp"
               className="group mt-6 sm:mt-8 inline-flex items-center justify-center gap-2 sm:gap-3 bg-[#28ebde] text-gray-900 px-6 sm:px-8 lg:px-10 py-3 sm:py-4 rounded-full font-bold text-sm sm:text-base lg:text-lg hover:gap-3 sm:hover:gap-5 hover:px-8 sm:hover:px-10 lg:hover:px-12 transition-all duration-300 shadow-lg shadow-[#28ebde]/50 hover:shadow-xl hover:shadow-[#28ebde]/70 hover:scale-105 active:scale-95 touch-manipulation w-full sm:w-auto max-w-md sm:max-w-none"
             >
               <span className="hidden sm:inline">Boka nu tryggt!</span>
@@ -238,7 +248,7 @@ export default function Page() {
                     </p>
 
                     <Link
-                      href="/flytthjalp"
+                      href="/boka-flytthjalp"
                       className="mt-4 sm:mt-6 inline-block text-sm sm:text-base lg:text-lg font-semibold text-[#3f3f3f] underline underline-offset-4 hover:text-[#1e1e1e] transition"
                     >
                       Boka nu
@@ -438,3 +448,4 @@ export default function Page() {
     </div>
   );
 }
+
