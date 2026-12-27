@@ -25,8 +25,8 @@ export const bookingDetailsSchema = z.object({
     .max(100, "Namn kan inte vara längre än 100 tecken"),
   email: z
     .string()
-    .min(1, "Email är obligatoriskt")
-    .email("Ogiltig emailadress"),
+    .min(1, "E-post är obligatoriskt")
+    .email("Ogiltig e-postadress"),
   phone: z
     .string()
     .min(1, "Telefonnummer är obligatoriskt")
@@ -45,7 +45,7 @@ export const bookingDetailsSchema = z.object({
     .min(1, "Personnummer är obligatoriskt")
     .regex(/^\d{6}-?\d{4}$/, "Personnummer måste vara i formatet ÅÅMMDD-XXXX"),
   keys: z
-    .enum(["Jag ska lämna nycklarna til er", "Jag ska vara hemma"])
+    .enum(["Jag ska lämna nycklarna till er", "Jag ska vara hemma"])
     .optional()
     .or(z.literal("")),
 
@@ -65,8 +65,8 @@ export const ByggDetailsSchema = z.object({
     .max(100, "Namn kan inte vara längre än 100 tecken"),
   email: z
     .string()
-    .min(1, "Email är obligatoriskt")
-    .email("Ogiltig emailadress"),
+    .min(1, "E-post är obligatoriskt")
+    .email("Ogiltig e-postadress"),
   phone: z
     .string()
     .min(1, "Telefonnummer är obligatoriskt")
@@ -96,23 +96,23 @@ export const ByggDetailsSchema = z.object({
 });
 
 export const kontaktSchema = z.object({
+  // Required: name, phone and service. Optional: e-mail and message.
   name: z.string().min(2, "Namn måste vara minst 2 tecken"),
   email: z
-    .string()
-    .min(1, "Email är obligatoriskt")
-    .email("Ogiltig emailadress"),
+    .union([z.literal(""), z.string().email("Ogiltig e-postadress")])
+    .optional(),
   phone: z
     .string()
     .min(1, "Telefonnummer är obligatoriskt")
-    .regex(/^(\+46|0)?[1-9]\d{8,9}$/, "Ogiltigt telefonnummer"),
+    .regex(/^(\+46|0)?[1-9][\d\s-]{7,12}$/, "Ogiltigt telefonnummer"),
   subject: z
     .string()
-    .min(1, "Ämne är obligatoriskt")
-    .max(100, "Ämnet kan inte vara längre än 100 tecken"),
+    .min(1, "Välj en tjänst")
+    .max(100, "Tjänsten kan inte vara längre än 100 tecken"),
   message: z
     .string()
-    .min(1, "Meddelande är obligatoriskt")
-    .max(2000, "Meddelandet kan inte vara längre än 2000 tecken"),
+    .max(2000, "Meddelandet kan inte vara längre än 2000 tecken")
+    .optional(),
 });
 
 export const foretagstadSchema = z.object({
