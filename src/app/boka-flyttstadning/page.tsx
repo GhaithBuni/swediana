@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
@@ -20,6 +20,21 @@ const BokaFlyttstadningPage = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
   const [visible, setVisible] = useState(false);
+
+  // Prefill the area from the price calculator CTA
+  // (/boka-flyttstadning?kvm=70). Read window.location in an effect instead
+  // of useSearchParams, so this page needs no Suspense boundary at build.
+  useEffect(() => {
+    const param = new URLSearchParams(window.location.search).get("kvm");
+    const kvm = param ? Number(param) : NaN;
+    if (Number.isFinite(kvm) && kvm >= 1 && kvm <= 500) {
+      const value = Math.round(kvm);
+      if (sizeRef.current) sizeRef.current.value = String(value);
+      setSize(value);
+    }
+    // Run once on mount; setSize is stable in the zustand store.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onFetch = async () => {
     setErrors({});
