@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
-import { Suspense } from "react";
 import BookingThanks from "@/components/BookingThanks";
-import ThankYouConversion from "@/components/ThankYouConversion";
 
 export const metadata: Metadata = {
   title: {
@@ -12,16 +10,13 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://www.swediana.se/bokning-tack",
   },
+  robots: { index: false, follow: false },
 };
 
 export default function BokningTackPage() {
-  return (
-    <>
-      {/* GA4 generate_lead, once per booking (see ThankYouConversion) */}
-      <Suspense fallback={null}>
-        <ThankYouConversion />
-      </Suspense>
-      <BookingThanks />
-    </>
-  );
+  // No query params are read here on purpose: the redirect from the
+  // booking forms carries no name/email/phone/date/order id (privacy),
+  // and booking_complete/generate_lead already fired in the form after
+  // confirmed backend success — reloading this page counts nothing.
+  return <BookingThanks />;
 }
