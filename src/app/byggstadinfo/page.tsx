@@ -4,6 +4,8 @@ import { faqItemsByggstad } from "../util/items";
 import FAQTilesCollapsing from "@/components/FAQTiles";
 
 import type { Metadata } from "next";
+import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/SeoSchema";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Byggstädning i Uppsala & Stockholm – ID06 och ISO",
@@ -16,17 +18,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <main className="overflow-x-hidden">
+      <ServiceSchema name="Byggstädning i Uppsala och Stockholm" description="Byggstädning i Uppsala och Stockholm av Swediana AB – ISO 9001/14001, ID06 och ansvarsförsäkring." path="/byggstadinfo" areaServed={["Uppsala", "Knivsta", "Stockholm"]} />
+      <FaqSchema faqs={faqItemsByggstad.map((f) => ({ q: f.question, a: f.answer }))} />
+      <BreadcrumbSchema items={[{ name: "Byggstädning", path: "/byggstadinfo" }]} />
       {/* Header Section */}
       <div className="relative flex items-center h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[100vh]">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('/foretag.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        ></div>
+        <Image src="/foretag.png" alt="Byggstädning i Uppsala och Stockholm" fill priority sizes="100vw" className="absolute inset-0 object-cover object-center" />
 
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
           <h1 className="text-white font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight max-w-7xl mx-auto">
@@ -436,7 +433,7 @@ export default function Page() {
                   d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
                 />
               </svg>
-              <span className="whitespace-nowrap">Ring Oss Nu</span>
+              <span className="whitespace-nowrap">Ring oss nu</span>
             </a>
           </div>
 
@@ -452,7 +449,7 @@ export default function Page() {
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 md:gap-12">
           {/* Left title */}
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-            Vanliga Frågor (FAQs)
+            Vanliga frågor
             <span className="block text-teal-700">Byggstädning</span>
           </h2>
 
