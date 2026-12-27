@@ -162,6 +162,7 @@ type CleaningState = {
   postByggCleaningBooking: (
     apiBase: string,
     customer: {
+      idempotencyKey?: string;
       name: string;
       email: string;
       phone?: string;
@@ -318,9 +319,9 @@ export const useCleaningStore = create<CleaningState>()(
             });
             return next;
           });
-        } catch (error: any) {
+        } catch {
           set({
-            discountError: error.message || "Något gick fel",
+            discountError: "Rabattkoden kunde inte kontrolleras just nu.",
             isValidatingDiscount: false,
           });
         }
@@ -351,12 +352,17 @@ export const useCleaningStore = create<CleaningState>()(
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ size: s.size }),
         });
-        const result = await res.json();
+        const result = await res.json().catch(() => null);
+        const cleaningPrice = Number(result?.data?.cleaningPrice);
+        // Never surface a 0 kr price (see cleaningStore).
+        if (!res.ok || !Number.isFinite(cleaningPrice) || cleaningPrice <= 0) {
+          throw new Error("price_unavailable");
+        }
 
         set((curr) => {
           const next = {
             ...curr,
-            basePrice: result?.data?.cleaningPrice ?? 0,
+            basePrice: cleaningPrice,
             extrasTable: result?.data?.extraServices ?? [],
           };
           next.priceDetails = computePriceDetails({
@@ -377,7 +383,6 @@ export const useCleaningStore = create<CleaningState>()(
           body: JSON.stringify({ phone, service: "Byggstädning" }),
         });
         if (!res.ok) {
-          console.log(phone);
           const json = await res.json().catch(() => ({}));
           const msg =
             json?.message || json?.error || res.statusText || "Request failed";
@@ -416,13 +421,22 @@ export const useCleaningStore = create<CleaningState>()(
           // Include discount code if applied
           discountCode: s.appliedDiscount?.code || undefined,
 
+          // Same key across retries of one attempt; backend should
+          // dedupe on it (not yet implemented server-side).
+          idempotencyKey: customer.idempotencyKey,
+
           // snapshot
           priceDetails: s.priceDetails,
         };
 
         const res = await fetch(`${apiBase}/bygg`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(customer.idempotencyKey
+              ? { "Idempotency-Key": customer.idempotencyKey }
+              : {}),
+          },
           body: JSON.stringify(body),
         });
 

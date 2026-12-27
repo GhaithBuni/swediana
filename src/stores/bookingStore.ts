@@ -229,11 +229,12 @@ type BookingState = {
   postBooking: (
     apiBase: string,
     customer: {
+      idempotencyKey?: string;
       name: string;
       email: string;
       phone?: string;
       pnr?: string;
-      keys?: "Jag ska lämna nycklarna til er" | "Jag ska vara hemma";
+      keys?: "Jag ska lämna nycklarna till er" | "Jag ska vara hemma";
       message?: string;
       addressStreet: string;
       date?: string;
@@ -452,9 +453,9 @@ export const useBookingStore = create<BookingState>()(
             });
             return next;
           });
-        } catch (error: any) {
+        } catch {
           set({
-            discountError: error.message || "Något gick fel",
+            discountError: "Rabattkoden kunde inte kontrolleras just nu.",
             isValidatingDiscount: false,
           });
         }
@@ -494,13 +495,20 @@ export const useBookingStore = create<BookingState>()(
           }),
         });
 
-        const result = await res.json().catch(() => ({} as any));
+        const result = await res.json().catch(() => null);
+        const movingPrice = Number(result?.data?.movingPrice);
+        // Never surface a 0 kr price: HTTP errors, non-JSON bodies
+        // (backend down/suspended) and missing/zero prices all throw
+        // so the page can show the callback fallback instead.
+        if (!res.ok || !Number.isFinite(movingPrice) || movingPrice <= 0) {
+          throw new Error("price_unavailable");
+        }
         set((curr) => {
           const next = {
             ...curr,
-            movingPrice: result?.data?.movingPrice ?? 0,
+            movingPrice,
             extraService: result?.data?.extraServices ?? [],
-            cleaningPrice: result?.data?.cleaningPrice ?? 0,
+            cleaningPrice: Number(result?.data?.cleaningPrice) || 0,
             cleaningService: result?.data?.extraServicesCleaning ?? [],
           };
           next.priceDetails = computePriceDetails({
@@ -523,7 +531,6 @@ export const useBookingStore = create<BookingState>()(
           body: JSON.stringify({ phone, service: "Flytthjälp" }),
         });
         if (!res.ok) {
-          console.log(phone);
           const json = await res.json().catch(() => ({}));
           const msg =
             json?.message || json?.error || res.statusText || "Request failed";
@@ -572,13 +579,22 @@ export const useBookingStore = create<BookingState>()(
           // Include discount code if applied
           discountCode: s.appliedDiscount?.code || undefined,
 
+          // Same key across retries of one attempt; backend should
+          // dedupe on it (not yet implemented server-side).
+          idempotencyKey: customer.idempotencyKey,
+
           // Price snapshot
           priceDetails: s.priceDetails,
         };
 
         const res = await fetch(`${apiBase}/moving`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(customer.idempotencyKey
+              ? { "Idempotency-Key": customer.idempotencyKey }
+              : {}),
+          },
           body: JSON.stringify(body),
         });
 
@@ -586,7 +602,6 @@ export const useBookingStore = create<BookingState>()(
         if (!res.ok) {
           const msg =
             json?.message || json?.error || res.statusText || "Request failed";
-          console.log(customer.moveType);
           throw new Error(msg);
         }
         return json;

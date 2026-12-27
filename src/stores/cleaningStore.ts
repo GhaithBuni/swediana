@@ -3,6 +3,7 @@
 
 import { create } from "zustand";
 import { devtools } from "zustand/middleware";
+import { calculateFlyttstadningPrice } from "@/components/PriceCalculator";
 
 type YesNo = "JA" | "NEJ";
 type HomeType = "lagenhet" | "Hus" | "forrad" | "kontor";
@@ -72,7 +73,7 @@ function computePriceDetails(args: {
   };
 
   const lines: PriceDetails["lines"] = [
-    { key: "base", label: "Flyttstäd", amount: baseAmount },
+    { key: "base", label: "Flyttstädning (efter RUT)", amount: baseAmount },
   ];
   let extrasSum = 0;
 
@@ -154,11 +155,12 @@ type CleaningState = {
   postCleaningBooking: (
     apiBase: string,
     customer: {
+      idempotencyKey?: string;
       name: string;
       email: string;
       phone?: string;
       personalNumber?: string;
-      keys?: "Jag ska lämna nycklarna til er" | "Jag ska vara hemma";
+      keys?: "Jag ska lämna nycklarna till er" | "Jag ska vara hemma";
       message?: string;
       date: string;
       addressStreet: string;
@@ -311,9 +313,9 @@ export const useCleaningStore = create<CleaningState>()(
             });
             return next;
           });
-        } catch (error: any) {
+        } catch {
           set({
-            discountError: error.message || "Något gick fel",
+            discountError: "Rabattkoden kunde inte kontrolleras just nu.",
             isValidatingDiscount: false,
           });
         }
@@ -344,12 +346,24 @@ export const useCleaningStore = create<CleaningState>()(
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ size: s.size }),
         });
-        const result = await res.json();
+        const result = await res.json().catch(() => null);
+        const cleaningPrice = Number(result?.data?.cleaningPrice);
+        // Never surface a 0 kr price: HTTP errors, non-JSON bodies
+        // (backend down/suspended) and missing/zero prices all throw
+        // so the page can show the callback fallback instead.
+        if (!res.ok || !Number.isFinite(cleaningPrice) || cleaningPrice <= 0) {
+          throw new Error("price_unavailable");
+        }
 
         set((curr) => {
           const next = {
             ...curr,
-            basePrice: result?.data?.cleaningPrice ?? 0,
+            // Grundpriset räknas alltid med samma kumulativa trappa som
+            // priskalkylatorn (min 1 750 kr efter RUT; 35/30/28 kr/kvm),
+            // så att priset i bokningen aldrig avviker från priset kunden
+            // såg i kalkylatorn – även om backendens prisdata är gammal.
+            // Tilläggspriserna hämtas fortfarande från backend.
+            basePrice: calculateFlyttstadningPrice(curr.size),
             extrasTable: result?.data?.extraServices ?? [],
           };
           next.priceDetails = computePriceDetails({
@@ -370,7 +384,6 @@ export const useCleaningStore = create<CleaningState>()(
           body: JSON.stringify({ phone, service: "Flyttstädning" }),
         });
         if (!res.ok) {
-          console.log(phone);
           const json = await res.json().catch(() => ({}));
           const msg =
             json?.message || json?.error || res.statusText || "Request failed";
@@ -406,12 +419,21 @@ export const useCleaningStore = create<CleaningState>()(
           // Include discount code if applied
           discountCode: s.appliedDiscount?.code || undefined,
 
+          // Same key across retries of one attempt; backend should
+          // dedupe on it (not yet implemented server-side).
+          idempotencyKey: customer.idempotencyKey,
+
           priceDetails: s.priceDetails,
         };
 
         const res = await fetch(`${apiBase}/cleaning`, {
           method: "POST",
-          headers: { "Content-Type": "application/json" },
+          headers: {
+            "Content-Type": "application/json",
+            ...(customer.idempotencyKey
+              ? { "Idempotency-Key": customer.idempotencyKey }
+              : {}),
+          },
           body: JSON.stringify(body),
         });
 
@@ -419,7 +441,6 @@ export const useCleaningStore = create<CleaningState>()(
         if (!res.ok) {
           const msg =
             json?.message || json?.error || res.statusText || "Request failed";
-          console.log(customer.cleanType);
           throw new Error(msg);
         }
         return json;

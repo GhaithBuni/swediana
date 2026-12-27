@@ -20,10 +20,11 @@ interface ForetagstadState {
 }
 const api = process.env.NEXT_PUBLIC_API_KEY || "http://localhost:4000";
 
-export const useForetagstadStore = create<ForetagstadState>((set) => ({
+export const useForetagstadStore = create<ForetagstadState>((set, get) => ({
   isSubmitting: false,
 
   submitForetagstad: async (data: ForetagstadFormData) => {
+    if (get().isSubmitting) return; // duplicate-submit guard
     set({ isSubmitting: true });
 
     try {
@@ -43,9 +44,9 @@ export const useForetagstadStore = create<ForetagstadState>((set) => ({
         description: "Vi återkommer till dig så snart som möjligt.",
       });
     } catch (error) {
-      console.error("Error submitting företagsstädning:", error);
-      toast.error("Något gick fel", {
-        description: "Försök igen senare.",
+      toast.error("Förfrågan kunde inte skickas just nu", {
+        description:
+          "Försök igen, eller ring oss på 010-808 56 25 så hjälper vi dig direkt.",
       });
       throw error;
     } finally {

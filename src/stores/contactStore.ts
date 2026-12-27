@@ -4,10 +4,10 @@ import { toast } from "sonner";
 
 interface ContactFormData {
   name: string;
-  email: string;
+  email?: string;
   phone: string;
   subject: string;
-  message: string;
+  message?: string;
 }
 
 interface ContactState {
@@ -17,16 +17,18 @@ interface ContactState {
   fetchContacts: () => Promise<void>;
 }
 
-export const useContactStore = create<ContactState>((set) => ({
+export const useContactStore = create<ContactState>((set, get) => ({
   isSubmitting: false,
   contacts: [],
 
   submitContact: async (data: ContactFormData) => {
+    // Duplicate-submit guard (double click / Enter spam).
+    if (get().isSubmitting) return;
     set({ isSubmitting: true });
 
     try {
-      // Get JWT token from localStorage or your auth store
-      const token = localStorage.getItem("token"); // Adjust based on your auth implementation
+      // POST /contact/submit is a public endpoint (no JWT in backend);
+      // do not send an Authorization header from the public site.
 
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_API_KEY}/contact/submit`,
@@ -34,9 +36,8 @@ export const useContactStore = create<ContactState>((set) => ({
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify(data),
+          body: JSON.stringify({ ...data, email: data.email ?? "", message: data.message ?? "" }),
         }
       );
 
@@ -46,15 +47,15 @@ export const useContactStore = create<ContactState>((set) => ({
 
       const result = await response.json();
 
-      toast.success("Meddelande skickat!", {
-        description: "Vi återkommer till dig så snart som möjligt.",
+      toast.success("Tack! Meddelandet har skickats.", {
+        description: "Vi återkommer så snart som möjligt.",
       });
 
       return result;
     } catch (error) {
-      console.error("Error submitting contact:", error);
-      toast.error("Något gick fel", {
-        description: "Försök igen senare.",
+      toast.error("Meddelandet kunde inte skickas just nu", {
+        description:
+          "Försök igen, eller ring oss på 010-808 56 25 så hjälper vi dig direkt.",
       });
       throw error;
     } finally {
@@ -83,7 +84,6 @@ export const useContactStore = create<ContactState>((set) => ({
       const contacts = await response.json();
       set({ contacts });
     } catch (error) {
-      console.error("Error fetching contacts:", error);
       toast.error("Kunde inte hämta kontakter");
     }
   },
