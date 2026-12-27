@@ -13,7 +13,7 @@ type FaqItem = { q: string; a: string };
 const faqs: FaqItem[] = [
   {
     q: "Vad ingår i er flytthjälp?",
-    a: "Vi hjälper med packning, bärhjälp, transport, montering/demontering samt återvinning enligt överenskommelse.",
+    a: "Vi hjälper med bärhjälp, transport, montering/demontering samt återvinning enligt överenskommelse. Packning av kartonger ingår inte.",
   },
   {
     q: "Tar ni extra betalt för förrådsflytt?",
