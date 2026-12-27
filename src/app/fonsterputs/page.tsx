@@ -4,6 +4,8 @@ import { faqItemsFonsterPuts } from "../util/items";
 import FAQTilesCollapsing from "@/components/FAQTiles";
 
 import type { Metadata } from "next";
+import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/SeoSchema";
+import Image from "next/image";
 
 export const metadata: Metadata = {
   title: "Fönsterputs i Uppsala & Stockholm – ingår i flyttstädning",
@@ -16,17 +18,12 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <div className="overflow-x-hidden">
+      <ServiceSchema name="Fönsterputs i Uppsala och Stockholm" description="Fönsterputs i Uppsala och Stockholm av Swediana AB – ISO 9001/14001, ID06 och ansvarsförsäkring." path="/fonsterputs" areaServed={["Uppsala", "Knivsta", "Stockholm"]} />
+      <FaqSchema faqs={faqItemsFonsterPuts.map((f) => ({ q: f.question, a: f.answer }))} />
+      <BreadcrumbSchema items={[{ name: "Fönsterputs", path: "/fonsterputs" }]} />
       {/* Header Section */}
       <div className="relative flex items-center h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[100vh]">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('/Nouveau.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        ></div>
+        <Image src="/Nouveau.png" alt="Fönsterputs i Uppsala och Stockholm" fill priority sizes="100vw" className="absolute inset-0 object-cover object-center" />
 
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
           <h1 className="text-white font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight max-w-7xl mx-auto">
@@ -248,7 +245,7 @@ export default function Page() {
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 md:gap-12">
           {/* Left title */}
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-            Vanliga Frågor (FAQs)
+            Vanliga frågor
             <span className="block text-teal-700">Fönsterputs</span>
           </h2>
 
