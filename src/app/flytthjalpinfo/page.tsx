@@ -149,7 +149,7 @@ export default function Page() {
             </div>
 
             <Link
-              href="/flyttstad"
+              href="/boka-flyttstadning"
               className="group relative mt-6 sm:mt-8 inline-flex items-center justify-center gap-2 sm:gap-3 bg-transparent border-2 border-white text-white px-6 sm:px-8 lg:px-10 py-3 sm:py-4 rounded-full font-bold text-sm sm:text-base lg:text-lg hover:bg-white hover:text-[#007a7b] hover:gap-3 sm:hover:gap-5 hover:px-8 sm:hover:px-10 lg:hover:px-12 transition-all duration-300 shadow-lg hover:shadow-xl active:scale-95 touch-manipulation w-full sm:w-auto"
             >
               <span className="whitespace-nowrap">Be om offert med RUT-pris</span>
