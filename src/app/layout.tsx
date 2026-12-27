@@ -74,6 +74,36 @@ export default function RootLayout({
     <html lang="sv" className="h-full">
       <head>
         <meta name="apple-mobile-web-app-title" content="Swediana" />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "CleaningService",
+              name: "Swediana AB",
+              url: "https://www.swediana.se",
+              telephone: "+46108085625",
+              email: "info@swediana.se",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress: "Emil Sjögrens väg 16A",
+                postalCode: "741 43",
+                addressLocality: "Knivsta",
+                addressCountry: "SE",
+              },
+              areaServed: [
+                { "@type": "City", name: "Uppsala" },
+                { "@type": "City", name: "Stockholm" },
+              ],
+              sameAs: [
+                "https://www.facebook.com/swediana",
+                "https://www.instagram.com/swediana",
+                "https://www.tiktok.com/@swediana",
+              ],
+            }),
+          }}
+        />
+
 
         {/* Google Consent Mode defaults — must run before GTM bootstrap */}
         <Script id="consent-default" strategy="afterInteractive">

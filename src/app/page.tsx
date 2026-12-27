@@ -116,6 +116,14 @@ export default function Home() {
         </h2>
       </div>
 
+      {/* Trust block */}
+      <section className="bg-[#007a7b] text-white py-4 px-4">
+        <p className="max-w-5xl mx-auto text-center text-sm sm:text-base md:text-lg font-semibold leading-relaxed">
+          ISO 9001 &amp; ISO 14001 · ID06 · F-skatt · Ansvarsförsäkring ·
+          Omdömen på Reco
+        </p>
+      </section>
+
       {/* Tjänster Section - med ID för scroll */}
       <section id="tjanster" className="scroll-mt-20">
         <Tjanster />

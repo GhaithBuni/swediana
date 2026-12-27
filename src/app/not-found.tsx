@@ -97,7 +97,7 @@ export default function NotFound() {
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
             <Link
-              href="/flytthjalp"
+              href="/flytthjalpinfo"
               className="text-sm text-gray-600 hover:text-gray-900 hover:underline transition-colors"
             >
               Flytthjälp
@@ -109,7 +109,7 @@ export default function NotFound() {
               Flyttstäd
             </Link>
             <Link
-              href="/byggstad"
+              href="/byggstadinfo"
               className="text-sm text-gray-600 hover:text-gray-900 hover:underline transition-colors"
             >
               Byggstäd
