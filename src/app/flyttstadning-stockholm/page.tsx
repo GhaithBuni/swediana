@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import PriceCalculator from "@/components/PriceCalculator";
 
 export const metadata: Metadata = {
   title: "Flyttstädning Stockholm – fast pris från 1 750 kr efter RUT",
@@ -89,9 +91,21 @@ export default function FlyttstadningStockholmPage() {
             </a>
           </div>
           <p className="mt-6 text-sm sm:text-base text-teal-50">
-            ISO 9001 och ISO 14001 · ID06 på all personal · Stockholm och Uppsala
+            ISO 9001 och ISO 14001 · ID06 på all personal · Stockholm och Uppsala ·
+            <a
+              href="https://www.reco.se/swediana-ab"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold underline underline-offset-4 hover:text-[#28ebde]"
+            >
+              4,3/5 på Reco (38 omdömen)
+            </a>
           </p>
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 pt-14">
+        <PriceCalculator city="Stockholm" />
       </section>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
@@ -152,6 +166,45 @@ export default function FlyttstadningStockholmPage() {
               efter städtillfället.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
+        <h2 className="text-2xl sm:text-4xl font-bold">
+          Möt teamet bakom Swediana
+        </h2>
+        <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-3xl">
+          Vi är ett lokalt team som arbetar i Stockholm och Uppsala, alla tider
+          inklusive helger. Vi talar svenska, engelska, arabiska och turkiska.
+        </p>
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <figure>
+            <Image
+              src="/images/team.jpg"
+              alt="Swedianas team i företagets kläder"
+              width={900}
+              height={1200}
+              loading="lazy"
+              className="w-full h-80 object-cover object-top rounded-2xl shadow"
+            />
+            <figcaption className="mt-3 text-sm sm:text-base text-gray-600">
+              Swedianas team – samma personer som städar hemma hos dig.
+            </figcaption>
+          </figure>
+          <figure>
+            <Image
+              src="/images/flytbil.jpg"
+              alt="Swedianas flyttbil lastad med kartonger och möbler"
+              width={900}
+              height={1200}
+              loading="lazy"
+              className="w-full h-80 object-cover rounded-2xl shadow"
+            />
+            <figcaption className="mt-3 text-sm sm:text-base text-gray-600">
+              Vår flyttbil lastad inför en flytt – vi hjälper även till med
+              själva flytten.
+            </figcaption>
+          </figure>
         </div>
       </section>
 
