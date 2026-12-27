@@ -64,9 +64,6 @@ export const metadata: Metadata = {
       "Professionell flytthjälp, flyttstäd, byggstäd och företagsstädning i Uppsala.",
     images: ["/og_image.png"],
   },
-  alternates: {
-    canonical: "https://www.swediana.se",
-  },
   category: "services",
 };
 

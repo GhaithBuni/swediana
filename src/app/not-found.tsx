@@ -103,7 +103,7 @@ export default function NotFound() {
               Flytthjälp
             </Link>
             <Link
-              href="/flyttstad"
+              href="/boka-flyttstadning"
               className="text-sm text-gray-600 hover:text-gray-900 hover:underline transition-colors"
             >
               Flyttstäd

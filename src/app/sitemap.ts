@@ -8,6 +8,7 @@ const base = "https://www.swediana.se";
 const routes = [
   "",
   "/flyttstadning-uppsala",
+  "/flyttstadning-stockholm",
   "/flytthjalpinfo",
   "/byggstadinfo",
   "/foretagstad",
@@ -22,6 +23,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({
     url: `${base}${route}`,
     changeFrequency: route === "" ? "weekly" : "monthly",
-    priority: route === "" ? 1 : route === "/flyttstadning-uppsala" ? 0.9 : 0.7,
+    priority: route === "" ? 1 : route.startsWith("/flyttstadning-") ? 0.9 : 0.7,
   }));
 }
