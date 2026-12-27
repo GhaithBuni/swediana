@@ -1,10 +1,11 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Pacifico } from "next/font/google";
 import { Instagram, Facebook, MessageCircle } from "lucide-react";
 import { openCookieConsent } from "@/components/CookieConsent";
 
 // Font import
-const pacifico = Pacifico({ subsets: ["latin"], weight: "400" });
+const pacifico = Pacifico({ subsets: ["latin"], weight: "400", display: "swap" });
 
 const Footer = () => (
   <footer className="relative bg-[#e6f7f5] text-[#3f3f3f] overflow-hidden">
@@ -15,6 +16,7 @@ const Footer = () => (
       aria-hidden="true"
     >
       <img
+        loading="lazy"
         src="/footer_iluation.svg"
         alt=""
         className="w-full h-full object-cover"
@@ -46,7 +48,7 @@ const Footer = () => (
             </li>
             <li>
               <Link href="/kontakt" className="hover:text-[#00ada1]">
-                Kontakt oss
+                Kontakta oss
               </Link>
             </li>
           </ul>
@@ -67,13 +69,23 @@ const Footer = () => (
               </Link>
             </li>
             <li>
+              <Link href="/flyttstadning-knivsta" className="hover:text-[#00ada1]">
+                Flyttstädning Knivsta
+              </Link>
+            </li>
+            <li>
               <Link href="/flytthjalpinfo" className="hover:text-[#00ada1]">
                 Flytthjälp
               </Link>
             </li>
             <li>
+              <Link href="/byggstadinfo" className="hover:text-[#00ada1]">
+                Byggstädning
+              </Link>
+            </li>
+            <li>
               <Link href="/foretagstad" className="hover:text-[#00ada1]">
-                Företagsstäd
+                Företagsstädning
               </Link>
             </li>
             <li>
@@ -84,9 +96,9 @@ const Footer = () => (
           </ul>
         </div>
 
-        {/* Social media */}
+        {/* Sociala medier */}
         <div>
-          <h4 className="text-2xl font-semibold mb-2">Social media</h4>
+          <h4 className="text-2xl font-semibold mb-2">Sociala medier</h4>
           <div className="flex flex-col items-center gap-3 mt-3">
             <Link
               href="https://www.instagram.com/swediana/"
@@ -134,30 +146,50 @@ const Footer = () => (
       px-2
     "
         >
-          <img
+          <Image
             src="/stampel/1.png"
-            alt="stämpe 1"
-            className="h-10 sm:h-12 md:h-16 object-contain grayscale hover:grayscale-0 transition"
+            alt="Swediana AB – certifiering och kvalitetsstämpel 1"
+            width={160}
+            height={64}
+            loading="lazy"
+            sizes="160px"
+            className="h-10 sm:h-12 md:h-16 w-auto object-contain grayscale hover:grayscale-0 transition"
           />
-          <img
+          <Image
             src="/stampel/2.png"
-            alt="stämpe 2"
-            className="h-10 sm:h-12 md:h-16 object-contain grayscale hover:grayscale-0 transition"
+            alt="Swediana AB – certifiering och kvalitetsstämpel 2"
+            width={160}
+            height={64}
+            loading="lazy"
+            sizes="160px"
+            className="h-10 sm:h-12 md:h-16 w-auto object-contain grayscale hover:grayscale-0 transition"
           />
-          <img
+          <Image
             src="/stampel/3.png"
-            alt="stämpe 3"
-            className="h-10 sm:h-12 md:h-16 object-contain grayscale hover:grayscale-0 transition"
+            alt="Swediana AB – certifiering och kvalitetsstämpel 3"
+            width={160}
+            height={64}
+            loading="lazy"
+            sizes="160px"
+            className="h-10 sm:h-12 md:h-16 w-auto object-contain grayscale hover:grayscale-0 transition"
           />
-          <img
+          <Image
             src="/stampel/4.png"
-            alt="stämpe 4"
-            className="h-10 sm:h-12 md:h-16 object-contain grayscale hover:grayscale-0 transition"
+            alt="Swediana AB – certifiering och kvalitetsstämpel 4"
+            width={160}
+            height={64}
+            loading="lazy"
+            sizes="160px"
+            className="h-10 sm:h-12 md:h-16 w-auto object-contain grayscale hover:grayscale-0 transition"
           />
-          <img
+          <Image
             src="/stampel/5.png"
-            alt="stämpe 5"
-            className="h-10 sm:h-12 md:h-16 object-contain grayscale hover:grayscale-0 transition"
+            alt="Swediana AB – certifiering och kvalitetsstämpel 5"
+            width={160}
+            height={64}
+            loading="lazy"
+            sizes="160px"
+            className="h-10 sm:h-12 md:h-16 w-auto object-contain grayscale hover:grayscale-0 transition"
           />
         </div>
       </div>
@@ -168,7 +200,7 @@ const Footer = () => (
       {/* Bottom row */}
       <div className="w-full flex flex-col md:flex-row items-center justify-between text-xs px-2 gap-2">
         <span className="text-center md:text-left">
-          Swediana AB © 2026. All rights reserved
+          Swediana AB © 2026. Alla rättigheter förbehållna
         </span>
         <span className="flex items-center gap-4">
           <Link
