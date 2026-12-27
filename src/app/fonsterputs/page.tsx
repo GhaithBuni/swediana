@@ -3,6 +3,16 @@ import OmdomePage from "@/components/OmdomePage";
 import { faqItemsFonsterPuts } from "../util/items";
 import FAQTilesCollapsing from "@/components/FAQTiles";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Fönsterputs i Uppsala & Stockholm – ingår i flyttstädning",
+  description:
+    "Fönsterputs i Uppsala och Stockholm. Fönsterputs ingår alltid i vår flyttstädning; för separat fönsterputs ring 010-808 56 25 för pris.",
+  alternates: { canonical: "https://www.swediana.se/fonsterputs" },
+};
+
+
 export default function Page() {
   return (
     <div className="overflow-x-hidden">
@@ -50,6 +60,20 @@ export default function Page() {
             resultat.
           </p>
         </div>
+      </section>
+
+      {/* Pris */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-10 text-center">
+        <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#007a7b]">
+          Fönsterputs ingår alltid i vår flyttstädning
+        </p>
+        <p className="mt-2 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
+          Vill du boka fönsterputs separat? Ring{" "}
+          <a href="tel:+46108085625" className="font-semibold underline">
+            010-808 56 25
+          </a>{" "}
+          så får du ett pris direkt.
+        </p>
       </section>
 
       {/* Why Choose Professional Window Cleaning Section */}
@@ -251,3 +275,4 @@ export default function Page() {
     </div>
   );
 }
+
