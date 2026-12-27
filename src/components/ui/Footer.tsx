@@ -67,7 +67,7 @@ const Footer = () => (
               </Link>
             </li>
             <li>
-              <Link href="/flytthjalp" className="hover:text-[#00ada1]">
+              <Link href="/flytthjalpinfo" className="hover:text-[#00ada1]">
                 Flytthjälp
               </Link>
             </li>
@@ -184,7 +184,6 @@ const Footer = () => (
           >
             Cookie-inställningar
           </button>
-          <span className="text-black/50">Powered by Drifa</span>
         </span>
       </div>
     </div>
