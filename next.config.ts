@@ -1,14 +1,53 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
     ignoreDuringBuilds: true,
   },
   typescript: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has type errors.
     ignoreBuildErrors: true,
+  },
+  async redirects() {
+    return [
+      // Canonical host: www (matches canonical/OG URLs in layout)
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "swediana.se" }],
+        destination: "https://www.swediana.se/:path*",
+        permanent: true,
+      },
+      // Old flyttstädning URLs -> new landing page
+      {
+        source: "/flyttstadinfo",
+        destination: "/flyttstadning-uppsala",
+        permanent: true,
+      },
+      {
+        source: "/flyttstad",
+        destination: "/flyttstadning-uppsala",
+        permanent: true,
+      },
+      {
+        source: "/flyttstad/uppsala",
+        destination: "/flyttstadning-uppsala",
+        permanent: true,
+      },
+      {
+        source: "/uppsalastad",
+        destination: "/flyttstadning-uppsala",
+        permanent: true,
+      },
+      // Duplicate/placeholder pages
+      {
+        source: "/demo",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/thanks",
+        destination: "/bokning-tack",
+        permanent: true,
+      },
+    ];
   },
 };
 
