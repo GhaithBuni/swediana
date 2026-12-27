@@ -9,7 +9,13 @@ import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
 import { useCleaningStore } from "@/stores/byggStore";
 import { ByggDetailsSchema } from "@/app/schema/schema";
-import { pushDataLayer } from "@/lib/analytics";
+import {
+  cityFromPostcode,
+  newIdempotencyKey,
+  trackEvent,
+  trackEventOnce,
+} from "@/lib/analytics";
+import BookingFallback from "@/components/BookingFallback";
 import { useRouter } from "next/navigation";
 import { Calendar } from "@/components/ui/calendar";
 import {
@@ -26,6 +32,15 @@ export default function BookingDetailsBygg() {
     (s) => s.postByggCleaningBooking
   );
   const resetCleaning = useCleaningStore((s) => s.resetCleaning);
+  const propertySize = useCleaningStore((s) => s.size);
+  const postcode = useCleaningStore((s) => s.address.postcode);
+  const grandTotal = useCleaningStore(
+    (s) => s.priceDetails.totals.grandTotal,
+  );
+  const submittingRef = React.useRef(false);
+  const idempotencyRef = React.useRef(newIdempotencyKey());
+  const formRef = React.useRef<HTMLFormElement>(null);
+  const [lastPhone, setLastPhone] = React.useState("");
 
   const [cleanType, setCleanType] = React.useState<"typical" | "inspection">(
     "typical"
@@ -67,7 +82,6 @@ export default function BookingDetailsBygg() {
         );
 
         const data = await res.json();
-        console.log(data);
 
         const arr: string[] = Array.isArray(data)
           ? data.map((x: any) =>
@@ -78,9 +92,13 @@ export default function BookingDetailsBygg() {
           : [];
 
         setLockedSet(new Set(arr.map(normalizeYmd)));
-        console.log(lockedSet);
       } catch {
-        // silently ignore; calendar still usable
+        // Calendar still usable; record the failure without PII.
+        trackEvent("booking_error", {
+          service: "Byggstädning",
+          step: "locked_dates",
+          error_type: "api_error",
+        });
       } finally {
         if (mounted) setLoadingLocked(false);
       }
@@ -124,7 +142,7 @@ export default function BookingDetailsBygg() {
     <section className="max-w-5xl space-y-8">
       <div>
         <h3 className="text-2xl font-semibold text-primary-foreground mb-4">
-          Vad som ska städas?
+          Vad ska städas?
         </h3>
 
         <RadioGroup
@@ -164,12 +182,14 @@ export default function BookingDetailsBygg() {
 
       <div>
         <h3 className="text-2xl font-semibold text-primary-foreground mb-4">
-          Bokning uppgifter
+          Bokningsuppgifter
         </h3>
 
         <form
+          ref={formRef}
           onSubmit={async (e) => {
             e.preventDefault();
+            if (submittingRef.current) return; // duplicate-submit guard
 
             setErrors({});
             setStatus({ type: "loading" });
@@ -201,16 +221,28 @@ export default function BookingDetailsBygg() {
               }
               setErrors(validationErrors);
               setStatus({ type: "idle" });
+              trackEvent("booking_error", {
+                service: "Byggstädning",
+                step: "validation",
+                error_type: "validation",
+              });
 
               const first = Object.keys(validationErrors)[0];
               document.getElementById(first)?.focus();
               return;
             }
 
+            submittingRef.current = true;
+            setLastPhone(String(f.phone || ""));
+            trackEvent("booking_step", {
+              service: "Byggstädning",
+              step: "submit",
+            });
             try {
               const res = await postByggCleaningBooking(
                 process.env.NEXT_PUBLIC_API_KEY ?? "",
                 {
+                  idempotencyKey: idempotencyRef.current,
                   name: String(f.name),
                   email: String(f.email),
                   phone: String(f.phone || ""),
@@ -223,32 +255,57 @@ export default function BookingDetailsBygg() {
               );
 
               const bookingId = res?.data?.bookingNumber;
-
-              // Primary conversion: only fires after confirmed backend success.
-              pushDataLayer({
-                event: "booking_complete",
-                service: "Byggstäd",
-                booking_id: String(bookingId),
-              });
-
-              const qs = new URLSearchParams({
-                order: String(bookingId),
-                service: "Byggstäd",
-                date: selectedYmd,
-                name: String(f.name || ""),
-                email: String(f.email || ""),
-                phone: String(f.phone || ""),
-              }).toString();
-
+              // Conversions fire ONLY here, after confirmed backend
+              // success, deduped by transaction_id. No PII, and the
+              // thank-you URL carries no params at all (booking number
+              // is sequential/guessable; name/email/phone/date must
+              // never travel in a URL).
+              const transactionId = String(
+                bookingId ?? idempotencyRef.current,
+              );
+              const value = grandTotal > 0 ? grandTotal : undefined;
+              const city = cityFromPostcode(postcode);
+              trackEventOnce(
+                `booking_complete_${transactionId}`,
+                "booking_complete",
+                {
+                  service: "Byggstädning",
+                  booking_id: String(bookingId ?? ""),
+                  transaction_id: transactionId,
+                  value,
+                  currency: "SEK",
+                  city,
+                  property_size: propertySize || undefined,
+                },
+              );
+              trackEventOnce(
+                `generate_lead_${transactionId}`,
+                "generate_lead",
+                {
+                  form_name: "boka_byggstad",
+                  service: "Byggstädning",
+                  transaction_id: transactionId,
+                  value,
+                  currency: "SEK",
+                  city,
+                  property_size: propertySize || undefined,
+                },
+              );
               form.reset();
               setSelected(undefined);
               resetCleaning();
-
-              router.replace(`/bokning-tack?${qs}`);
-            } catch (err: any) {
+              router.replace("/bokning-tack");
+            } catch {
+              // Preserve all entered data; offer retry + callback.
+              submittingRef.current = false;
+              trackEvent("booking_error", {
+                service: "Byggstädning",
+                step: "submit",
+                error_type: "api_error",
+              });
               setStatus({
                 type: "error",
-                text: err?.message || "Kunde inte skicka bokningen.",
+                text: "Vi kunde tyvärr inte skicka bokningen just nu. Dina uppgifter finns kvar – försök igen, eller ring oss på 010-808 56 25.",
               });
             }
           }}
@@ -275,13 +332,13 @@ export default function BookingDetailsBygg() {
 
             <div className="space-y-2">
               <Label htmlFor="email">
-                Email <span className="text-red-500">*</span>
+                E-post <span className="text-red-500">*</span>
               </Label>
               <Input
                 id="email"
                 name="email"
                 type="email"
-                placeholder="Email"
+                placeholder="E-post"
                 className={`rounded-xl placeholder:text-foreground/60 ${
                   errors.email ? "border-red-500" : ""
                 }`}
@@ -449,9 +506,18 @@ export default function BookingDetailsBygg() {
           </div>
 
           {status.type === "error" && (
-            <p className="text-red-500 text-sm font-medium bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-              {status.text}
-            </p>
+            <>
+              <p className="text-red-500 text-sm font-medium bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+                {status.text}
+              </p>
+              <BookingFallback
+                service="Byggstädning"
+                step="submit"
+                text="Vi kunde tyvärr inte skicka bokningen just nu. Lämna ditt telefonnummer så hjälper vi dig med bokningen, eller ring oss på 010-808 56 25."
+                initialPhone={lastPhone}
+                onRetry={() => formRef.current?.requestSubmit()}
+              />
+            </>
           )}
           {status.type === "success" && (
             <p className="text-green-600 text-sm font-medium bg-green-50 border border-green-200 rounded-lg px-4 py-3">

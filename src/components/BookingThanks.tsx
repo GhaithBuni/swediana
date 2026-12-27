@@ -1,41 +1,26 @@
 "use client";
 
-import React, { Suspense } from "react";
-import { useSearchParams } from "next/navigation";
+import React from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2, CalendarDays, Mail, Phone, Info } from "lucide-react";
+import { CheckCircle2, Mail, Phone, Info } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { trackEvent } from "@/lib/analytics";
 
-function formatDate(input?: string | null) {
-  if (!input) return "–";
-  const d = new Date(input);
-  if (Number.isNaN(d.getTime())) return input;
-  return d.toLocaleDateString(undefined, {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
-}
-
-function ThanksContent() {
-  const params = useSearchParams();
-
-  // Support both ?order= and ?bookingId=
-  const order = params.get("order") || params.get("bookingId") || "–";
-  const service = params.get("service") || "Bokning";
-  const date = formatDate(params.get("date"));
-  const name = params.get("name") || "Kund";
-  const email = "info@swediana.se";
-  const phone = "+46 10 808 56 25";
-
+/**
+ * Thank-you page. Reads NO query params: booking redirects must not
+ * carry name/email/phone/date/order id in the URL (privacy, and the
+ * booking number is sequential/guessable). Details are in the
+ * confirmation email instead. Works identically on direct visit,
+ * refresh and shared link, and fires no conversion event (that
+ * already happened in the form after backend success).
+ * tel:/mailto: are plain anchors so AnalyticsEvents tracks
+ * phone_click/email_click exactly once.
+ */
+export default function BookingThanks() {
   return (
     <div className="min-h-screen w-full bg-background pt-16">
       <div className="max-w-5xl mx-auto px-6">
-        {/* Hero */}
         <div className="text-center mt-10 mb-8">
           <motion.div
             initial={{ scale: 0.8, opacity: 0 }}
@@ -56,148 +41,71 @@ function ThanksContent() {
           </motion.h1>
 
           <p className="mt-2 text-foreground/80">
-            {name}, vi har tagit emot din förfrågan. En bekräftelse kommer att
-            skickas{email ? ` till ${email}.` : "."}
+            Vi har tagit emot din förfrågan. En bekräftelse med
+            prisdetaljer skickas till din e-post.
           </p>
         </div>
 
-        {/* Centered single-column content */}
         <div className="mx-auto max-w-2xl space-y-6">
           <Card className="rounded-2xl">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2">
-                <CalendarDays className="h-5 w-5" />
-                Bokningsöversikt
+                <Info className="h-5 w-5" />
+                Nästa steg
               </CardTitle>
             </CardHeader>
-
             <CardContent className="space-y-4">
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div className="p-4 rounded-xl bg-muted/30">
-                  <p className="text-xs text-foreground/60">Tjänst</p>
-                  <p className="text-lg font-medium text-primary-foreground">
-                    {service}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-muted/30">
-                  <p className="text-xs text-foreground/60">Datum</p>
-                  <p className="text-lg font-medium text-primary-foreground">
-                    {date}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-muted/30">
-                  <p className="text-xs text-foreground/60">Bokningsnummer</p>
-                  <p className="text-lg font-medium text-primary-foreground">
-                    #{order}
-                  </p>
-                </div>
-
-                <div className="p-4 rounded-xl bg-muted/30">
-                  <p className="text-xs text-foreground/60">Kund</p>
-                  <p className="text-lg font-medium text-primary-foreground">
-                    {name}
-                  </p>
-                </div>
-              </div>
-
+              <ul className="space-y-2 text-sm text-foreground/90">
+                <li className="flex items-start gap-2">
+                  <Mail className="h-4 w-4 mt-0.5" />
+                  Kontrollera skräpposten om du inte hittar
+                  bekräftelsemailet.
+                </li>
+                <li className="flex items-start gap-2">
+                  <Info className="h-4 w-4 mt-0.5" />
+                  Du kan svara på bekräftelsemailet om du vill ändra något.
+                  Avbokning senast 24 timmar innan är inget problem.
+                </li>
+              </ul>
               <Separator />
-
-              {/* Next steps */}
-              <div className="space-y-3">
-                <h3 className="font-semibold text-primary-foreground">
-                  Nästa steg
-                </h3>
-                <ul className="space-y-2 text-sm text-foreground/90">
-                  <li className="flex items-start gap-2">
-                    <Info className="h-4 w-4 mt-0.5" />
-                    Du kan svara på bekräftelsemailet om du vill ändra något.
-                  </li>
-                  <li className="flex items-start gap-2">
-                    <Mail className="h-4 w-4 mt-0.5" />
-                    Kontrollera skräpposten om du inte hittar mailet.
-                  </li>
-                </ul>
-              </div>
+              <p className="text-sm text-foreground/80">
+                Fast pris för komplett flyttstädning enligt vår checklista.
+                Fönsterputs och städmaterial ingår. Priset i bekräftelsen
+                visas efter RUT-avdrag och förutsätter att du har
+                RUT-utrymme kvar. Eventuella tillägg godkänns alltid av dig
+                i förväg.
+              </p>
+              <p className="text-sm text-foreground/80">
+                Fönsterputs ingår och du har 14 dagars
+                besiktningsgaranti på flyttstädning.
+              </p>
             </CardContent>
           </Card>
 
-          {/* Helpful info */}
           <Alert className="rounded-2xl">
             <AlertTitle>Behöver du hjälp?</AlertTitle>
             <AlertDescription className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
               <span>Vårt team svarar vanligtvis inom några timmar.</span>
               <div className="flex gap-2">
-                {email && (
-                  <Button
-                    variant="secondary"
-                    className="rounded-full"
-                    onClick={() => {
-                      // Not an <a href="mailto:">, so AnalyticsEvents misses it.
-                      trackEvent("email_click", {
-                        email_address: email,
-                        page_path: window.location.pathname,
-                      });
-                      window.location.href = `mailto:${email}`;
-                    }}
-                  >
-                    <Mail className="h-4 w-4 mr-2" /> Svara på mailet
-                  </Button>
-                )}
-                {phone && (
-                  <Button
-                    variant="secondary"
-                    className="rounded-full"
-                    onClick={() => {
-                      // Not an <a href="tel:">, so AnalyticsEvents misses it.
-                      trackEvent("phone_click", {
-                        phone_number: phone.replace(/\s/g, ""),
-                        page_path: window.location.pathname,
-                      });
-                      window.location.href = `tel:${phone}`;
-                    }}
-                  >
-                    <Phone className="h-4 w-4 mr-2" /> Ring oss
-                  </Button>
-                )}
+                <a
+                  href="mailto:info@swediana.se"
+                  className="inline-flex items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80"
+                >
+                  <Mail className="h-4 w-4 mr-2" /> Mejla oss
+                </a>
+                <a
+                  href="tel:+46108085625"
+                  className="inline-flex items-center rounded-full bg-secondary px-4 py-2 text-sm font-medium text-secondary-foreground hover:bg-secondary/80"
+                >
+                  <Phone className="h-4 w-4 mr-2" /> Ring 010-808 56 25
+                </a>
               </div>
             </AlertDescription>
           </Alert>
         </div>
 
-        {/* Spacer so the confetti glows don't overlap the footer */}
         <div className="min-h-[40vh]" />
-
-        {/* Decorative glow */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          aria-hidden
-          className="pointer-events-none fixed inset-0 -z-10 overflow-hidden"
-        >
-          <div className="absolute -top-10 left-1/4 h-40 w-40 rounded-full blur-3xl opacity-20 bg-green-400" />
-          <div className="absolute top-1/3 -right-10 h-40 w-40 rounded-full blur-3xl opacity-20 bg-emerald-400" />
-        </motion.div>
       </div>
     </div>
-  );
-}
-
-export default function BookingThanks() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen w-full bg-background pt-16 flex items-center justify-center">
-          <div className="text-center">
-            <div className="animate-spin h-8 w-8 border-4 border-primary border-t-transparent rounded-full mx-auto mb-4" />
-            <p className="text-foreground/60">Laddar...</p>
-          </div>
-        </div>
-      }
-    >
-      <ThanksContent />
-    </Suspense>
   );
 }

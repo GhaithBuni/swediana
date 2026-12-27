@@ -34,7 +34,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "@/components/ui/button";
-import { pushDataLayer } from "@/lib/analytics";
+import { getBookingTarget } from "@/lib/bookingRoute";
 
 // Service items with icons
 const services = [
@@ -58,7 +58,7 @@ const services = [
   },
   {
     href: "/foretagstad",
-    label: "Företagstädning",
+    label: "Företagsstädning",
     icon: Building2,
     description: "Regelbunden städning för företag"
   },
@@ -78,6 +78,7 @@ const services = [
 
 const MobileNav = () => {
   const pathname = usePathname();
+  const booking = getBookingTarget(pathname);
   const [openServices, setOpenServices] = React.useState(false);
   const [isOpen, setIsOpen] = React.useState(false);
 
@@ -129,7 +130,7 @@ const MobileNav = () => {
                   ${openServices ? 'bg-white/10' : 'hover:bg-white/5'}
                 `}
               >
-                <span className="text-base">Våra Tjänster</span>
+                <span className="text-base">Våra tjänster</span>
                 <ChevronDown
                   className={`h-5 w-5 transition-transform duration-300 ${
                     openServices ? "rotate-180" : ""
@@ -190,7 +191,7 @@ const MobileNav = () => {
                   }
                 `}
               >
-                Om Oss
+                Om oss
               </Link>
             </SheetClose>
 
@@ -207,7 +208,7 @@ const MobileNav = () => {
                   }
                 `}
               >
-                Vanliga Frågor
+                Vanliga frågor
               </Link>
             </SheetClose>
 
@@ -232,12 +233,12 @@ const MobileNav = () => {
           {/* CTA Section */}
           <div className="mt-8 pt-6 border-t border-white/10">
             <SheetClose asChild>
-              <Link 
-                href="/#tjanster"
+              <Link
+                href={booking.href}
                 className="block"
                 onClick={(e) => {
                   // Om vi redan är på startsidan, scrolla smooth
-                  if (window.location.pathname === '/') {
+                  if (booking.href === '/#tjanster' && window.location.pathname === '/') {
                     e.preventDefault();
                     setIsOpen(false);
                     setTimeout(() => {
@@ -251,7 +252,7 @@ const MobileNav = () => {
               >
                 <Button className="w-full bg-gradient-to-r from-teal-500 to-teal-600 hover:from-teal-600 hover:to-teal-700 text-white font-semibold py-6 rounded-xl shadow-lg shadow-teal-500/25 transition-all duration-200 hover:shadow-xl hover:shadow-teal-500/30">
                   <Phone className="mr-2 h-5 w-5" />
-                  Boka Nu
+                  {booking.label}
                 </Button>
               </Link>
             </SheetClose>
@@ -260,9 +261,8 @@ const MobileNav = () => {
               <a 
                 href="tel:+46108085625" 
                 className="text-teal-300 hover:text-teal-200 font-medium text-sm transition-colors"
-                onClick={() => pushDataLayer({ event: "click_phone", location: "nav_mobile" })}
               >
-                Ring oss: 10-808 5625
+                Ring oss: 010-808 56 25
               </a>
             </div>
           </div>
@@ -275,6 +275,7 @@ const MobileNav = () => {
 const Nav = () => {
   const [scrolled, setScrolled] = React.useState(false);
   const pathname = usePathname();
+  const booking = getBookingTarget(pathname);
 
   React.useEffect(() => {
     const handleScroll = () => {
@@ -382,7 +383,7 @@ const Nav = () => {
                         }
                       `}
                     >
-                      Om Oss
+                      Om oss
                     </Link>
                   </NavigationMenuLink>
                 </NavigationMenuItem>
@@ -437,10 +438,9 @@ const Nav = () => {
             >
               <a 
                 href="tel:+46108085625"
-                onClick={() => pushDataLayer({ event: "click_phone", location: "nav_desktop" })}
               >
                 <Phone className="mr-2 h-4 w-4" />
-                Ring Oss
+                Ring oss
               </a>
             </Button>
             <Button
@@ -453,11 +453,11 @@ const Nav = () => {
               "
               asChild
             >
-              <Link 
-                href="/#tjanster"
+              <Link
+                href={booking.href}
                 onClick={(e) => {
                   // Om vi redan är på startsidan, scrolla smooth
-                  if (window.location.pathname === '/') {
+                  if (booking.href === '/#tjanster' && window.location.pathname === '/') {
                     e.preventDefault();
                     document.getElementById('tjanster')?.scrollIntoView({ 
                       behavior: 'smooth',
@@ -466,7 +466,7 @@ const Nav = () => {
                   }
                 }}
               >
-                Boka Nu
+                {booking.label}
               </Link>
             </Button>
           </div>

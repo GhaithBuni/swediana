@@ -68,8 +68,8 @@ export default function CleaningIncludes() {
             <p className="font-medium mb-2">Rengöring av:</p>
             <ul className="list-disc pl-5 space-y-1">
               <li>
-                Golv, golvlister, kontakter, dörrar, karmar, fönsterbrädor,
-                persienner och radiatorer
+                Golv, golvlister, kontakter, dörrar, karmar, fönsterbrädor
+                och radiatorer
               </li>
               <li>Garderober, in- och utvändigt</li>
             </ul>
@@ -91,6 +91,21 @@ export default function CleaningIncludes() {
                 Vi torkar inte av väggar och tak med risk för att
                 nyansskillnader kan uppstå eller att färgen släpper. Vi
                 dammtorkar endast väggarna
+              </li>
+              <li>
+                Persienner, extra badrum, extra toalett och inglasad
+                duschhörna är tillval och ingår inte i grundpriset
+              </li>
+              <li>
+                Städning av balkong, förråd och garage ingår inte i
+                grundpriset och utförs efter överenskommelse
+              </li>
+              <li>
+                Frysen ska vara avfrostad och tömd innan städningen
+              </li>
+              <li>
+                Vid kraftig nedsmutsning kan ett tillägg tillkomma –
+                eventuella tillägg godkänns alltid av dig i förväg
               </li>
             </ul>
           </AccordionContent>

@@ -12,7 +12,13 @@ import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { useCleaningStore } from "@/stores/cleaningStore";
 import { bookingDetailsSchema } from "@/app/schema/schema";
-import { pushDataLayer } from "@/lib/analytics";
+import {
+  cityFromPostcode,
+  newIdempotencyKey,
+  trackEvent,
+  trackEventOnce,
+} from "@/lib/analytics";
+import BookingFallback from "@/components/BookingFallback";
 import { Loader2 } from "lucide-react";
 import { useEffect } from "react";
 import {
@@ -34,6 +40,15 @@ import {
 export default function BookingDetailsCleaning() {
   const router = useRouter();
   const postCleaning = useCleaningStore((s) => s.postCleaningBooking);
+  const propertySize = useCleaningStore((s) => s.size);
+  const postcode = useCleaningStore((s) => s.address.postcode);
+  const grandTotal = useCleaningStore(
+    (s) => s.priceDetails.totals.grandTotal,
+  );
+  const submittingRef = React.useRef(false);
+  const idempotencyRef = React.useRef(newIdempotencyKey());
+  const formRef = React.useRef<HTMLFormElement>(null);
+  const [lastPhone, setLastPhone] = React.useState("");
   const resetCleaning = useCleaningStore((s) => s.resetCleaning);
 
   const [cleanType, setCleanType] = React.useState<"typical" | "inspection">(
@@ -68,7 +83,6 @@ export default function BookingDetailsCleaning() {
         );
 
         const data = await res.json();
-        console.log(data);
 
         const arr: string[] = Array.isArray(data)
           ? data.map((x: any) =>
@@ -79,9 +93,13 @@ export default function BookingDetailsCleaning() {
             : [];
 
         setLockedSet(new Set(arr.map(normalizeYmd)));
-        console.log(lockedSet);
       } catch {
-        // silently ignore; calendar still usable
+        // Calendar still usable; record the failure without PII.
+        trackEvent("booking_error", {
+          service: "Flyttstädning",
+          step: "locked_dates",
+          error_type: "api_error",
+        });
       } finally {
         if (mounted) setLoadingLocked(false);
       }
@@ -136,7 +154,7 @@ export default function BookingDetailsCleaning() {
     <section className="max-w-5xl space-y-8">
       <div>
         <h3 className="text-2xl font-semibold text-primary-foreground mb-4">
-          Vad som ska städas?
+          Vad ska städas?
         </h3>
 
         <RadioGroup
@@ -176,12 +194,14 @@ export default function BookingDetailsCleaning() {
 
       <div>
         <h3 className="text-2xl font-semibold text-primary-foreground mb-4">
-          Bokning uppgifter
+          Bokningsuppgifter
         </h3>
 
         <form
+          ref={formRef}
           onSubmit={async (e) => {
             e.preventDefault();
+            if (submittingRef.current) return; // duplicate-submit guard
 
             setErrors({});
             setStatus({ type: "loading" });
@@ -215,23 +235,35 @@ export default function BookingDetailsCleaning() {
               }
               setErrors(validationErrors);
               setStatus({ type: "idle" });
+              trackEvent("booking_error", {
+                service: "Flyttstädning",
+                step: "validation",
+                error_type: "validation",
+              });
 
               const first = Object.keys(validationErrors)[0];
               document.getElementById(first)?.focus();
               return;
             }
 
+            submittingRef.current = true;
+            setLastPhone(String(f.phone || ""));
+            trackEvent("booking_step", {
+              service: "Flyttstädning",
+              step: "submit",
+            });
             try {
               const res = await postCleaning(
                 process.env.NEXT_PUBLIC_API_KEY ?? "",
                 {
+                  idempotencyKey: idempotencyRef.current,
                   name: String(f.name),
                   email: String(f.email),
                   phone: String(f.phone || ""),
                   personalNumber: String(f.pnr || ""),
                   message: String(f.message || ""),
                   keys: apartmentKeys as
-                    | "Jag ska lämna nycklarna til er"
+                    | "Jag ska lämna nycklarna till er"
                     | "Jag ska vara hemma"
                     | undefined,
                   date: selectedYmd,
@@ -241,32 +273,57 @@ export default function BookingDetailsCleaning() {
               );
 
               const bookingId = res?.data?.bookingNumber;
-
-              // Primary conversion: only fires after confirmed backend success.
-              pushDataLayer({
-                event: "booking_complete",
-                service: "Flyttstäd",
-                booking_id: String(bookingId ?? ""),
-              });
-
-              const qs = new URLSearchParams({
-                order: String(bookingId ?? ""),
-                service: "Flyttstäd",
-                date: selectedYmd,
-                name: String(f.name || ""),
-                email: String(f.email || ""),
-                phone: String(f.phone || ""),
-              }).toString();
-
+              // Conversions fire ONLY here, after confirmed backend
+              // success, deduped by transaction_id. No PII, and the
+              // thank-you URL carries no params at all (booking number
+              // is sequential/guessable; name/email/phone/date must
+              // never travel in a URL).
+              const transactionId = String(
+                bookingId ?? idempotencyRef.current,
+              );
+              const value = grandTotal > 0 ? grandTotal : undefined;
+              const city = cityFromPostcode(postcode);
+              trackEventOnce(
+                `booking_complete_${transactionId}`,
+                "booking_complete",
+                {
+                  service: "Flyttstädning",
+                  booking_id: String(bookingId ?? ""),
+                  transaction_id: transactionId,
+                  value,
+                  currency: "SEK",
+                  city,
+                  property_size: propertySize || undefined,
+                },
+              );
+              trackEventOnce(
+                `generate_lead_${transactionId}`,
+                "generate_lead",
+                {
+                  form_name: "boka_flyttstadning",
+                  service: "Flyttstädning",
+                  transaction_id: transactionId,
+                  value,
+                  currency: "SEK",
+                  city,
+                  property_size: propertySize || undefined,
+                },
+              );
               form.reset();
               setSelected(undefined);
               resetCleaning();
-
-              router.replace(`/bokning-tack?${qs}`);
-            } catch (err: any) {
+              router.replace("/bokning-tack");
+            } catch {
+              // Preserve all entered data; offer retry + callback.
+              submittingRef.current = false;
+              trackEvent("booking_error", {
+                service: "Flyttstädning",
+                step: "submit",
+                error_type: "api_error",
+              });
               setStatus({
                 type: "error",
-                text: err?.message || "Kunde inte skicka bokningen.",
+                text: "Vi kunde tyvärr inte skicka bokningen just nu. Dina uppgifter finns kvar – försök igen, eller ring oss på 010-808 56 25.",
               });
             }
           }}
@@ -284,12 +341,12 @@ export default function BookingDetailsCleaning() {
 
             <Field
               id="email"
-              label="Email"
+              label="E-post"
               type="email"
               required
               error={errors.email}
               onChange={() => clearError("email")}
-              inputProps={{ name: "email", placeholder: "Email" }}
+              inputProps={{ name: "email", placeholder: "E-post" }}
             />
 
             <Field
@@ -416,8 +473,8 @@ export default function BookingDetailsCleaning() {
                 <SelectValue placeholder="Välj alternativ" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="Jag ska lämna nycklarna til er">
-                  Jag ska lämna nycklarna til er
+                <SelectItem value="Jag ska lämna nycklarna till er">
+                  Jag ska lämna nycklarna till er
                 </SelectItem>
                 <SelectItem value="Jag ska vara hemma">
                   Jag ska vara hemma
@@ -443,9 +500,18 @@ export default function BookingDetailsCleaning() {
           </div>
 
           {status.type === "error" && (
-            <p className="text-red-500 text-sm font-medium bg-red-50 border border-red-200 rounded-lg px-4 py-3">
-              {status.text}
-            </p>
+            <>
+              <p className="text-red-500 text-sm font-medium bg-red-50 border border-red-200 rounded-lg px-4 py-3">
+                {status.text}
+              </p>
+              <BookingFallback
+                service="Flyttstädning"
+                step="submit"
+                text="Vi kunde tyvärr inte skicka bokningen just nu. Lämna ditt telefonnummer så hjälper vi dig med bokningen, eller ring oss på 010-808 56 25."
+                initialPhone={lastPhone}
+                onRetry={() => formRef.current?.requestSubmit()}
+              />
+            </>
           )}
           {status.type === "success" && (
             <p className="text-green-600 text-sm font-medium bg-green-50 border border-green-200 rounded-lg px-4 py-3">

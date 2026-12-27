@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Fast pris för flyttstädning efter RUT-avdrag, kumulativ trappa:
@@ -9,15 +10,18 @@ import { useEffect, useId, useRef, useState } from "react";
  * - därefter upp till 120 kvm: 30 kr/kvm
  * - däröver:                 28 kr/kvm
  * - minimipris:              1 750 kr
- * Exempel: 60 kvm = 2 100 kr, 70 kvm = 2 400 kr, 150 kvm = 4 740 kr.
- * Priset avrundas till närmaste 10 kr.
+ * Exempel: 50 kvm = 1 750 kr, 51 kvm = 1 785 kr, 60 kvm = 2 100 kr,
+ * 70 kvm = 2 400 kr, 80 kvm = 2 700 kr, 100 kvm = 3 300 kr,
+ * 120 kvm = 3 900 kr, 150 kvm = 4 740 kr, 200 kvm = 6 140 kr,
+ * 300 kvm = 8 940 kr.
+ * Exakt pris enligt trappan – ingen avrundning.
  */
 export function calculateFlyttstadningPrice(kvm: number): number {
   const firstTier = Math.min(kvm, 60) * 35;
   const secondTier = Math.min(Math.max(kvm - 60, 0), 60) * 30;
   const thirdTier = Math.max(kvm - 120, 0) * 28;
   const total = firstTier + secondTier + thirdTier;
-  return Math.max(1750, Math.round(total / 10) * 10);
+  return Math.max(1750, total);
 }
 
 function tariffBreakdown(kvm: number): string {
@@ -31,16 +35,23 @@ function clampKvm(value: number): number {
   return Math.min(300, Math.max(20, Math.round(value)));
 }
 
-function fireCalculatorUse(kvm: number, price: number): void {
-  if (typeof window === "undefined") return;
-  const gtag = (
-    window as unknown as {
-      gtag?: (...args: unknown[]) => void;
-    }
-  ).gtag;
-  if (typeof gtag === "function") {
-    gtag("event", "calculator_use", { kvm, price });
+// Dedupe: the debounced slider event and the CTA click can describe
+// the same calculation; send each kvm/price/city combo once per 2 s.
+let lastCalculatorUse = { key: "", at: 0 };
+function fireCalculatorUse(kvm: number, price: number, city?: string): void {
+  const key = `${kvm}|${price}|${city ?? ""}`;
+  const now = Date.now();
+  if (lastCalculatorUse.key === key && now - lastCalculatorUse.at < 2000) {
+    return;
   }
+  lastCalculatorUse = { key, at: now };
+  trackEvent("calculator_use", {
+    service: "Flyttstädning",
+    city,
+    property_size: kvm,
+    value: price,
+    currency: "SEK",
+  });
 }
 
 const priceFormatter = new Intl.NumberFormat("sv-SE");
@@ -58,9 +69,9 @@ export default function PriceCalculator({ city }: { city?: string }) {
   // (not on page load).
   useEffect(() => {
     if (!interactedRef.current) return;
-    const timeout = setTimeout(() => fireCalculatorUse(kvm, price), 800);
+    const timeout = setTimeout(() => fireCalculatorUse(kvm, price, city), 800);
     return () => clearTimeout(timeout);
-  }, [kvm, price]);
+  }, [kvm, price, city]);
 
   const updateKvm = (value: number) => {
     interactedRef.current = true;
@@ -86,7 +97,9 @@ export default function PriceCalculator({ city }: { city?: string }) {
       </h2>
       <p className="mt-3 text-base leading-relaxed sm:text-lg">
         Dra i reglaget eller skriv in bostadens yta så ser du det fasta priset
-        direkt – efter RUT-avdrag, utan dolda tillägg.
+        direkt – efter RUT-avdrag. Fast pris för komplett flyttstädning enligt
+        vår checklista. Fönsterputs och städmaterial ingår. Eventuella tillägg
+        godkänns alltid av dig i förväg.
       </p>
 
       <div className="mt-8 grid grid-cols-1 items-end gap-6 sm:grid-cols-[1fr_auto]">
@@ -168,27 +181,55 @@ export default function PriceCalculator({ city }: { city?: string }) {
             </span>
             14 dagars besiktningsgaranti
           </li>
+          <li>
+            <span aria-hidden className="text-teal-700">
+              ✓{" "}
+            </span>
+            Betala efter utfört arbete
+          </li>
         </ul>
       </div>
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row">
         <Link
           href={`/boka-flyttstadning?kvm=${kvm}`}
-          onClick={() => fireCalculatorUse(kvm, price)}
+          onClick={() => fireCalculatorUse(kvm, price, city)}
           className="inline-flex items-center justify-center rounded-full bg-[#007a7b] px-8 py-4 font-bold text-white shadow-lg transition hover:scale-105"
         >
-          Boka flyttstädning för {priceFormatter.format(price)} kr
+          Boka direkt – {priceFormatter.format(price)} kr
         </Link>
+        <Link
+          href="/offert"
+          className="inline-flex items-center justify-center rounded-full border-2 border-[#007a7b] px-8 py-4 font-bold text-teal-700 transition hover:scale-105"
+        >
+          Få gratis offert
+        </Link>
+      </div>
+      <p className="mt-4 text-sm sm:text-base">
+        Vill du prata först?{" "}
         <a
           href="tel:+46108085625"
-          className="inline-flex items-center justify-center rounded-full border-2 border-[#007a7b] px-8 py-4 font-bold text-teal-700 transition hover:scale-105"
+          className="font-semibold text-teal-700 underline underline-offset-4"
         >
           Ring 010-808 56 25
         </a>
-      </div>
+      </p>
+      {Number(input) > 300 && (
+        <p className="mt-4 text-sm font-semibold text-teal-800">
+          Bostad över 300 kvm? Priset ovan gäller för 300 kvm – ring oss på
+          010-808 56 25 så räknar vi fram ditt exakta pris enligt samma
+          trappa.
+        </p>
+      )}
       <p className="mt-4 text-sm text-gray-600">
-        Priset gäller efter RUT-avdrag om du har RUT-utrymme kvar. Extra
-        avgift endast om bostaden är mycket smutsig.
+        Priset gäller efter RUT-avdrag, förutsatt att du har RUT-utrymme kvar
+        och uppfyller Skatteverkets villkor. Saknar du RUT-utrymme betalar du
+        priset före RUT-avdrag. Eventuella tillägg – till exempel vid kraftig
+        nedsmutsning – godkänns alltid av dig i förväg Osäker?{" "}
+        <Link href="/offert" className="font-semibold text-teal-700 underline">
+          Få gratis offert
+        </Link>{" "}
+        – kostnadsfritt och utan förbindelser, inget personnummer krävs.
       </p>
     </div>
   );

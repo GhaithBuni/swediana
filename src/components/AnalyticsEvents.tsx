@@ -1,23 +1,46 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 
 /**
- * Global click tracking for phone and email links, mounted once in
- * src/app/layout.tsx. Covers every <a href="tel:..."> /
- * <a href="mailto:..."> on the site (nav, footer, landing pages,
- * kontakt, ...) without per-link handlers.
+ * Global analytics, mounted once in src/app/layout.tsx:
  *
- * Events (GA4 via gtag, consent-gated by Consent Mode):
- *   phone_click { phone_number, page_path }
- *   email_click { email_address, page_path }
+ * 1. phone_click / email_click for every <a href="tel:..."> /
+ *    <a href="mailto:..."> on the site — the single source for these
+ *    events (no per-link handlers anywhere; legacy click_phone is gone).
+ *    Only the company's own number/address are sent, never customer PII.
  *
- * Note: the legacy dataLayer `click_phone` pushes in Nav/kontakt are
- * GTM-only diagnostics. Do not map them to a GA4 phone_click
- * conversion in GTM, or calls will double-count.
+ * 2. view_service on service landing pages (once per pathname).
  */
+const SERVICE_BY_PATH: Record<string, { service: string; city?: string }> = {
+  "/flyttstadning-uppsala": { service: "Flyttstädning", city: "Uppsala" },
+  "/flyttstadning-stockholm": { service: "Flyttstädning", city: "Stockholm" },
+  "/flytthjalpinfo": { service: "Flytthjälp" },
+  "/uppsalaflytt": { service: "Flytthjälp", city: "Uppsala" },
+  "/byggstadinfo": { service: "Byggstädning" },
+  "/foretagstad": { service: "Företagsstädning" },
+  "/fonsterputs": { service: "Fönsterputs" },
+  "/offert": { service: "Offert" },
+};
+
 export default function AnalyticsEvents() {
+  const pathname = usePathname();
+  const lastViewed = useRef<string>("");
+
+  useEffect(() => {
+    if (!pathname || lastViewed.current === pathname) return;
+    const match = SERVICE_BY_PATH[pathname];
+    if (!match) return;
+    lastViewed.current = pathname;
+    trackEvent("view_service", {
+      service: match.service,
+      city: match.city,
+      page_path: pathname,
+    });
+  }, [pathname]);
+
   useEffect(() => {
     function onClick(event: MouseEvent) {
       const target = event.target as Element | null;

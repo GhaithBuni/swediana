@@ -40,7 +40,7 @@ export default function ByggSummaryCard() {
       <Card className="relative w-full bg-primary text-white rounded-2xl sm:rounded-[28px] overflow-hidden shadow-md">
         <CardHeader className="relative flex flex-col items-center justify-center pt-6 sm:pt-8 px-4">
           <CardTitle className="text-xl sm:text-2xl">
-            Bokning uppgifter
+            Bokningsuppgifter
           </CardTitle>
           <div className="w-32 sm:w-40 border-b border-white/60 my-2" />
           <CardDescription className="text-base sm:text-lg text-white">
@@ -136,7 +136,9 @@ export default function ByggSummaryCard() {
         <CardFooter className="flex justify-between items-center py-3 px-3 sm:px-4 border-t border-white/30">
           <p className="font-semibold text-sm sm:text-base">Totalt pris:</p>
           <p className="text-lg sm:text-xl font-bold">
-            {kr(priceDetails.totals.grandTotal)}
+            {priceDetails.totals.grandTotal > 0
+              ? kr(priceDetails.totals.grandTotal)
+              : "Pris på förfrågan"}
           </p>
         </CardFooter>
       </Card>

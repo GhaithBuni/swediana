@@ -85,7 +85,7 @@ export default function SwedianaPage() {
         >
           <Image
             src="/illusion/circle.svg"
-            alt="Background circle"
+            alt="" aria-hidden sizes="100vw"
             fill
             className="object-contain"
           />
@@ -106,7 +106,7 @@ export default function SwedianaPage() {
         >
           <Image
             src="/illusion/ellipse.svg"
-            alt="Background ellipse"
+            alt="" aria-hidden sizes="50vw"
             fill
             className="object-contain"
           />
@@ -127,7 +127,7 @@ export default function SwedianaPage() {
         >
           <Image
             src="/illusion/ellipse.svg" // or use another shape like "/illusion/triangle.svg"
-            alt="Background shape"
+            alt="" aria-hidden sizes="50vw"
             fill
             className="object-contain"
           />
@@ -157,12 +157,13 @@ export default function SwedianaPage() {
               whileHover={prefersReducedMotion ? {} : { scale: 1.03, transition: { duration: 0.3 } }}
               className="relative aspect-[4/3] w-full lg:mt-10"
             >
-              <motion.img
+              <Image
                 src="/images/window.jpg"
-                alt="Fönsterputs"
-                className="rounded-md shadow w-full h-auto"
-                whileHover={prefersReducedMotion ? {} : { y: -5 }}
-                transition={{ duration: 0.3 }}
+                alt="Fönsterputs vid flyttstädning"
+                fill
+                loading="lazy"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="rounded-md shadow object-cover"
               />
             </motion.div>
             
@@ -171,12 +172,13 @@ export default function SwedianaPage() {
               whileHover={prefersReducedMotion ? {} : { scale: 1.03, transition: { duration: 0.3 } }}
               className="relative aspect-[4/3]"
             >
-              <motion.img
+              <Image
                 src="/images/moving.jpg"
-                alt="Fönsterputs"
-                className="rounded-md shadow w-full h-auto"
-                whileHover={prefersReducedMotion ? {} : { y: -5 }}
-                transition={{ duration: 0.3 }}
+                alt="Flytthjälp och transport med Swediana AB"
+                fill
+                loading="lazy"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="rounded-md shadow object-cover"
               />
             </motion.div>
 
@@ -186,12 +188,13 @@ export default function SwedianaPage() {
               whileHover={prefersReducedMotion ? {} : { scale: 1.03, transition: { duration: 0.3 } }}
               className="col-span-2 md:col-span-1 relative aspect-[4/3] lg:mt-10"
             >
-              <motion.img
+              <Image
                 src="/images/floor.jpg"
-                alt="floor"
-                className="rounded-md shadow w-full h-auto"
-                whileHover={prefersReducedMotion ? {} : { y: -5 }}
-                transition={{ duration: 0.3 }}
+                alt="Nystädad bostad efter flyttstädning"
+                fill
+                loading="lazy"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="rounded-md shadow object-cover"
               />
             </motion.div>
             
@@ -200,12 +203,13 @@ export default function SwedianaPage() {
               whileHover={prefersReducedMotion ? {} : { scale: 1.03, transition: { duration: 0.3 } }}
               className="col-span-2 md:col-span-1 relative aspect-[4/3] lg:mt-10"
             >
-              <motion.img
+              <Image
                 src="/images/mirror.jpeg"
-                alt="mirror"
-                className="rounded-md shadow w-full h-auto"
-                whileHover={prefersReducedMotion ? {} : { y: -5 }}
-                transition={0.3 }
+                alt="Putsad spegel och badrumsglas efter städning"
+                fill
+                loading="lazy"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                className="rounded-md shadow object-cover"
               />
             </motion.div>
           </motion.div>

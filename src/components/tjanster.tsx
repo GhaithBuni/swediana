@@ -14,6 +14,7 @@ type Item = {
   href?: string;
   features?: string[];
   popular?: boolean;
+  cta: string;
 };
 
 const items: Item[] = [
@@ -23,7 +24,8 @@ const items: Item[] = [
     body:
       "Vår flyttstädning gör din flytt enkel, smidig och stressfri. Vi lämnar bostaden skinande ren och redo för nästa boende, enligt mäklarnas och hyresvärdarnas krav.",
     href: "/flyttstadning-uppsala",
-    features: ["RUT-avdrag 50%", "Garanti godkänd", "Samma dag möjligt"],
+    features: ["Från 1 750 kr efter RUT", "Fönsterputs ingår", "14 dagars besiktningsgaranti"],
+    cta: "Räkna ut ditt pris",
     popular: true,
   },
   {
@@ -32,16 +34,18 @@ const items: Item[] = [
     body:
       "Behöver du hjälp med flytten? Vår pålitliga flytthjälp gör det enkelt att byta boende utan stress. Vi hjälper med bärhjälp, transport och städning så att du kan fokusera på ditt nya hem.",
     href: "/flytthjalpinfo",
-    features: ["Bärhjälp & transport", "Möbel montering", "Försäkrad"],
+    features: ["Bärhjälp & transport", "Möbelmontering", "Försäkrad"],
+    cta: "Boka flytthjälp",
     popular: true,
   },
   {
-    title: "Företagstädning",
+    title: "Företagsstädning",
     icon: "/foretagsstadning.png",
     body:
       "Håll din arbetsplats representativ och trivsam med vår professionella företagsstädning. Vi anpassar städschemat efter ditt företags behov, oavsett om du har kontor, butik eller annan verksamhet.",
     href: "/foretagstad",
-    features: ["Anpassade scheman", "Miljövänliga produkter", "Fast kontakt"],
+    features: ["400 kr/timme exkl. moms", "Anpassade scheman", "Fast kontakt"],
+    cta: "Få gratis offert",
   },
   {
     title: "Fönsterputs",
@@ -49,7 +53,8 @@ const items: Item[] = [
     body:
       "Ge ditt hem eller företag ett lyft med vår professionella fönsterputs. Vi rengör fönster, karmar och lister för ett kristallklart resultat – både invändigt och utvändigt.",
     href: "/fonsterputs",
-    features: ["Invändigt & utvändigt", "Karmar & lister", "Fläckfritt"],
+    features: ["Invändigt & utvändigt", "Karmar & lister", "Ingår i flyttstädning"],
+    cta: "Få gratis offert",
   },
 ];
 
@@ -161,7 +166,7 @@ export default function Services() {
             animate={prefersReducedMotion ? {} : pulseAnimation}
             className="text-[#28ebde] font-semibold whitespace-nowrap inline-block"
           >
-            100 % nöjdkund-garanti
+            14 dagars besiktningsgaranti på flyttstädning
           </motion.span>.
         </motion.p>
       </motion.div>
@@ -267,7 +272,7 @@ export default function Services() {
                     whileTap={{ scale: 0.95 }}
                     className="inline-flex items-center gap-2 sm:gap-3 bg-[#28ebde] text-gray-900 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-sm sm:text-base group-hover:gap-3 sm:group-hover:gap-5 group-hover:px-8 sm:group-hover:px-10 transition-all duration-300 shadow-lg shadow-[#28ebde]/50 active:scale-95 touch-manipulation cursor-pointer"
                   >
-                    <span>Boka nu</span>
+                    <span>{item.cta}</span>
                     <motion.div
                       animate={{ x: [0, 5, 0] }}
                       transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
@@ -380,7 +385,7 @@ export default function Services() {
                     whileTap={{ scale: 0.95 }}
                     className="inline-flex items-center gap-2 sm:gap-3 bg-[#28ebde] text-gray-900 px-6 sm:px-8 py-3 sm:py-4 rounded-full font-bold text-sm sm:text-base lg:text-lg group-hover:gap-3 sm:group-hover:gap-5 group-hover:px-8 sm:group-hover:px-10 transition-all duration-300 shadow-lg shadow-[#28ebde]/50 active:scale-95 touch-manipulation cursor-pointer"
                   >
-                    <span>Boka nu</span>
+                    <span>Boka byggstädning</span>
                     <motion.div
                       animate={{ x: [0, 5, 0] }}
                       transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
