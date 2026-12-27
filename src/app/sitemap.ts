@@ -1,0 +1,27 @@
+import type { MetadataRoute } from "next";
+
+const base = "https://www.swediana.se";
+
+// Only canonical, indexable pages. Old URLs that 301-redirect
+// (/flyttstad, /flyttstadinfo, /uppsalastad, /demo, /thanks)
+// and booking/thank-you pages are intentionally excluded.
+const routes = [
+  "",
+  "/flyttstadning-uppsala",
+  "/flytthjalpinfo",
+  "/byggstadinfo",
+  "/foretagstad",
+  "/fonsterputs",
+  "/omOss",
+  "/faq",
+  "/kontakt",
+  "/integritetspolicy",
+];
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  return routes.map((route) => ({
+    url: `${base}${route}`,
+    changeFrequency: route === "" ? "weekly" : "monthly",
+    priority: route === "" ? 1 : route === "/flyttstadning-uppsala" ? 0.9 : 0.7,
+  }));
+}
