@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { trackEvent } from "@/lib/analytics";
 
 function formatDate(input?: string | null) {
   if (!input) return "–";
@@ -132,7 +133,14 @@ function ThanksContent() {
                   <Button
                     variant="secondary"
                     className="rounded-full"
-                    onClick={() => (window.location.href = `mailto:${email}`)}
+                    onClick={() => {
+                      // Not an <a href="mailto:">, so AnalyticsEvents misses it.
+                      trackEvent("email_click", {
+                        email_address: email,
+                        page_path: window.location.pathname,
+                      });
+                      window.location.href = `mailto:${email}`;
+                    }}
                   >
                     <Mail className="h-4 w-4 mr-2" /> Svara på mailet
                   </Button>
@@ -141,7 +149,14 @@ function ThanksContent() {
                   <Button
                     variant="secondary"
                     className="rounded-full"
-                    onClick={() => (window.location.href = `tel:${phone}`)}
+                    onClick={() => {
+                      // Not an <a href="tel:">, so AnalyticsEvents misses it.
+                      trackEvent("phone_click", {
+                        phone_number: phone.replace(/\s/g, ""),
+                        page_path: window.location.pathname,
+                      });
+                      window.location.href = `tel:${phone}`;
+                    }}
                   >
                     <Phone className="h-4 w-4 mr-2" /> Ring oss
                   </Button>
