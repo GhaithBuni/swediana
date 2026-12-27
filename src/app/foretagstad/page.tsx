@@ -2,6 +2,7 @@
 
 import { Instagram, Facebook, Music2 } from "lucide-react";
 import Image from "next/image";
+import { BreadcrumbSchema, ServiceSchema } from "@/components/SeoSchema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,6 +25,8 @@ import {
 } from "@/components/ui/form";
 import { useForetagstadStore } from "@/stores/foretagstadStore";
 import { foretagstadSchema } from "@/app/schema/schema";
+import { newIdempotencyKey, trackEventOnce } from "@/lib/analytics";
+import { useRef } from "react";
 
 export default function Page() {
   type ForetagstadFormValues = z.infer<typeof foretagstadSchema>;
@@ -44,10 +47,15 @@ export default function Page() {
     },
   });
 
+  const leadKeyRef = useRef(newIdempotencyKey());
   const onSubmit = async (data: ForetagstadFormValues) => {
     try {
       await submitForetagstad(data);
-      console.log("Form submitted successfully");
+      trackEventOnce(`generate_lead_${leadKeyRef.current}`, "generate_lead", {
+        form_name: "foretagstad",
+        service: "Företagsstädning",
+      });
+      leadKeyRef.current = newIdempotencyKey();
       form.reset({
         name: "",
         kvm: "",
@@ -59,24 +67,19 @@ export default function Page() {
         subject: "Företagsstädning",
         message: "",
       });
-    } catch (error) {
-      console.error("Form submission error:", error);
+    } catch {
+      // Store shows a Swedish error toast with the phone number;
+      // entered data is preserved (no reset on failure).
     }
   };
 
   return (
     <div className="overflow-x-hidden">
+      <ServiceSchema name="Företagsstädning i Uppsala och Stockholm" description="Företagsstädning och kontorsstädning i Uppsala, Knivsta och Stockholm för 400 kr/timme exkl. moms. ISO 9001/14001 och ID06." path="/foretagstad" areaServed={["Uppsala", "Knivsta", "Stockholm"]} priceFromSek={400} priceNote="400 kr/timme exkl. moms" />
+      <BreadcrumbSchema items={[{ name: "Företagsstädning", path: "/foretagstad" }]} />
       {/* Header Section */}
       <div className="relative flex items-center h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[100vh]">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('/Building.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        ></div>
+        <Image src="/Building.png" alt="Företagsstädning och kontorsstädning i Uppsala och Stockholm" fill priority sizes="100vw" className="absolute inset-0 object-cover object-center" />
 
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
           <h1 className="text-white font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-tight max-w-7xl mx-auto">
@@ -127,15 +130,7 @@ export default function Page() {
       <section className="mx-auto w-full px-4 sm:px-6 lg:w-[90%] xl:w-[85%] py-8 sm:py-10 md:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden rounded-none lg:rounded-lg shadow-lg">
           {/* Vänster: bild */}
-          <div
-            className="relative h-[250px] sm:h-[320px] md:h-[400px] lg:h-[600px] xl:h-[800px]"
-            style={{
-              backgroundImage: "url('/Elegance.png')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          />
+          <div className="relative h-[250px] sm:h-[320px] md:h-[400px] lg:h-[600px] xl:h-[800px]"><Image src="/Elegance.png" alt="Rent kontor efter företagsstädning" fill loading="lazy" sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover object-center" /></div>
 
           {/* Höger: turkos panel med accordion */}
           <div className="bg-[#00ada1] text-white">
@@ -267,7 +262,7 @@ export default function Page() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-8 sm:mb-10 md:mb-12">
             <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-semibold tracking-tight text-slate-900 px-2">
-              Kontakta Oss
+              Kontakta oss
             </h2>
             <p className="mt-3 sm:mt-4 max-w-2xl mx-auto text-slate-600 text-base sm:text-lg px-2">
               Varje företag är unikt, och det är er städning också. Kontakta oss
@@ -500,7 +495,7 @@ export default function Page() {
                     <p className="text-white font-medium leading-relaxed text-sm sm:text-base">
                       Emil Sjögrens väg 16A
                       <br />
-                      74143 Knivsta
+                      741 43 Knivsta
                     </p>
                   </div>
 
@@ -514,7 +509,7 @@ export default function Page() {
                           href="tel:+46108085625"
                           className="text-white hover:text-[#0c8a84] transition-colors duration-200"
                         >
-                          +46 10 808 56 25
+                          010-808 56 25
                         </a>
                       </p>
                       <p className="font-medium text-sm sm:text-base">
