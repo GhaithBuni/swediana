@@ -1,6 +1,33 @@
-// Thin helper to push events to the Google Tag Manager dataLayer.
-// Never include personal data (name, email, phone, address, personnummer, etc.)
-// in the objects passed here.
+// Unified analytics for swediana.se.
+//
+// ONE canonical event set, sent to GA4 (G-X6VVYMMNEC) via gtag.js
+// through trackEvent()/trackEventOnce() below. GTM (GTM-P4B23ZJP) must
+// NOT also fire GA4 tags for these event names, or every conversion
+// double-counts. Legacy names (click_phone, contact_form_submit) are
+// removed from the code; do not recreate them in GTM.
+//
+// Canonical events:
+//   view_service      { service, city?, page_path }
+//   calculator_use    { service, city?, property_size, value, currency }
+//   booking_start     { service }
+//   booking_step      { service, step }
+//   booking_error     { service, step, error_type? }   (never PII/messages)
+//   booking_complete  { service, booking_id, transaction_id, value,
+//                       currency: "SEK", city?, property_size? }
+//                       — only after confirmed backend success
+//   generate_lead     { form_name, service?, transaction_id?, value?,
+//                       currency?, city?, property_size? } — once per lead
+//   phone_click       { phone_number, page_path }  (company number only)
+//   email_click       { email_address, page_path } (company address only)
+//   callback_request  { service, step?, form_name }
+//
+// Consent Mode (layout.tsx + CookieConsent) gates storage: with
+// analytics_storage/ad_storage denied, hits are cookieless/modelled and
+// no Ads conversion cookie is set until the visitor accepts.
+//
+// NEVER pass personal data (customer name, email, phone, address,
+// postcode, date, personnummer, message) in params. sanitize() below
+// drops known PII keys as a safety net, but callers must not rely on it.
 
 declare global {
   interface Window {
@@ -9,64 +36,115 @@ declare global {
   }
 }
 
-export type DataLayerEvent = {
-  event: string;
-  [key: string]: unknown;
-};
-
-/**
- * Push an event to window.dataLayer.
- * Safe to call from client components; no-ops during SSR.
- */
-export function pushDataLayer(obj: DataLayerEvent): void {
-  if (typeof window === "undefined") return;
-  window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push(obj);
-}
-
 export type AnalyticsEventParams = Record<
   string,
   string | number | boolean | undefined
 >;
 
+const PII_KEYS = new Set([
+  "name", "email", "phone", "telefon", "address", "addressStreet",
+  "adress", "postcode", "postnummer", "postalcode", "date", "datum",
+  "pnr", "personalNumber", "personnummer", "message", "subject",
+]);
+
+function sanitize(params: AnalyticsEventParams): AnalyticsEventParams {
+  const clean: AnalyticsEventParams = {};
+  for (const [key, value] of Object.entries(params)) {
+    if (value === undefined || value === "") continue;
+    if (PII_KEYS.has(key)) continue;
+    clean[key] = value;
+  }
+  return clean;
+}
+
 /**
- * Send an event straight to GA4 via gtag.js (G-X6VVYMMNEC, loaded in
- * src/app/layout.tsx). Consent Mode already gates storage: with
- * analytics_storage/ad_storage denied the hit is sent cookieless and
- * modelled, and no Ads conversion cookie is set until the visitor
- * accepts in CookieConsent.
- *
- * Use this — not pushDataLayer — for the conversion events
- * (generate_lead, phone_click, email_click) so they reach GA4 even
- * if the GTM container (GTM-P4B23ZJP) has no GA4 event tags.
- * Do NOT also create GTM GA4 tags for these same event names, and do
- * not map the legacy dataLayer events (booking_complete, click_phone,
- * kontakt's dataLayer generate_lead) to the same GA4 conversions:
- * either would double-count.
- *
- * Never include personal data (name, email, phone of the customer,
- * address, personnummer) in params. The company's own phone number /
- * email address as link targets are fine.
+ * Push a non-GA4 event to the GTM dataLayer. Reserved for
+ * consent_updated (CookieConsent) as a GTM trigger. Do not use this
+ * for the canonical GA4 events above — use trackEvent().
  */
+export function pushDataLayer(obj: {
+  event: string;
+  [key: string]: unknown;
+}): void {
+  if (typeof window === "undefined") return;
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push(obj);
+}
+
+/** Send one canonical event to GA4 via gtag.js. No-ops during SSR. */
 export function trackEvent(
   name: string,
   params: AnalyticsEventParams = {},
 ): void {
   if (typeof window === "undefined") return;
   try {
+    const clean = sanitize(params);
     if (typeof window.gtag === "function") {
-      window.gtag("event", name, params);
+      window.gtag("event", name, clean);
       return;
     }
-    // gtag.js not loaded yet (or blocked): queue in the same
-    // arguments-style shape the gtag stub in layout.tsx uses, so
-    // gtag.js processes it on load. This does not trigger GTM
-    // custom-event triggers (no `event` key), so no double count.
+    // gtag.js not loaded yet (or blocked): queue in the arguments-style
+    // shape the gtag stub in layout.tsx uses, so gtag.js processes it
+    // on load. No `event` key, so GTM custom-event triggers do not
+    // also fire it (no double count).
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push(
-      ["event", name, params] as unknown as Record<string, unknown>,
+      ["event", name, clean] as unknown as Record<string, unknown>,
     );
   } catch {
     // Analytics must never break the page.
   }
+}
+
+/**
+ * trackEvent with a per-session dedupe guard (sessionStorage).
+ * Use for booking_complete / generate_lead keyed by transaction id so
+ * a remount, back-button or thank-you reload cannot double-count.
+ * (A brand-new session could re-fire; transaction_id lets GA4/Google
+ * Ads dedupe server-side.)
+ */
+export function trackEventOnce(
+  dedupeKey: string,
+  name: string,
+  params: AnalyticsEventParams = {},
+): void {
+  if (typeof window === "undefined") return;
+  const storageKey = `swediana_event_${dedupeKey}`;
+  try {
+    if (window.sessionStorage.getItem(storageKey)) return;
+    window.sessionStorage.setItem(storageKey, "1");
+  } catch {
+    // sessionStorage unavailable (private mode): fire anyway; the
+    // caller's own ref guard is the remaining protection.
+  }
+  trackEvent(name, params);
+}
+
+/**
+ * Coarse city from a Swedish postcode, for analytics only.
+ * Returns undefined when unsure — never send the postcode itself.
+ */
+export function cityFromPostcode(
+  postcode?: string | null,
+): string | undefined {
+  const digits = String(postcode ?? "").replace(/\D/g, "");
+  if (digits.length < 3) return undefined;
+  if (digits.startsWith("741")) return "Knivsta";
+  if (digits.startsWith("75")) return "Uppsala";
+  if (digits.startsWith("72")) return "Västerås";
+  const prefix = Number(digits.slice(0, 2));
+  if (prefix >= 10 && prefix <= 19) return "Stockholm";
+  return undefined;
+}
+
+/** Idempotency key for one booking attempt (reused across its retries). */
+export function newIdempotencyKey(): string {
+  try {
+    if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+      return crypto.randomUUID();
+    }
+  } catch {
+    // fall through
+  }
+  return `sw-${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
 }
