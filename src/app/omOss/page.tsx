@@ -3,6 +3,16 @@ import AboutGrid from "@/components/us/AboutGrid";
 import Value from "@/components/us/Value";
 import OmdomePage  from "@/components/us/OmdomePage";
 import FindUs from "@/components/us/FindUs";
+
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Om Swediana AB – städfirma i Uppsala & Stockholm",
+  description:
+    "Swediana AB är en städfirma i Uppsala och Stockholm med ISO 9001/14001, ID06, F-skatt och ansvarsförsäkring. Vi talar svenska, engelska, arabiska och turkiska.",
+  alternates: { canonical: "https://www.swediana.se/omOss" },
+};
+
 export default function Page() {
   return (
     <div>
@@ -29,3 +39,5 @@ export default function Page() {
     </div>
   );
 }
+
+
