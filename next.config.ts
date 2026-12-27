@@ -36,6 +36,17 @@ const nextConfig = {
         destination: "/flyttstadning-uppsala",
         permanent: true,
       },
+      // Thin form-only pages -> full info pages (forms moved to /boka-*)
+      {
+        source: "/flytthjalp",
+        destination: "/flytthjalpinfo",
+        permanent: true,
+      },
+      {
+        source: "/byggstad",
+        destination: "/byggstadinfo",
+        permanent: true,
+      },
       // Duplicate/placeholder pages
       {
         source: "/demo",
