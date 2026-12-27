@@ -275,9 +275,9 @@ const onSubmit = async (data: KontaktFormValues) => {
                           Öppettider
                         </p>
                         <p className="text-white font-medium leading-relaxed">
-                          Mån-Fre: 09:00 - 17:00
+                          Öppet alla dagar
                           <br />
-                          Lör-Sön: Stängt
+                          även helger
                         </p>
                       </div>
                     </div>
@@ -291,21 +291,21 @@ const onSubmit = async (data: KontaktFormValues) => {
                     <div className="flex items-center gap-4">
                       <a
                         aria-label="Instagram"
-                        href="https://instagram.com"
+                        href="https://www.instagram.com/swediana/"
                         className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110"
                       >
                         <Instagram size={20} />
                       </a>
                       <a
                         aria-label="Facebook"
-                        href="https://facebook.com"
+                        href="https://www.facebook.com/swediana"
                         className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110"
                       >
                         <Facebook size={20} />
                       </a>
                       <a
                         aria-label="TikTok"
-                        href="https://tiktok.com"
+                        href="https://www.tiktok.com/@swediana"
                         className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110"
                       >
                         <Music2 size={20} />
