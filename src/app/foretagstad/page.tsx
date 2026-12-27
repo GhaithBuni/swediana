@@ -519,9 +519,9 @@ export default function Page() {
                       Öppettider
                     </p>
                     <p className="text-white font-medium leading-relaxed text-sm sm:text-base">
-                      Mån-Fre: 09:00 - 17:00
+                      Öppet alla dagar
                       <br />
-                      Lör-Sön: Stängt
+                      även helger
                     </p>
                   </div>
                 </div>
@@ -535,7 +535,7 @@ export default function Page() {
                 <div className="flex items-center gap-3 sm:gap-4">
                   <a
                     aria-label="Instagram"
-                    href="https://instagram.com"
+                    href="https://www.instagram.com/swediana/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110 touch-manipulation"
@@ -544,7 +544,7 @@ export default function Page() {
                   </a>
                   <a
                     aria-label="Facebook"
-                    href="https://facebook.com"
+                    href="https://www.facebook.com/swediana"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110 touch-manipulation"
@@ -553,7 +553,7 @@ export default function Page() {
                   </a>
                   <a
                     aria-label="TikTok"
-                    href="https://tiktok.com"
+                    href="https://www.tiktok.com/@swediana"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110 touch-manipulation"
