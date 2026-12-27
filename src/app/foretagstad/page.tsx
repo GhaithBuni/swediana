@@ -109,6 +109,20 @@ export default function Page() {
         </p>
       </section>
 
+      {/* Pris */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-4 text-center">
+        <p className="text-lg sm:text-xl md:text-2xl font-bold text-[#007a7b]">
+          Företagsstädning: 400 kr/timme
+        </p>
+        <p className="mt-2 text-sm sm:text-base md:text-lg max-w-3xl mx-auto leading-relaxed">
+          Fast timpris utan dolda avgifter. Ring{" "}
+          <a href="tel:+46108085625" className="font-semibold underline">
+            010-808 56 25
+          </a>{" "}
+          så tar vi fram ett upplägg för er lokal.
+        </p>
+      </section>
+
       {/* Vad ingår i kontorsstädning */}
       <section className="mx-auto w-full px-4 sm:px-6 lg:w-[90%] xl:w-[85%] py-8 sm:py-10 md:py-14">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 overflow-hidden rounded-none lg:rounded-lg shadow-lg">
