@@ -30,7 +30,7 @@ const testimonials: Testimonial[] = [
     id: 3,
     quote: "Professionell service från början till slut. Våra fönster har aldrig varit renare. Kommer definitivt anlita Swediana igen.",
     name: "Marcus Lindberg",
-    role: "Fönsterputs, Västerås"
+    role: "Fönsterputs, Uppsala"
   },
   {
     id: 4,
