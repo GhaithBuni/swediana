@@ -7,6 +7,7 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import Script from "next/script";
+import Image from "next/image";
 
 type FaqItem = { q: string; a: string };
 
@@ -17,11 +18,15 @@ const faqs: FaqItem[] = [
   },
   {
     q: "Tar ni extra betalt för förrådsflytt?",
-    a: "Nej, det är inkluderat i priset – Ingen extra avgift.",
+    a: "Nej, vid flytthjälp är förrådsflytt inkluderat i priset – ingen extra avgift. Städning av förråd ingår däremot inte i flyttstädningens grundpris.",
   },
   {
     q: "Ingår RUT-avdrag i ert pris?",
-    a: "Ja, vi hanterar RUT-avdraget direkt på fakturan enligt Skatteverkets regler.",
+    a: "Priserna för flyttstädning visas efter RUT-avdrag. Det förutsätter att du har RUT-utrymme kvar och uppfyller Skatteverkets villkor – vi ansöker om avdraget åt dig och det dras direkt på fakturan. Saknar du RUT-utrymme betalar du priset före RUT-avdrag.",
+  },
+  {
+    q: "Vad ingår i flyttstädningen – och vad kostar extra?",
+    a: "Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår. Tillval som persienner, extra badrum/toalett och inglasad duschhörna, liksom städning av balkong, förråd eller garage, ingår inte i grundpriset. Eventuella tillägg godkänns alltid av dig i förväg.",
   },
 ];
 
@@ -53,15 +58,7 @@ export default function Page() {
         {/* HERO — full-bleed, responsive + safe viewport heights */}
         {/* Header Section */}
         <div className="relative flex items-center h-[65vh] md:h-[70vh] lg:h-[100vh]">
-          <div
-            className="absolute inset-0 bg-[url('/1.jpg')] bg-cover bg-center bg-no-repeat"
-            style={{
-              backgroundImage: "url('/faq.png')",
-              backgroundSize: "cover",
-              backgroundPosition: "center",
-              backgroundRepeat: "no-repeat",
-            }}
-          ></div>
+          <Image src="/faq.png" alt="Vanliga frågor om flyttstädning och flytthjälp" fill priority sizes="100vw" className="absolute inset-0 object-cover object-center" />
           <h1
             className="
               text-white font-bold drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)]
