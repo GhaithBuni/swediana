@@ -3,6 +3,16 @@
 import { faqItemsByggstad } from "../util/items";
 import FAQTilesCollapsing from "@/components/FAQTiles";
 
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Byggstädning i Uppsala & Stockholm – ID06 och ISO",
+  description:
+    "Professionell byggstädning i Uppsala och Stockholm. ID06, ISO 9001/14001 och ansvarsförsäkring. Begär kostnadsfri offert på 010-808 56 25.",
+  alternates: { canonical: "https://www.swediana.se/byggstadinfo" },
+};
+
+
 export default function Page() {
   return (
     <main className="overflow-x-hidden">
@@ -383,14 +393,14 @@ export default function Page() {
           </p>
 
           <p className="text-base sm:text-lg md:text-xl text-white text-opacity-95 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed drop-shadow-md px-2">
-            För att ge dig ett exakt byggstäd pris – oavsett om du behöver
-            byggstäd pris per kvm eller ett fast pris – behöver vi veta mer om
-            projektets omfattning.
+            Priset för byggstädning sätts efter besiktning av projektet –
+            ring 010-808 56 25 eller begär en kostnadsfri offert så får du
+            ett fast pris innan vi börjar.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center items-center">
             <a
-              href="/byggstad"
+              href="/boka-byggstad"
               className="inline-flex items-center justify-center gap-2 bg-white text-[#00bfa5] px-6 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-xl font-bold text-base sm:text-lg shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 w-full sm:w-auto touch-manipulation"
             >
               <svg
@@ -468,3 +478,4 @@ export default function Page() {
     </main>
   );
 }
+
