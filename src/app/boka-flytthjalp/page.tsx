@@ -9,8 +9,8 @@ import SummaryCard from "@/components/SummaryCard";
 import AddressSection from "@/components/AddressSection";
 import { useBookingStore } from "@/stores/bookingStore";
 import { initialBookingSchema } from "../schema/schema";
-import { Alert, AlertDescription } from "@/components/ui/alert";
-import { pushDataLayer } from "@/lib/analytics";
+import { trackEvent } from "@/lib/analytics";
+import BookingFallback from "@/components/BookingFallback";
 
 const Page = () => {
   const {
@@ -35,10 +35,14 @@ const Page = () => {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isLoading, setIsLoading] = useState(false);
   const [visible, setVisible] = useState(false);
+  const [priceError, setPriceError] = useState(false);
+  const loadingRef = useRef(false);
+  const startedRef = useRef(false);
 
   const onclick = async () => {
-    // Clear previous errors
+    if (loadingRef.current) return; // duplicate-submit guard
     setErrors({});
+    setPriceError(false);
 
     // Get current values
     const sz = Number(sizeRef.current?.value || 0);
@@ -77,23 +81,38 @@ const Page = () => {
       return;
     }
 
-    // All valid - proceed
-    pushDataLayer({ event: "booking_start", service: "Flytthjälp" });
+    if (!startedRef.current) {
+      startedRef.current = true;
+      trackEvent("booking_start", { service: "Flytthjälp" });
+    }
+    loadingRef.current = true;
     setIsLoading(true);
     try {
       setSize(sz);
-
-      // Call postPhoneNumber first
-      await postPhoneNumber(phone, process.env.NEXT_PUBLIC_API_KEY!);
-
-      // Then fetch prices
+      // Capture the callback number best-effort: a failure here must
+      // not block the price/booking flow.
+      try {
+        await postPhoneNumber(phone, process.env.NEXT_PUBLIC_API_KEY!);
+      } catch {
+        // ignored; price fetch below decides the UI state
+      }
       await fetchPrices(process.env.NEXT_PUBLIC_API_KEY!);
-    } catch (error) {
-      console.error("Failed to process request:", error);
-      setErrors({ general: "Kunde inte hämta priser. Försök igen." });
-    } finally {
-      setIsLoading(false);
+      trackEvent("booking_step", { service: "Flytthjälp", step: "price_shown" });
       setVisible(true);
+    } catch {
+      // Backend/price failure: keep entered data, show callback
+      // fallback + retry, never a 0 kr price, never the details form
+      // with an unknown price (previously visible=true in finally).
+      trackEvent("booking_error", {
+        service: "Flytthjälp",
+        step: "price_fetch",
+        error_type: "api_error",
+      });
+      setPriceError(true);
+      setVisible(false);
+    } finally {
+      loadingRef.current = false;
+      setIsLoading(false);
     }
   };
 
@@ -204,12 +223,13 @@ const Page = () => {
           </div>
         </div>
 
-        {errors.general && (
-          <Alert variant="destructive" className="w-full">
-            <AlertDescription className="text-sm">
-              {errors.general}
-            </AlertDescription>
-          </Alert>
+        {priceError && (
+          <BookingFallback
+            service="Flytthjälp"
+            step="price_fetch"
+            onRetry={onclick}
+            initialPhone={phoneRef.current?.value || ""}
+          />
         )}
 
         <Button
