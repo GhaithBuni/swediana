@@ -24,12 +24,15 @@ export default function Page() {
           playsInline
           disablePictureInPicture
           controlsList="nodownload noremoteplayback"
-          poster="/hero-poster.jpg"
+          poster="/omOss/om-oss-hero.png"
           className="absolute z-0 w-auto min-w-full min-h-full max-w-none object-cover"
         >
           <source src="/omOss/clean.mp4" type="video/mp4" />
           Your browser does not support the video tag.
         </video>
+        <h1 className="relative z-10 text-white font-bold text-center drop-shadow-[0_2px_6px_rgba(0,0,0,0.55)] text-3xl sm:text-5xl md:text-6xl leading-tight px-4">
+          Om Swediana AB – städfirma i Uppsala, Knivsta och Stockholm
+        </h1>
       </div>
 
       <AboutGrid />
