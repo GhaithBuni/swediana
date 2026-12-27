@@ -8,6 +8,7 @@ import { faqItemsFlytthjalp } from "../util/items";
 import FAQTilesCollapsing from "@/components/FAQTiles";
 
 import type { Metadata } from "next";
+import { BreadcrumbSchema, FaqSchema, ServiceSchema } from "@/components/SeoSchema";
 
 export const metadata: Metadata = {
   title: "Flytthjälp i Uppsala & Stockholm – bärhjälp och transport",
@@ -24,17 +25,12 @@ export default function Page() {
 
   return (
     <div className="overflow-x-hidden">
+      <ServiceSchema name="Flytthjälp i Uppsala och Stockholm" description="Flytthjälp i Uppsala och Stockholm av Swediana AB – ISO 9001/14001, ID06 och ansvarsförsäkring." path="/flytthjalpinfo" areaServed={["Uppsala", "Knivsta", "Stockholm"]} />
+      <FaqSchema faqs={faqItemsFlytthjalp.map((f) => ({ q: f.question, a: f.answer }))} />
+      <BreadcrumbSchema items={[{ name: "Flytthjälp", path: "/flytthjalpinfo" }]} />
       {/* Header Section */}
       <div className="relative flex items-center h-[50vh] sm:h-[60vh] md:h-[70vh] lg:h-[100vh]">
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('/Turquoise_Elegance_upscaled.png')",
-            backgroundSize: "cover",
-            backgroundPosition: "center",
-            backgroundRepeat: "no-repeat",
-          }}
-        ></div>
+        <Image src="/Turquoise_Elegance_upscaled.png" alt="Flytthjälp i Uppsala och Stockholm" fill priority sizes="100vw" className="absolute inset-0 object-cover object-center" />
 
         <div className="relative z-10 w-full px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
@@ -72,7 +68,7 @@ export default function Page() {
             logistik ta över. Swediana AB erbjuder komplett och trygg flytthjälp
             för privatpersoner och företag över hela landet. Från första
             kartongen till den sista flyttstädningen – vi hanterar hela
-            processen smidigt, professionellt och med full fokus på din
+            processen smidigt, professionellt och med fullt fokus på din
             trygghet.
           </p>
          
@@ -344,7 +340,7 @@ export default function Page() {
         <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-6 md:gap-12">
           {/* Left title */}
           <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight">
-            FAQ – Vanliga Frågor &amp; Pris/Rutiner
+            FAQ – Vanliga frågor om pris och rutiner
             <span className="block text-teal-700">Flytthjälp</span>
           </h2>
 
