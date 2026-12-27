@@ -44,7 +44,7 @@ export default function AboutGrid() {
       <div className="grid grid-cols-1 gap-6 md:gap-8 lg:grid-cols-3">
         {/* Story card */}
         <article className="rounded-3xl bg-teal-700 p-6 md:p-8 lg:p-10 text-white lg:col-span-2">
-          <StatPill text="Om Oss" />
+          <StatPill text="Om oss" />
           <h2 className="mt-4 text-4xl leading-tight font-semibold md:text-5xl">
             Vår resa började
             <br /> 2020
