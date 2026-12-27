@@ -137,12 +137,12 @@ export default function Services() {
         variants={headerVariants}
         className="text-center mb-8 sm:mb-12 lg:mb-16"
       >
-        <motion.h1 
+        <motion.h2 
           variants={headerVariants}
           className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl "
         >
           Professionella städtjänster
-        </motion.h1>
+        </motion.h2>
         <motion.h2 
           variants={headerVariants}
           className="text-xl sm:text-2xl md:text-3xl lg:text-4xl mt-2 sm:mt-3  leading-tight px-2"

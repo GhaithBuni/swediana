@@ -104,14 +104,14 @@ export default function BookingFlowPage() {
     <main className="mt-10" ref={ref}>
       <section className="relative mx-auto max-w-7xl px-6 py-16">
         {/* Titel */}
-        <motion.h1 
+        <motion.h2 
           initial="hidden"
           animate={isInView ? "visible" : "hidden"}
           variants={titleVariants}
           className="text-center text-2xl md:text-5xl"
         >
           Få tillbaka din tid – så enkelt är det att boka städning
-        </motion.h1>
+        </motion.h2>
 
         {/* Dotted wave background (visa på md+) */}
         <motion.svg

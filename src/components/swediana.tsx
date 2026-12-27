@@ -139,12 +139,12 @@ export default function SwedianaPage() {
           variants={containerVariants}
           className="relative mx-auto max-w-7xl px-6 py-8 text-center"
         >
-          <motion.h1 
+          <motion.h2 
             variants={titleVariants}
             className="text-4xl md:text-6xl font-bold"
           >
             Swediana!
-          </motion.h1>
+          </motion.h2>
 
           {/* Collage-grid */}
           <motion.div 

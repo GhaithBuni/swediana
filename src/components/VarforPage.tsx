@@ -115,7 +115,7 @@ export default function VarforPage() {
             variants={cardVariants}
             className="mx-auto max-w-5xl rounded-md bg-white p-8 md:p-12 shadow-2xl"
           >
-            <motion.h1 
+            <motion.h2 
               initial={{ opacity: 0, y: 20 }}
               animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
               transition={{ delay: 0.3, duration: 0.6 }}
@@ -123,7 +123,7 @@ export default function VarforPage() {
             >
               Varför välja Swediana för din flytt
               <br className="hidden md:block" /> och städning?
-            </motion.h1>
+            </motion.h2>
             
             <motion.p 
               initial={{ opacity: 0, y: 20 }}
