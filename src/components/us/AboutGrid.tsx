@@ -50,14 +50,14 @@ export default function AboutGrid() {
             <br /> 2020
           </h2>
           <p className="mt-4 max-w-2xl text-white/90">
-            Vi ville satsa på att ha trygga, lojala och kompetenta medarbetare. För oss handlar det om mer än bara städning – det handlar om att skapa en hållbar arbetsmiljö. Vi erbjuder våra anställda fast anställning, konkurrenskraftiga löner, tjänstepensioner och försäkringar, vilket skapar en känsla av trygghet och tillhörighet. Det skapar även långsiktiga och nöjda kunder!
+            Vi ville satsa på att ha trygga, lojala och kompetenta medarbetare. För oss handlar det om mer än bara städning – det handlar om att skapa en hållbar arbetsmiljö. Vi arbetar med ISO 9001 och ISO 14001, ID06 för alla medarbetare, F-skatt och ansvarsförsäkring – och lämnar 14 dagars besiktningsgaranti på flyttstädning. Det skapar trygghet för dig som kund!
           </p>
         </article>
 
         {/* Right column (two stacked cards) */}
         <div className="grid grid-cols-1 gap-6 md:gap-8">
-          <StatCard value="500+" label="Bokningar"  />
-          <StatCard value="5+" label="Regioner"  />
+          <StatCard value="14 dagar" label="Besiktningsgaranti"  />
+          <StatCard value="ISO" label="9001 & 14001 · ID06"  />
         </div>
 
         {/* Big image */}
@@ -76,9 +76,9 @@ export default function AboutGrid() {
         <div className="rounded-3xl bg-teal-50 p-6 md:p-8 flex flex-col justify-between">
           <div>
             <div className="text-4xl md:text-5xl font-semibold text-teal-700 tracking-tight">
-              98%
+              4,3/5
             </div>
-            <p className="mt-1 text-teal-700/70">Nöjda kunder</p>
+            <p className="mt-1 text-teal-700/70">Omdömen på Reco (38)</p>
           </div>
 
           
