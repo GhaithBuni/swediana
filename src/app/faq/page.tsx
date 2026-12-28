@@ -18,15 +18,15 @@ const faqs: FaqItem[] = [
   },
   {
     q: "Tar ni extra betalt för förrådsflytt?",
-    a: "Nej, vid flytthjälp är förrådsflytt inkluderat i priset – ingen extra avgift. Städning av förråd ingår däremot inte i flyttstädningens grundpris.",
+    a: "Nej, vid flytthjälp är förrådsflytt inkluderat i priset – ingen extra avgift. Städning av förråd ingår också i flyttstädningens fasta pris.",
   },
   {
     q: "Ingår RUT-avdrag i ert pris?",
     a: "Priserna för flyttstädning visas efter RUT-avdrag. Det förutsätter att du har RUT-utrymme kvar och uppfyller Skatteverkets villkor – vi ansöker om avdraget åt dig och det dras direkt på fakturan. Saknar du RUT-utrymme betalar du priset före RUT-avdrag.",
   },
   {
-    q: "Vad ingår i flyttstädningen – och vad kostar extra?",
-    a: "Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår. Tillval som persienner, extra badrum/toalett och inglasad duschhörna, liksom städning av balkong, förråd eller garage, ingår inte i grundpriset. Eventuella tillägg godkänns alltid av dig i förväg.",
+    q: "Vad ingår i flyttstädningen?",
+    a: "Allt ingår i det fasta priset: fönsterputs, städmaterial, persienner, extra badrum/toalett, inglasad duschhörna samt städning av balkong, förråd och garage. Inga tillval, inga dolda avgifter – du betalar aldrig mer än det fasta priset (vid kraftig nedsmutsning kan ett tillägg tillkomma, alltid godkänt av dig i förväg).",
   },
 ];
 
