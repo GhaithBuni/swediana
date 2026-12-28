@@ -132,7 +132,7 @@ function computePriceDetails(args: {
     // Cleaning extras: some fixed, some quantity
     Object.entries(cleaningExtra || {}).forEach(([k, v]) => {
       const apiKey = CLEANING_KEY_MAP[k] ?? k;
-      const unit = Number(cleaningTable[apiKey] ?? 0);
+      void cleaningTable; const unit = 0; // Allt ingår – inga tillvalsavgifter (Ali 2026-12-28)
 
       if (typeof v === "number" && v > 0) {
         const amt = unit * v;
@@ -141,7 +141,7 @@ function computePriceDetails(args: {
           key: `clean-${k}`,
           label: CLEANING_LABELS[k] ?? k,
           amount: amt,
-          meta: `${v} × ${unit} kr`,
+          meta: `${v} st – ingår`,
         });
       } else if (v === "JA") {
         cleaningExtras += unit;

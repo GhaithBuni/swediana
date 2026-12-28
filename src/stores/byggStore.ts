@@ -78,7 +78,7 @@ function computePriceDetails(args: {
 
   Object.entries(extras || {}).forEach(([k, v]) => {
     const apiKey = KEY_MAP[k] ?? k;
-    const unit = Number(t[apiKey] ?? 0);
+    void t; const unit = 0; // Allt ingår – inga tillvalsavgifter (Ali 2026-12-28)
     if (k === "Persienner") {
       const qty = Number(v || 0);
       if (qty > 0) {
@@ -88,7 +88,7 @@ function computePriceDetails(args: {
           key: k,
           label: LABELS[k] ?? k,
           amount: amt,
-          meta: `${qty} × ${unit} kr`,
+          meta: `${qty} st – ingår`,
         });
       }
     } else {
