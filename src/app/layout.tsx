@@ -155,7 +155,7 @@ export default function RootLayout({
 
         {/* Google Tag (gtag.js) */}
         <Script
-          src="https://www.googletagmanager.com/gtag/js?id=G-X6VVYMMNEC"
+          src="https://www.googletagmanager.com/gtag/js?id=G-BVQYHZRKRE"
           strategy="afterInteractive"
         />
         <Script id="gtag-init" strategy="afterInteractive">
@@ -163,7 +163,7 @@ export default function RootLayout({
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
             gtag('js', new Date());
-            gtag('config', 'G-X6VVYMMNEC');
+            gtag('config', 'G-BVQYHZRKRE');
           `}
         </Script>
       </head>
