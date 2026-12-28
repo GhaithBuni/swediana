@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: "Ingår fönsterputs och vitvaror?",
-    a: "Ja. Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår, liksom tvättmaskin, torktumlare, badrumsglas och speglar. Tillval som persienner, extra badrum/toalett och inglasad duschhörna, liksom städning av balkong, förråd eller garage, ingår inte i grundpriset. Eventuella tillägg godkänns alltid av dig i förväg.",
+    a: "Ja. Allt ingår i det fasta priset: fönsterputs, städmaterial, persienner, extra badrum/toalett, inglasad duschhörna samt städning av balkong, förråd och garage. Inga tillval, inga dolda avgifter – du betalar aldrig mer än det fasta priset (vid kraftig nedsmutsning kan ett tillägg tillkomma, alltid godkänt av dig i förväg).",
   },
   {
     q: "Vad innebär besiktningsgarantin?",
