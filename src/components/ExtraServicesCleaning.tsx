@@ -63,12 +63,11 @@ export default function ExtraServices({
   return (
     <section className="space-y-6">
       <h3 className="text-2xl font-semibold text-primary-foreground">
-        Extra tjänster
+        Ingår i priset
       </h3>
       <p className="text-foreground/80">
-        Tillvalen nedan ingår inte i grundpriset. Priset för varje tillval
-        visas i sammanfattningen innan du bokar – eventuella tillägg godkänns
-        alltid av dig i förväg.
+        Allt nedan ingår i det fasta priset – inga tillval och inga extra
+        avgifter. Ange bara vad som finns i bostaden så planerar vi rätt.
       </p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">

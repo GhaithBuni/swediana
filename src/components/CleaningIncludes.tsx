@@ -72,6 +72,7 @@ export default function CleaningIncludes() {
                 och radiatorer
               </li>
               <li>Garderober, in- och utvändigt</li>
+              <li>Persienner, extra badrum/toalett, inglasad duschhörna samt balkong, förråd och garage – allt ingår i det fasta priset</li>
             </ul>
           </AccordionContent>
         </AccordionItem>
@@ -91,14 +92,6 @@ export default function CleaningIncludes() {
                 Vi torkar inte av väggar och tak med risk för att
                 nyansskillnader kan uppstå eller att färgen släpper. Vi
                 dammtorkar endast väggarna
-              </li>
-              <li>
-                Persienner, extra badrum, extra toalett och inglasad
-                duschhörna är tillval och ingår inte i grundpriset
-              </li>
-              <li>
-                Städning av balkong, förråd och garage ingår inte i
-                grundpriset och utförs efter överenskommelse
               </li>
               <li>
                 Frysen ska vara avfrostad och tömd innan städningen
