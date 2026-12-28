@@ -1,6 +1,6 @@
 // Unified analytics for swediana.se.
 //
-// ONE canonical event set, sent to GA4 (G-X6VVYMMNEC) via gtag.js
+// ONE canonical event set, sent to GA4 (G-BVQYHZRKRE) via gtag.js
 // through trackEvent()/trackEventOnce() below. GTM (GTM-P4B23ZJP) must
 // NOT also fire GA4 tags for these event names, or every conversion
 // double-counts. Legacy names (click_phone, contact_form_submit) are
