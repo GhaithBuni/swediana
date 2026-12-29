@@ -56,7 +56,10 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
     "typical",
   );
 
-  const [apartmentKeys, setApartmentKeys] = React.useState<string>("");
+  // Default to a valid backend enum value (shown selected below).
+  // "" was sent as apartmentKeys:"" and failed backend enum validation.
+  const [apartmentKeys, setApartmentKeys] =
+    React.useState<string>("Jag ska vara hemma");
   const [timeWindow, setTimeWindow] = React.useState<string>("");
 
   const [status, setStatus] = React.useState<{
@@ -264,11 +267,15 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
                   email: String(f.email),
                   phone: result.data.phone,
                   personalNumber: result.data.pnr,
-                  message: [String(f.message || ""), `Önskad tid: ${timeWindow || "Flexibel – ni väljer"}`, f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}${cityFromPostcode(postcode) ? ` ${cityFromPostcode(postcode)}` : ""}` : "", withRut ? "Pris med RUT" : "Pris utan RUT (före RUT-avdrag)"].filter(Boolean).join(" | "),
-                  keys: apartmentKeys as
-                    | "Jag ska lämna nycklarna till er"
-                    | "Jag ska vara hemma"
-                    | undefined,
+                  message: [String(f.message || ""), `Önskad tid: ${timeWindow || "Flexibel – ni väljer"}`, apartmentKeys === "Kodlås / portkod – se meddelande" ? "Nycklar: Kodlås / portkod – se meddelande" : "", f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}${cityFromPostcode(postcode) ? ` ${cityFromPostcode(postcode)}` : ""}` : "", withRut ? "Pris med RUT" : "Pris utan RUT (före RUT-avdrag)"].filter(Boolean).join(" | "),
+                  // Backend enum only allows the two values below.
+                  // "Kodlås / portkod" is kept in the message above and
+                  // mapped to key handover; empty falls back to at-home.
+                  keys:
+                    apartmentKeys === "Jag ska lämna nycklarna till er" ||
+                    apartmentKeys === "Kodlås / portkod – se meddelande"
+                      ? "Jag ska lämna nycklarna till er"
+                      : "Jag ska vara hemma",
                   date: selectedYmd,
                   addressStreet: String(f.addressStreet || ""),
                   cleanType: cleanType as "typical" | "inspection" | undefined,

@@ -63,7 +63,10 @@ export default function BookingDetails() {
   }>({ type: "idle" });
 
   const [errors, setErrors] = React.useState<Record<string, string>>({});
-  const [apartmentKeys, setApartmentKeys] = React.useState<string>("");
+  // Default to a valid backend enum value (shown selected below).
+  // "" was sent as apartmentKeys:"" and failed backend enum validation.
+  const [apartmentKeys, setApartmentKeys] =
+    React.useState<string>("Jag ska vara hemma");
 
   // Clear error when user starts typing
   const clearError = (field: string) => {
@@ -256,10 +259,12 @@ export default function BookingDetails() {
                 email: String(f.email),
                 phone: String(f.phone || ""),
                 pnr: String(f.pnr || ""),
-                keys: apartmentKeys as
-                  | "Jag ska lämna nycklarna till er"
-                  | "Jag ska vara hemma"
-                  | undefined,
+                // Backend enum only allows the two values below;
+                // anything else (incl. empty) falls back to at-home.
+                keys:
+                  apartmentKeys === "Jag ska lämna nycklarna till er"
+                    ? "Jag ska lämna nycklarna till er"
+                    : "Jag ska vara hemma",
                 message: String(f.message || ""),
                 date: String(f.date || ""),
                 addressStreet: String(f.addressStreet || ""),
