@@ -130,6 +130,7 @@ const Footer = () => (
           </div>
         </div>
       </div>
+      <p className="mb-4 text-center text-sm text-gray-600">ISO 9001 (kvalitet) · ISO 14001 (miljö) · ID06 på all personal · F-skatt · Ansvarsförsäkring</p>
       {/* Stämpel-sektion */}
       <div className="mb-12 w-full">
         <div
