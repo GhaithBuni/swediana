@@ -67,7 +67,7 @@ function TrustLine({ className = "" }: { className?: string }) {
     <p className={className}>
       {trustItems.join(" · ")} ·{" "}
       <a href="https://www.reco.se/swediana-ab" target="_blank" rel="noopener noreferrer" className="font-semibold underline underline-offset-4">
-        4,3/5 på Reco (38 omdömen)
+        ★★★★☆ 4,3/5 på Reco (38 omdömen)
       </a>
     </p>
   );
@@ -100,6 +100,7 @@ export default function FlyttstadningStockholmPage() {
             Eventuella tillägg godkänns alltid av dig i förväg. 14 dagars
             besiktningsgaranti och betala efter utfört arbete.
           </p>
+          <p className="mt-4 inline-block rounded-full bg-white/15 px-4 py-2 text-sm sm:text-base font-semibold">Allt ingår i det fasta priset: fönsterputs, persienner, extra badrum, balkong, förråd, garage och städmaterial – inga tillval, inga dolda avgifter.</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <a href="#pris" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Räkna ut ditt pris</a>
             <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Ring 010-808 56 25</a>
@@ -253,7 +254,7 @@ export default function FlyttstadningStockholmPage() {
             besiktningsgaranti. Betala efter utfört arbete.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/boka-flyttstadning" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Boka direkt</Link>
+            <Link href="/boka-flyttstadning" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Boka – svar inom en arbetsdag</Link>
             <Link href="/kontakt" className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Få gratis offert</Link>
             <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full border-2 border-white px-8 py-4 font-bold hover:scale-105 transition">Ring 010-808 56 25</a>
           </div>
