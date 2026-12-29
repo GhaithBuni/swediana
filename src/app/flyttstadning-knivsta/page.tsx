@@ -90,12 +90,13 @@ export default function FlyttstadningKnivstaPage() {
             vår checklista. Fönsterputs och städmaterial ingår, inklusive
             tvättmaskin och torktumlare – och 14 dagars besiktningsgaranti.
           </p>
+          <p className="mt-4 inline-block rounded-full bg-white/15 px-4 py-2 text-sm sm:text-base font-semibold">Allt ingår i det fasta priset: fönsterputs, persienner, extra badrum, balkong, förråd, garage och städmaterial – inga tillval, inga dolda avgifter.</p>
           <div className="mt-8 flex flex-col sm:flex-row gap-4">
             <Link
               href="/boka-flyttstadning"
               className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition"
             >
-              Begär gratis offert
+              Boka – svar inom en arbetsdag
             </Link>
             <a
               href="tel:+46108085625"
@@ -113,7 +114,7 @@ export default function FlyttstadningKnivstaPage() {
               rel="noopener noreferrer"
               className="font-semibold underline underline-offset-4 hover:text-[#28ebde]"
             >
-              4,3/5 på Reco (38 omdömen)
+              ★★★★☆ 4,3/5 på Reco (38 omdömen)
             </a>
           </p>
         </div>
@@ -210,7 +211,7 @@ export default function FlyttstadningKnivstaPage() {
             href="/boka-flyttstadning"
             className="inline-flex items-center justify-center rounded-full bg-[#007a7b] text-white px-8 py-4 font-bold shadow-lg hover:scale-105 transition"
           >
-            Begär gratis offert
+            Boka – svar inom en arbetsdag
           </Link>
           <a
             href="tel:+46108085625"
