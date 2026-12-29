@@ -27,6 +27,7 @@ const BokaFlyttstadningPage = () => {
   const detailsRef = useRef<HTMLDivElement>(null);
   const [sizeInput, setSizeInput] = useState(0);
   const [ort, setOrt] = useState("");
+  const [withRut, setWithRut] = useState(true);
 
   // Prefill the area from the price calculator CTA
   // (/boka-flyttstadning?kvm=70). Read window.location in an effect instead
@@ -36,6 +37,7 @@ const BokaFlyttstadningPage = () => {
     const param = params.get("kvm");
     const ortParam = params.get("ort");
     if (ortParam && /^[A-Za-zÅÄÖåäö -]{2,30}$/.test(ortParam)) setOrt(ortParam);
+    if (params.get("rut") === "0") setWithRut(false);
     const kvm = param ? Number(param) : NaN;
     if (Number.isFinite(kvm) && kvm >= 1 && kvm <= 500) {
       const value = Math.round(kvm);
@@ -100,7 +102,7 @@ const BokaFlyttstadningPage = () => {
           Boka <span className="font-bold text-primary">Flyttstädning{ort ? ` i ${ort}` : ""}</span>
         </h1>
         <p className="text-foreground pb-3 sm:pb-4 text-base sm:text-lg max-w-2xl">
-          Allt ingår i det fasta priset. Fast pris efter RUT för komplett flyttstädning enligt vår
+          Allt ingår i det fasta priset. Fast pris {withRut ? "efter RUT" : "före RUT"} för komplett flyttstädning enligt vår
           checklista. Fönsterputs och städmaterial ingår, och eventuella
           tillägg godkänns alltid av dig i förväg. 14 dagars
           besiktningsgaranti. Ring oss på{" "}
@@ -114,7 +116,13 @@ const BokaFlyttstadningPage = () => {
       <div className="w-full lg:w-4/5 mx-auto px-4 sm:px-6 flex flex-col items-center gap-4 sm:gap-6">
         <p className="text-sm font-semibold text-teal-800" aria-live="polite">{visible ? "Steg 2 av 2 – dina uppgifter" : "Steg 1 av 2 – yta och postnummer"}</p>
         {sizeInput > 0 && (
-          <p className="rounded-full bg-[#e6f7f5] px-5 py-2 font-bold text-[#007a7b]">Ditt fasta pris: {new Intl.NumberFormat("sv-SE").format(calculateFlyttstadningPrice(sizeInput))} kr efter RUT · allt ingår · svar inom en arbetsdag</p>
+          <div className="flex flex-col items-center gap-2">
+            <p className="rounded-full bg-[#e6f7f5] px-5 py-2 font-bold text-[#007a7b]">Ditt fasta pris: {new Intl.NumberFormat("sv-SE").format(calculateFlyttstadningPrice(sizeInput) * (withRut ? 1 : 2))} kr {withRut ? "efter RUT" : "före RUT"} · allt ingår · svar inom en arbetsdag</p>
+            <div className="flex gap-2" role="group" aria-label="Pris med eller utan RUT">
+              <button type="button" onClick={() => setWithRut(true)} aria-pressed={withRut} className={`rounded-full px-4 py-1.5 text-sm font-bold ${withRut ? "bg-[#007a7b] text-white" : "bg-white text-teal-800 border border-teal-700"}`}>Med RUT</button>
+              <button type="button" onClick={() => setWithRut(false)} aria-pressed={!withRut} className={`rounded-full px-4 py-1.5 text-sm font-bold ${!withRut ? "bg-[#007a7b] text-white" : "bg-white text-teal-800 border border-teal-700"}`}>Utan RUT</button>
+            </div>
+          </div>
         )}
         <div className="w-full grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2">
           <div className="space-y-1">
@@ -187,18 +195,18 @@ const BokaFlyttstadningPage = () => {
           <div className="grid gap-6 sm:gap-8 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] max-w-full">
             <div className="space-y-6 sm:space-y-8 w-full min-w-0 pb-8">
               <section>
-                <BookingDetailsCleaning />
+                <BookingDetailsCleaning withRut={withRut} />
               </section>
               <details className="lg:hidden w-full max-w-full">
                 <summary className="cursor-pointer py-2 text-sm font-semibold text-teal-800">
                   Visa pris och vad som ingår
                 </summary>
-                <CleaningSummaryCard />
+                <CleaningSummaryCard withRut={withRut} />
               </details>
             </div>
             <div className="hidden lg:block">
               <div className="sticky top-24">
-                <CleaningSummaryCard />
+                <CleaningSummaryCard withRut={withRut} />
               </div>
             </div>
           </div>
