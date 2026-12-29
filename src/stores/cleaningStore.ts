@@ -428,12 +428,9 @@ export const useCleaningStore = create<CleaningState>()(
 
         const res = await fetch(`${apiBase}/cleaning`, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-            ...(customer.idempotencyKey
-              ? { "Idempotency-Key": customer.idempotencyKey }
-              : {}),
-          },
+          // No Idempotency-Key header: backend CORS preflight rejects the
+          // custom header and browser submit fails. idempotencyKey is in body.
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify(body),
         });
 
