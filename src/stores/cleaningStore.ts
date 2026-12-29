@@ -402,19 +402,26 @@ export const useCleaningStore = create<CleaningState>()(
           parkingDistance: s.address.distance,
 
           Persienner: s.extras.Persienner ?? 0,
-          badrum: s.extras.badrum ?? "NEJ",
-          toalett: s.extras.toalett ?? "NEJ",
-          Inglasadduschhörna: s.extras.Inglasadduschhörna ?? "NEJ",
+          // YesNo enums: "" must never reach backend (?? only catches null/undefined)
+          badrum: s.extras.badrum === "JA" ? "JA" : "NEJ",
+          toalett: s.extras.toalett === "JA" ? "JA" : "NEJ",
+          Inglasadduschhörna:
+            s.extras.Inglasadduschhörna === "JA" ? "JA" : "NEJ",
 
           name: customer.name,
           email: customer.email,
           phone: customer.phone,
           personalNumber: customer.personalNumber,
-          apartmentKeys: customer.keys,
+          // Backend enum: only these two values; ""/unknown -> at-home
+          apartmentKeys:
+            customer.keys === "Jag ska lämna nycklarna till er"
+              ? "Jag ska lämna nycklarna till er"
+              : "Jag ska vara hemma",
           message: customer.message,
           date: customer.date,
           addressStreet: customer.addressStreet,
-          cleanType: customer.cleanType,
+          cleanType:
+            customer.cleanType === "inspection" ? "inspection" : "typical",
 
           // Include discount code if applied
           discountCode: s.appliedDiscount?.code || undefined,

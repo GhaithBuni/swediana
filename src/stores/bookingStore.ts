@@ -559,10 +559,24 @@ export const useBookingStore = create<BookingState>()(
           parkingDistanceNew: s.to.distance,
 
           // Moving extras
-          packaging: s.extra.packa,
-          packaKitchen: s.extra.packaKitchen,
-          mounting: s.extra.montera,
-          cleaningOption: s.extra.flyttstad,
+          // YesNo enums: pass JA/NEJ only; unset stays undefined
+          // (omitted by JSON.stringify), "" never reaches backend.
+          packaging:
+            s.extra.packa === "JA" || s.extra.packa === "NEJ"
+              ? s.extra.packa
+              : undefined,
+          packaKitchen:
+            s.extra.packaKitchen === "JA" || s.extra.packaKitchen === "NEJ"
+              ? s.extra.packaKitchen
+              : undefined,
+          mounting:
+            s.extra.montera === "JA" || s.extra.montera === "NEJ"
+              ? s.extra.montera
+              : undefined,
+          cleaningOption:
+            s.extra.flyttstad === "JA" || s.extra.flyttstad === "NEJ"
+              ? s.extra.flyttstad
+              : undefined,
 
           // Customer
           name: customer.name,
@@ -570,11 +584,16 @@ export const useBookingStore = create<BookingState>()(
           addressStreet: customer.addressStreet,
           telefon: customer.phone,
           pnr: customer.pnr,
-          apartmentKeys: customer.keys,
+          // Backend enum: only these two values; ""/unknown -> at-home
+          apartmentKeys:
+            customer.keys === "Jag ska lämna nycklarna till er"
+              ? "Jag ska lämna nycklarna till er"
+              : "Jag ska vara hemma",
           whatToMove: undefined,
           message: customer.message,
           date: customer.date,
-          moveType: customer.moveType,
+          moveType:
+            customer.moveType === "inspection" ? "inspection" : "typical",
 
           // Include discount code if applied
           discountCode: s.appliedDiscount?.code || undefined,

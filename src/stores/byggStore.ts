@@ -404,9 +404,11 @@ export const useCleaningStore = create<CleaningState>()(
 
           // extras
           Persienner: s.extras.Persienner ?? 0,
-          badrum: s.extras.badrum ?? "NEJ",
-          toalett: s.extras.toalett ?? "NEJ",
-          Inglasadduschhörna: s.extras.Inglasadduschhörna ?? "NEJ",
+          // YesNo enums: "" must never reach backend (?? only catches null/undefined)
+          badrum: s.extras.badrum === "JA" ? "JA" : "NEJ",
+          toalett: s.extras.toalett === "JA" ? "JA" : "NEJ",
+          Inglasadduschhörna:
+            s.extras.Inglasadduschhörna === "JA" ? "JA" : "NEJ",
 
           // customer
           name: customer.name,
@@ -415,7 +417,8 @@ export const useCleaningStore = create<CleaningState>()(
           personalNumber: customer.personalNumber,
           message: customer.message,
           date: customer.date,
-          cleanType: customer.cleanType,
+          cleanType:
+            customer.cleanType === "inspection" ? "inspection" : "typical",
           addressStreet: customer.addressStreet,
 
           // Include discount code if applied
