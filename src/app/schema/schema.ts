@@ -36,14 +36,17 @@ export const bookingDetailsSchema = z.object({
     .min(1, "Datum är obligatoriskt")
     .refine((date) => {
       const selected = new Date(date);
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      return selected >= today;
-    }, "Datum kan inte vara i det förflutna"),
+      const earliest = new Date();
+      earliest.setHours(0, 0, 0, 0);
+      earliest.setDate(earliest.getDate() + 1); // earliest tomorrow
+      return selected >= earliest;
+    }, "Välj ett datum från och med i morgon"),
+  // Optional at enquiry stage: needed later for RUT, can be left blank.
   pnr: z
     .string()
-    .min(1, "Personnummer är obligatoriskt")
-    .regex(/^\d{6}-?\d{4}$/, "Personnummer måste vara i formatet ÅÅMMDD-XXXX"),
+    .regex(/^\d{6}-?\d{4}$/, "Personnummer måste vara i formatet ÅÅMMDD-XXXX")
+    .optional()
+    .or(z.literal("")),
   keys: z
     .enum(["Jag ska lämna nycklarna till er", "Jag ska vara hemma"])
     .optional()
