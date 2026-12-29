@@ -92,11 +92,11 @@ const Page = () => {
       // Capture the callback number best-effort: a failure here must
       // not block the price/booking flow.
       try {
-        await postPhoneNumber(phone, process.env.NEXT_PUBLIC_API_KEY!);
+        await postPhoneNumber(phone, "/api/backend");
       } catch {
         // ignored; price fetch below decides the UI state
       }
-      await fetchPrices(process.env.NEXT_PUBLIC_API_KEY!);
+      await fetchPrices("/api/backend");
       trackEvent("booking_step", { service: "Flytthjälp", step: "price_shown" });
       setVisible(true);
     } catch {
