@@ -10,6 +10,8 @@ import { useCleaningStore } from "@/stores/cleaningStore";
 import { initialCleaningSchema } from "../schema/schema";
 import { trackEvent } from "@/lib/analytics";
 import BookingFallback from "@/components/BookingFallback";
+import { calculateFlyttstadningPrice } from "@/components/PriceCalculator";
+import { cityFromPostcode } from "@/lib/analytics";
 
 // Booking flow previously served at /flyttstad, which now 301-redirects
 // to the /flyttstadning-uppsala landing page.
@@ -23,6 +25,8 @@ const BokaFlyttstadningPage = () => {
   const [priceError, setPriceError] = useState(false);
   const loadingRef = useRef(false);
   const startedRef = useRef(false);
+  const detailsRef = useRef<HTMLDivElement>(null);
+  const [sizeInput, setSizeInput] = useState(0);
 
   // Prefill the area from the price calculator CTA
   // (/boka-flyttstadning?kvm=70). Read window.location in an effect instead
@@ -34,6 +38,7 @@ const BokaFlyttstadningPage = () => {
       const value = Math.round(kvm);
       if (sizeRef.current) sizeRef.current.value = String(value);
       setSize(value);
+      setSizeInput(value);
     }
     // Run once on mount; setSize is stable in the zustand store.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -68,6 +73,7 @@ const BokaFlyttstadningPage = () => {
         step: "price_shown",
       });
       setVisible(true);
+      setTimeout(() => detailsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 100);
     } catch {
       // Backend/price failure: keep entered data, show callback
       // fallback + retry, never a 0 kr price.
@@ -85,13 +91,13 @@ const BokaFlyttstadningPage = () => {
   };
 
   return (
-    <div className="pt-12 sm:pt-16 mt-20">
+    <div className="pt-6 sm:pt-10 mt-16">
       <header className="w-full lg:w-4/5 mx-auto px-4 sm:px-6 flex flex-col items-center mt-6 sm:mt-12 text-center">
         <h1 className="pb-3 sm:pb-4 text-2xl sm:text-3xl md:text-4xl text-primary-foreground leading-tight">
           Boka <span className="font-bold text-primary">Flyttstädning</span>
         </h1>
         <p className="text-foreground pb-3 sm:pb-4 text-base sm:text-lg max-w-2xl">
-          Fast pris efter RUT för komplett flyttstädning enligt vår
+          Allt ingår i det fasta priset. Fast pris efter RUT för komplett flyttstädning enligt vår
           checklista. Fönsterputs och städmaterial ingår, och eventuella
           tillägg godkänns alltid av dig i förväg. 14 dagars
           besiktningsgaranti. Ring oss på{" "}
@@ -103,10 +109,17 @@ const BokaFlyttstadningPage = () => {
       </header>
 
       <div className="w-full lg:w-4/5 mx-auto px-4 sm:px-6 flex flex-col items-center gap-4 sm:gap-6">
+        <p className="text-sm font-semibold text-teal-800" aria-live="polite">{visible ? "Steg 2 av 2 – dina uppgifter" : "Steg 1 av 2 – yta och postnummer"}</p>
+        {sizeInput > 0 && (
+          <p className="rounded-full bg-[#e6f7f5] px-5 py-2 font-bold text-[#007a7b]">Ditt fasta pris: {new Intl.NumberFormat("sv-SE").format(calculateFlyttstadningPrice(sizeInput))} kr efter RUT · allt ingår · svar inom en arbetsdag</p>
+        )}
         <div className="w-full grid gap-3 sm:gap-4 grid-cols-1 sm:grid-cols-2">
           <div className="space-y-1">
+            <label htmlFor="size" className="text-sm font-semibold">Bostadens yta (m²)</label>
             <Input
+              id="size"
               ref={sizeRef}
+              onChange={(e) => setSizeInput(Number(e.target.value) || 0)}
               defaultValue={size || ""}
               type="number"
               placeholder="Storlek (m²)"
@@ -119,9 +132,13 @@ const BokaFlyttstadningPage = () => {
             )}
           </div>
           <div className="space-y-1">
+            <label htmlFor="postcode" className="text-sm font-semibold">Postnummer{address.postcode && cityFromPostcode(address.postcode) ? ` – ${cityFromPostcode(address.postcode)}` : ""}</label>
             <Input
+              id="postcode"
               type="text"
-              placeholder="Postnummer (från)"
+              inputMode="numeric"
+              autoComplete="postal-code"
+              placeholder="Postnummer"
               className={`w-full h-10 sm:h-11 text-sm sm:text-base ${
                 errors.fromPostcode ? "border-red-500" : ""
               }`}
@@ -162,7 +179,7 @@ const BokaFlyttstadningPage = () => {
         </Button>
       </div>
 
-      <main className="w-full lg:w-4/5 mx-auto px-4 sm:px-6 mt-8 sm:mt-12 mb-16 sm:mb-24">
+      <main ref={detailsRef} className="scroll-mt-24 w-full lg:w-4/5 mx-auto px-4 sm:px-6 mt-8 sm:mt-12 mb-16 sm:mb-24">
         {visible && (
           <div className="grid gap-6 sm:gap-8 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] max-w-full">
             <div className="space-y-6 sm:space-y-8 w-full min-w-0 pb-8">
