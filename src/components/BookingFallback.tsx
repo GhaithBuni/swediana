@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { trackEvent, trackEventOnce } from "@/lib/analytics";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_KEY || "";
+const API_BASE = "/api/backend"; // same-origin proxy, no CORS
 export const SWEDIANA_PHONE_DISPLAY = "010-808 56 25";
 export const SWEDIANA_PHONE_HREF = "tel:+46108085625";
 

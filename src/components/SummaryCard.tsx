@@ -14,7 +14,7 @@ import { Button } from "@/components/ui/button";
 import CleaningIncludes from "@/components/CleaningIncludes";
 import { useBookingStore } from "@/stores/bookingStore";
 import { X, Loader2 } from "lucide-react";
-const API_BASE = process.env.NEXT_PUBLIC_API_KEY || "";
+const API_BASE = "/api/backend"; // same-origin proxy, no CORS
 
 export default function SummaryCard() {
   const {

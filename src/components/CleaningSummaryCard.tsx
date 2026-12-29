@@ -16,7 +16,7 @@ import { useState } from "react";
 import { cityFromPostcode } from "@/lib/analytics";
 import { X, Loader2 } from "lucide-react";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_KEY || "";
+const API_BASE = "/api/backend"; // same-origin proxy, no CORS
 
 const kr = (n: number) =>
   new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 0 }).format(

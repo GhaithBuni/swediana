@@ -75,7 +75,7 @@ export default function BookingDetailsBygg() {
       try {
         setLoadingLocked(true);
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_KEY}/cleaning/locked-dates/all`,
+          `/api/backend/cleaning/locked-dates/all`,
           {
             cache: "no-store",
           }
@@ -240,7 +240,7 @@ export default function BookingDetailsBygg() {
             });
             try {
               const res = await postByggCleaningBooking(
-                process.env.NEXT_PUBLIC_API_KEY ?? "",
+                "/api/backend",
                 {
                   idempotencyKey: idempotencyRef.current,
                   name: String(f.name),
@@ -295,8 +295,9 @@ export default function BookingDetailsBygg() {
               setSelected(undefined);
               resetCleaning();
               router.replace("/bokning-tack");
-            } catch {
+            } catch (err) {
               // Preserve all entered data; offer retry + callback.
+              // Surface backend reason (e.g. date already booked) instead of only generic.
               submittingRef.current = false;
               trackEvent("booking_error", {
                 service: "Byggstädning",
@@ -305,7 +306,7 @@ export default function BookingDetailsBygg() {
               });
               setStatus({
                 type: "error",
-                text: "Vi kunde tyvärr inte skicka bokningen just nu. Dina uppgifter finns kvar – försök igen, eller ring oss på 010-808 56 25.",
+                text: `Vi kunde tyvärr inte skicka bokningen just nu.${err instanceof Error && err.message && err.message !== "Request failed" ? ` Orsak: ${err.message}` : ""} Dina uppgifter finns kvar – försök igen, eller ring oss på 010-808 56 25.`,
               });
             }
           }}

@@ -84,7 +84,7 @@ export default function BookingDetails() {
       try {
         setLoadingLocked(true);
         const res = await fetch(
-          `${process.env.NEXT_PUBLIC_API_KEY}/moving/locked-dates/all`,
+          `/api/backend/moving/locked-dates/all`,
           {
             cache: "no-store",
           }
@@ -250,7 +250,7 @@ export default function BookingDetails() {
               step: "submit",
             });
             try {
-              const res = await postBooking(process.env.NEXT_PUBLIC_API_KEY!, {
+              const res = await postBooking("/api/backend", {
                 idempotencyKey: idempotencyRef.current,
                 name: String(f.name),
                 email: String(f.email),
@@ -306,8 +306,9 @@ export default function BookingDetails() {
               form.reset();
               resetBooking();
               router.replace("/bokning-tack");
-            } catch {
+            } catch (err) {
               // Preserve all entered data; offer retry + callback.
+              // Surface backend reason (e.g. date already booked) instead of only generic.
               submittingRef.current = false;
               trackEvent("booking_error", {
                 service: "Flytthjälp",
@@ -316,7 +317,7 @@ export default function BookingDetails() {
               });
               setStatus({
                 type: "error",
-                text: "Vi kunde tyvärr inte skicka bokningen just nu. Dina uppgifter finns kvar – försök igen, eller ring oss på 010-808 56 25.",
+                text: `Vi kunde tyvärr inte skicka bokningen just nu.${err instanceof Error && err.message && err.message !== "Request failed" ? ` Orsak: ${err.message}` : ""} Dina uppgifter finns kvar – försök igen, eller ring oss på 010-808 56 25.`,
               });
             }
           }}

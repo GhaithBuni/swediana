@@ -15,7 +15,7 @@ import {
   SWEDIANA_PHONE_HREF,
 } from "@/components/BookingFallback";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_KEY || "";
+const API_BASE = "/api/backend"; // same-origin proxy, no CORS
 
 export const QUOTE_SERVICES = [
   "Flyttstädning",

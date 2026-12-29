@@ -32,7 +32,7 @@ export default function ByggSummaryCard() {
   } = useCleaningStore();
 
   const handleApplyDiscount = async () => {
-    await validateAndApplyDiscount(process.env.NEXT_PUBLIC_API_KEY!);
+    await validateAndApplyDiscount("/api/backend");
   };
 
   return (
