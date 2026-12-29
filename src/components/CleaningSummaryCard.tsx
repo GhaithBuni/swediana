@@ -13,6 +13,7 @@ import { Button } from "@/components/ui/button";
 import { useCleaningStore } from "@/stores/cleaningStore";
 import CleaningIncludes from "./CleaningIncludes";
 import { useState } from "react";
+import { cityFromPostcode } from "@/lib/analytics";
 import { X, Loader2 } from "lucide-react";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_KEY || "";
@@ -22,7 +23,8 @@ const kr = (n: number) =>
     Math.round(Number(n) || 0),
   ) + " kr";
 
-export default function CleaningSummaryCard() {
+export default function CleaningSummaryCard({ withRut = true }: { withRut?: boolean }) {
+  const rutMultiplier = withRut ? 1 : 2;
   const {
     priceDetails,
     discountCode,
@@ -32,6 +34,8 @@ export default function CleaningSummaryCard() {
     setDiscountCode,
     validateAndApplyDiscount,
     removeDiscount,
+    size,
+    address,
   } = useCleaningStore();
 
   const [showDiscount, setShowDiscount] = useState(false);
@@ -52,7 +56,7 @@ export default function CleaningSummaryCard() {
           </CardTitle>
           <div className="w-32 sm:w-40 border-b border-white/60 my-2" />
           <CardDescription className="text-base sm:text-lg text-white">
-            Flyttstäd
+            Flyttstäd{size ? ` · ${size} kvm` : ""}{address?.postcode ? ` · ${address.postcode}${cityFromPostcode(address.postcode) ? ` ${cityFromPostcode(address.postcode)}` : ""}` : ""} · {withRut ? "efter RUT" : "före RUT"}
           </CardDescription>
         </CardHeader>
 
@@ -75,7 +79,7 @@ export default function CleaningSummaryCard() {
                   line.key === "discount" ? "text-green-300 font-semibold" : ""
                 }`}
               >
-                {kr(line.amount)}
+                {kr(line.amount * rutMultiplier)}
               </p>
             </div>
           ))}
@@ -139,14 +143,13 @@ export default function CleaningSummaryCard() {
           <p className="font-semibold text-sm sm:text-base">Totalt pris:</p>
           <p className="text-lg sm:text-xl font-bold">
             {priceDetails.totals.grandTotal > 0
-              ? kr(priceDetails.totals.grandTotal)
+              ? kr(priceDetails.totals.grandTotal * rutMultiplier)
               : "Pris på förfrågan"}
           </p>
         </CardFooter>
         <p className="px-3 sm:px-4 pb-4 text-xs sm:text-sm text-white/85">
           Fast pris för komplett flyttstädning enligt vår checklista.
-          Fönsterputs och städmaterial ingår. Priset visas efter RUT-avdrag
-          och förutsätter att du har RUT-utrymme kvar. Eventuella tillägg
+          Fönsterputs och städmaterial ingår. {withRut ? "Priset visas efter RUT-avdrag och förutsätter att du har RUT-utrymme kvar." : "Priset visas före RUT-avdrag, alltså utan skattereduktion."} Eventuella tillägg
           godkänns alltid av dig i förväg.
         </p>
       </Card>

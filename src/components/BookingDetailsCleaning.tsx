@@ -38,7 +38,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 
-export default function BookingDetailsCleaning() {
+export default function BookingDetailsCleaning({ withRut = true }: { withRut?: boolean }) {
   const router = useRouter();
   const postCleaning = useCleaningStore((s) => s.postCleaningBooking);
   const propertySize = useCleaningStore((s) => s.size);
@@ -264,7 +264,7 @@ export default function BookingDetailsCleaning() {
                   email: String(f.email),
                   phone: String(f.phone || ""),
                   personalNumber: String(f.pnr || ""),
-                  message: [String(f.message || ""), `Önskad tid: ${timeWindow || "Flexibel – ni väljer"}`, f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}` : ""].filter(Boolean).join(" | "),
+                  message: [String(f.message || ""), `Önskad tid: ${timeWindow || "Flexibel – ni väljer"}`, f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}${cityFromPostcode(postcode) ? ` ${cityFromPostcode(postcode)}` : ""}` : "", withRut ? "Pris med RUT" : "Pris utan RUT (före RUT-avdrag)"].filter(Boolean).join(" | "),
                   keys: apartmentKeys as
                     | "Jag ska lämna nycklarna till er"
                     | "Jag ska vara hemma"
@@ -417,11 +417,11 @@ export default function BookingDetailsCleaning() {
                         "opacity-40 line-through text-red-500 pointer-events-none",
                     }}
                     classNames={{
-                      caption: "relative flex items-center justify-center py-2 px-10",
+                      caption: "relative flex items-center justify-center py-2 px-10 min-h-10",
                       caption_label: "text-sm font-medium",
-                      nav: "absolute inset-x-1 top-1/2 flex -translate-y-1/2 items-center justify-between",
+                      nav: "absolute inset-x-0 top-0 flex items-center justify-between pointer-events-none",
                       nav_button:
-                        "h-8 w-8 rounded-md border bg-transparent hover:bg-accent",
+                        "h-8 w-8 rounded-md border bg-white hover:bg-accent pointer-events-auto relative z-10",
                       table: "w-full border-collapse",
                       head_row:
                         "grid grid-cols-7 text-xs text-muted-foreground",
@@ -452,16 +452,16 @@ export default function BookingDetailsCleaning() {
             </div>
 
             <div className="space-y-2">
-              <Label>Önskad tid</Label>
+              <Label>Önskad starttid</Label>
               <Select value={timeWindow || undefined} onValueChange={setTimeWindow}>
-                <SelectTrigger className="rounded-xl"><SelectValue placeholder="Välj tid (valfritt)" /></SelectTrigger>
+                <SelectTrigger className="rounded-xl"><SelectValue placeholder="Välj starttid (valfritt)" /></SelectTrigger>
                 <SelectContent>
                   <SelectItem value="Förmiddag 08–12">Förmiddag 08–12</SelectItem>
                   <SelectItem value="Eftermiddag 12–17">Eftermiddag 12–17</SelectItem>
                   <SelectItem value="Flexibel – ni väljer">Flexibel – ni väljer</SelectItem>
                 </SelectContent>
               </Select>
-              <p className="text-sm text-muted-foreground">Vi bekräftar exakt tid inom en arbetsdag. Avbokning 24 timmar innan är inget problem.</p>
+              <p className="text-sm text-muted-foreground">Tiden är när vi börjar. Flexibel betyder att vi väljer starttid. Vi bekräftar exakt tid inom en arbetsdag. Avbokning 24 timmar innan är inget problem.</p>
             </div>
             <Field
               id="pnr"
@@ -542,13 +542,25 @@ export default function BookingDetailsCleaning() {
             </p>
           )}
 
+          <label className="flex items-start gap-3 text-sm">
+            <input type="checkbox" required className="mt-1 h-4 w-4 accent-[#007a7b]" />
+            <span>
+              Jag godkänner{" "}
+              <a href="/integritetspolicy" target="_blank" rel="noreferrer" className="font-semibold text-teal-700 underline underline-offset-4">
+                villkoren och integritetspolicyn
+              </a>
+              . Bokningen är inte bindande förrän vi bekräftat datum och pris.
+            </span>
+          </label>
+
           {/* Submit: honest CTA with price summary adjacent, sticky on mobile */}
           <div className="sticky bottom-0 z-30 -mx-4 border-t bg-background/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:pt-4">
             <p className="mb-2 text-center text-sm font-semibold sm:text-left">
               {propertySize ? `${propertySize} kvm · ` : ""}
+              {postcode ? `${postcode}${cityFromPostcode(postcode) ? ` ${cityFromPostcode(postcode)}` : ""} · ` : ""}
               {grandTotal > 0
-                ? `${new Intl.NumberFormat("sv-SE").format(grandTotal)} kr efter RUT · allt ingår`
-                : "Fast pris efter RUT · allt ingår"}
+                ? `${new Intl.NumberFormat("sv-SE").format(grandTotal * (withRut ? 1 : 2))} kr ${withRut ? "efter RUT" : "före RUT"} · allt ingår`
+                : `Fast pris ${withRut ? "efter RUT" : "före RUT"} · allt ingår`}
               {" "}· Inte bindande – vi bekräftar datum och pris först.
             </p>
             <div className="flex justify-center sm:justify-start">

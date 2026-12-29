@@ -294,8 +294,8 @@ const Nav = () => {
         w-full fixed top-0 z-50 
         transition-all duration-300 ease-in-out
         ${
-          scrolled
-            ? "bg-gradient-to-r from-[#007a7b]/90 to-teal-600/90 backdrop-blur-md shadow-lg"
+          scrolled || pathname !== "/"
+            ? "bg-gradient-to-r from-[#007a7b] to-teal-600 backdrop-blur-md shadow-lg"
             : "bg-transparent"
         }
       `}
@@ -313,7 +313,7 @@ const Nav = () => {
               alt="Swediana"
               width={200}
               height={100}
-              className="h-8 md:h-12 w-auto"
+              className="h-10 md:h-12 w-auto object-contain"
               priority
             />
           </Link>

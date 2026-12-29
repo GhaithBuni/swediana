@@ -101,7 +101,7 @@ export default function PriceCalculator({ city }: { city?: string }) {
       </h2>
       <p className="mt-3 text-base leading-relaxed sm:text-lg">
         Dra i reglaget eller skriv in bostadens yta så ser du det fasta priset
-        direkt – efter RUT-avdrag. Fast pris för komplett flyttstädning enligt
+        direkt – {withRut ? "efter RUT-avdrag" : "före RUT-avdrag"}. Fast pris för komplett flyttstädning enligt
         vår checklista. Fönsterputs och städmaterial ingår. Eventuella tillägg
         godkänns alltid av dig i förväg.
       </p>
@@ -202,7 +202,7 @@ export default function PriceCalculator({ city }: { city?: string }) {
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row">
         <Link
-          href={`/boka-flyttstadning?kvm=${kvm}${city ? `&ort=${encodeURIComponent(city)}` : ""}`}
+          href={`/boka-flyttstadning?kvm=${kvm}&rut=${withRut ? 1 : 0}${city ? `&ort=${encodeURIComponent(city)}` : ""}`}
           onClick={() => fireCalculatorUse(kvm, price, city)}
           className="inline-flex items-center justify-center rounded-full bg-[#007a7b] px-8 py-4 font-bold text-white shadow-lg transition hover:scale-105"
         >
@@ -226,9 +226,9 @@ export default function PriceCalculator({ city }: { city?: string }) {
         </p>
       )}
       <p className="mt-4 text-sm text-gray-600">
-        Priset gäller efter RUT-avdrag, förutsatt att du har RUT-utrymme kvar
-        och uppfyller Skatteverkets villkor. Saknar du RUT-utrymme betalar du
-        priset före RUT-avdrag. Eventuella tillägg – till exempel vid kraftig
+        {withRut
+          ? "Priset gäller efter RUT-avdrag, förutsatt att du har RUT-utrymme kvar och uppfyller Skatteverkets villkor. Saknar du RUT-utrymme betalar du priset före RUT-avdrag – välj Utan RUT ovan."
+          : "Priset visas före RUT-avdrag, alltså utan skattereduktion. Har du RUT-utrymme kvar betalar du hälften – välj Med RUT ovan."} Eventuella tillägg – till exempel vid kraftig
         nedsmutsning – godkänns alltid av dig i förväg Osäker?{" "}
         <Link href="/offert" className="font-semibold text-teal-700 underline">
           Få gratis offert
