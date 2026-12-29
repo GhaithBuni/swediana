@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import BookingDetailsCleaning from "@/components/BookingDetailsCleaning";
 import CleaningSummaryCard from "@/components/CleaningSummaryCard";
 import { useCleaningStore } from "@/stores/cleaningStore";
@@ -27,12 +26,16 @@ const BokaFlyttstadningPage = () => {
   const startedRef = useRef(false);
   const detailsRef = useRef<HTMLDivElement>(null);
   const [sizeInput, setSizeInput] = useState(0);
+  const [ort, setOrt] = useState("");
 
   // Prefill the area from the price calculator CTA
   // (/boka-flyttstadning?kvm=70). Read window.location in an effect instead
   // of useSearchParams, so this page needs no Suspense boundary at build.
   useEffect(() => {
-    const param = new URLSearchParams(window.location.search).get("kvm");
+    const params = new URLSearchParams(window.location.search);
+    const param = params.get("kvm");
+    const ortParam = params.get("ort");
+    if (ortParam && /^[A-Za-zÅÄÖåäö -]{2,30}$/.test(ortParam)) setOrt(ortParam);
     const kvm = param ? Number(param) : NaN;
     if (Number.isFinite(kvm) && kvm >= 1 && kvm <= 500) {
       const value = Math.round(kvm);
@@ -91,10 +94,10 @@ const BokaFlyttstadningPage = () => {
   };
 
   return (
-    <div className="pt-6 sm:pt-10 mt-16">
-      <header className="w-full lg:w-4/5 mx-auto px-4 sm:px-6 flex flex-col items-center mt-6 sm:mt-12 text-center">
+    <div className="pt-24 sm:pt-28">
+      <header className="w-full lg:w-4/5 mx-auto px-4 sm:px-6 flex flex-col items-center text-center">
         <h1 className="pb-3 sm:pb-4 text-2xl sm:text-3xl md:text-4xl text-primary-foreground leading-tight">
-          Boka <span className="font-bold text-primary">Flyttstädning</span>
+          Boka <span className="font-bold text-primary">Flyttstädning{ort ? ` i ${ort}` : ""}</span>
         </h1>
         <p className="text-foreground pb-3 sm:pb-4 text-base sm:text-lg max-w-2xl">
           Allt ingår i det fasta priset. Fast pris efter RUT för komplett flyttstädning enligt vår
@@ -183,19 +186,15 @@ const BokaFlyttstadningPage = () => {
         {visible && (
           <div className="grid gap-6 sm:gap-8 grid-cols-1 lg:grid-cols-[minmax(0,1fr)_380px] max-w-full">
             <div className="space-y-6 sm:space-y-8 w-full min-w-0 pb-8">
-              <div className="lg:hidden w-full max-w-full space-y-6">
-                <CleaningSummaryCard />
-                <div className="flex items-center gap-4">
-                  <Separator className="flex-1" />
-                  <span className="text-sm text-muted-foreground font-medium">
-                    Bokningsdetaljer
-                  </span>
-                  <Separator className="flex-1" />
-                </div>
-              </div>
               <section>
                 <BookingDetailsCleaning />
               </section>
+              <details className="lg:hidden w-full max-w-full">
+                <summary className="cursor-pointer py-2 text-sm font-semibold text-teal-800">
+                  Visa pris och vad som ingår
+                </summary>
+                <CleaningSummaryCard />
+              </details>
             </div>
             <div className="hidden lg:block">
               <div className="sticky top-24">
