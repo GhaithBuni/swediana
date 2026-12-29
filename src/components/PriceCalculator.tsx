@@ -233,7 +233,8 @@ export default function PriceCalculator({ city }: { city?: string }) {
         <Link href="/offert" className="font-semibold text-teal-700 underline">
           Få gratis offert
         </Link>{" "}
-        – kostnadsfritt och utan förbindelser, inget personnummer krävs.
+        – kostnadsfritt och utan förbindelser. Personnummer behövs först vid
+        bokning, för faktura och RUT-avdrag.
       </p>
     </div>
   );

@@ -465,8 +465,9 @@ export default function BookingDetailsCleaning() {
             </div>
             <Field
               id="pnr"
-              label="Personnummer (valfritt)"
-              help="Behövs för RUT-avdrag – kan lämnas senare. Lämna tomt om du vill."
+              label="Personnummer"
+              required
+              help="Behövs för faktura och RUT-avdrag."
               error={errors.pnr}
               onChange={() => clearError("pnr")}
               inputProps={{ name: "pnr", placeholder: "ÅÅMMDD-XXXX" }}
