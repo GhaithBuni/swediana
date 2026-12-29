@@ -41,12 +41,11 @@ export const bookingDetailsSchema = z.object({
       earliest.setDate(earliest.getDate() + 1); // earliest tomorrow
       return selected >= earliest;
     }, "Välj ett datum från och med i morgon"),
-  // Optional at enquiry stage: needed later for RUT, can be left blank.
+  // Mandatory: needed for invoice and RUT-avdrag (Ali 2026-12-29).
   pnr: z
     .string()
-    .regex(/^\d{6}-?\d{4}$/, "Personnummer måste vara i formatet ÅÅMMDD-XXXX")
-    .optional()
-    .or(z.literal("")),
+    .min(1, "Personnummer är obligatoriskt – behövs för faktura och RUT-avdrag")
+    .regex(/^\d{6}-?\d{4}$/, "Personnummer måste vara i formatet ÅÅMMDD-XXXX"),
   keys: z
     .enum(["Jag ska lämna nycklarna till er", "Jag ska vara hemma"])
     .optional()
