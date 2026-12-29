@@ -314,6 +314,9 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
               form.reset();
               setSelected(undefined);
               resetCleaning();
+              // Scrive BankID: backend returns signingUrl when configured.
+              const signingUrl = (res as any)?.data?.signingUrl || (res as any)?.signingUrl;
+              if (signingUrl) { setStatus({ type: "success", text: "Bokningen är mottagen! Du skickas nu till signering med BankID…" }); window.location.href = signingUrl; return; }
               router.replace("/bokning-tack");
             } catch (err) {
               // Preserve all entered data; offer retry + callback.
