@@ -67,7 +67,10 @@ export default function CleaningSummaryCard({ withRut = true }: { withRut?: bool
               className="flex justify-between items-center py-2 px-2 sm:px-4 gap-2"
             >
               <p className="text-sm sm:text-base flex-1 min-w-0">
-                {line.label}
+                {line.label.replace(
+                  "(efter RUT)",
+                  withRut ? "(efter RUT)" : "(före RUT)",
+                )}
                 {line.meta && (
                   <span className="text-xs sm:text-sm opacity-75 ml-2">
                     ({line.meta})

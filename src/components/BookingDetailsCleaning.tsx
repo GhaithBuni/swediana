@@ -250,7 +250,7 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
             }
 
             submittingRef.current = true;
-            setLastPhone(String(f.phone || ""));
+            setLastPhone(result.data.phone);
             trackEvent("booking_step", {
               service: "Flyttstädning",
               step: "submit",
@@ -262,8 +262,8 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
                   idempotencyKey: idempotencyRef.current,
                   name: String(f.name),
                   email: String(f.email),
-                  phone: String(f.phone || ""),
-                  personalNumber: String(f.pnr || ""),
+                  phone: result.data.phone,
+                  personalNumber: result.data.pnr,
                   message: [String(f.message || ""), `Önskad tid: ${timeWindow || "Flexibel – ni väljer"}`, f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}${cityFromPostcode(postcode) ? ` ${cityFromPostcode(postcode)}` : ""}` : "", withRut ? "Pris med RUT" : "Pris utan RUT (före RUT-avdrag)"].filter(Boolean).join(" | "),
                   keys: apartmentKeys as
                     | "Jag ska lämna nycklarna till er"
@@ -355,13 +355,14 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
             <Field
               id="phone"
               label="Telefon"
+              help="Mellanslag, bindestreck och +46 går bra."
               error={errors.phone}
               required
               onChange={() => clearError("phone")}
               inputProps={{
                 name: "phone",
                 inputMode: "tel",
-                placeholder: "0701234567",
+                placeholder: "070 123 45 67",
               }}
             />
 
@@ -467,10 +468,10 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
               id="pnr"
               label="Personnummer"
               required
-              help="Behövs för faktura och RUT-avdrag."
+              help="Behövs för faktura och RUT-avdrag. ÅÅMMDD-XXXX eller ÅÅÅÅMMDD-XXXX går bra."
               error={errors.pnr}
               onChange={() => clearError("pnr")}
-              inputProps={{ name: "pnr", placeholder: "ÅÅMMDD-XXXX" }}
+              inputProps={{ name: "pnr", inputMode: "numeric", placeholder: "ÅÅMMDD-XXXX eller ÅÅÅÅMMDD-XXXX" }}
             />
 
             <Field
