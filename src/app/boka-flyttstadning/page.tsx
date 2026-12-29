@@ -72,7 +72,7 @@ const BokaFlyttstadningPage = () => {
     setIsLoading(true);
     try {
       setSize(sz);
-      await fetchCleaningPrices(process.env.NEXT_PUBLIC_API_KEY!);
+      await fetchCleaningPrices("/api/backend");
       trackEvent("booking_step", {
         service: "Flyttstädning",
         step: "price_shown",
