@@ -18,7 +18,7 @@ interface ForetagstadState {
   isSubmitting: boolean;
   submitForetagstad: (data: ForetagstadFormData) => Promise<void>;
 }
-const api = process.env.NEXT_PUBLIC_API_KEY || "http://localhost:4000";
+const api = "/api/backend"; // same-origin proxy, no CORS
 
 export const useForetagstadStore = create<ForetagstadState>((set, get) => ({
   isSubmitting: false,

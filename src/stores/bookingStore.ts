@@ -411,7 +411,7 @@ export const useBookingStore = create<BookingState>()(
         try {
           const subtotal = s.movingPrice;
 
-          const res = await fetch(`${apiBase}/discount/validate-discount`, {
+          const res = await fetch(`/api/backend/discount/validate-discount`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ code, amount: subtotal, service: "moving" }),
@@ -485,7 +485,7 @@ export const useBookingStore = create<BookingState>()(
       /* -------------- API: prices & booking -------------- */
       fetchPrices: async (apiBase: string) => {
         const s = get();
-        const res = await fetch(`${apiBase}/prices`, {
+        const res = await fetch(`/api/backend/prices`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -525,7 +525,7 @@ export const useBookingStore = create<BookingState>()(
         });
       },
       postPhoneNumber: async (phone, apiBase) => {
-        const res = await fetch(`${apiBase}/phone`, {
+        const res = await fetch(`/api/backend/phone`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ phone, service: "Flytthjälp" }),
@@ -587,7 +587,7 @@ export const useBookingStore = create<BookingState>()(
           priceDetails: s.priceDetails,
         };
 
-        const res = await fetch(`${apiBase}/moving`, {
+        const res = await fetch(`/api/backend/moving`, {
           method: "POST",
           // No Idempotency-Key header: backend CORS preflight rejects the
           // custom header and browser submit fails. idempotencyKey is in body.

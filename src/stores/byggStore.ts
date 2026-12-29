@@ -276,7 +276,7 @@ export const useCleaningStore = create<CleaningState>()(
         try {
           const subtotal = s.basePrice;
 
-          const res = await fetch(`${apiBase}/discount/validate-discount`, {
+          const res = await fetch(`/api/backend/discount/validate-discount`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
@@ -347,7 +347,7 @@ export const useCleaningStore = create<CleaningState>()(
 
       fetchCleaningPrices: async (apiBase) => {
         const s = get();
-        const res = await fetch(`${apiBase}/prices/cleaning`, {
+        const res = await fetch(`/api/backend/prices/cleaning`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ size: s.size }),
@@ -377,7 +377,7 @@ export const useCleaningStore = create<CleaningState>()(
       },
 
       postPhoneNumber: async (phone, apiBase) => {
-        const res = await fetch(`${apiBase}/phone`, {
+        const res = await fetch(`/api/backend/phone`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ phone, service: "Byggstädning" }),
@@ -429,7 +429,7 @@ export const useCleaningStore = create<CleaningState>()(
           priceDetails: s.priceDetails,
         };
 
-        const res = await fetch(`${apiBase}/bygg`, {
+        const res = await fetch(`/api/backend/bygg`, {
           method: "POST",
           // No Idempotency-Key header: backend CORS preflight rejects the
           // custom header and browser submit fails. idempotencyKey is in body.

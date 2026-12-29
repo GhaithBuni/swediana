@@ -31,7 +31,7 @@ export const useContactStore = create<ContactState>((set, get) => ({
       // do not send an Authorization header from the public site.
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_KEY}/contact/submit`,
+        `/api/backend/contact/submit`,
         {
           method: "POST",
           headers: {
@@ -68,7 +68,7 @@ export const useContactStore = create<ContactState>((set, get) => ({
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_API_KEY}/contact`,
+        `/api/backend/contact`,
         {
           method: "GET",
           headers: {
