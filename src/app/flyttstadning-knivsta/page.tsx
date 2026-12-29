@@ -17,7 +17,7 @@ import {
 export const metadata: Metadata = {
   title: "Flyttstädning Knivsta – fast pris från 1 750 kr efter RUT",
   description:
-    "Flyttstädning i Knivsta och Alsike från lokala Swediana AB. Fast pris efter RUT. Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti. Ring 010-808 56 25.",
+    "Flyttstädning i Knivsta och Alsike från lokala Swediana AB. Fast pris efter RUT. Komplett flyttstädning enligt checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti. Ring 010-808 56 25.",
   alternates: {
     canonical: "https://www.swediana.se/flyttstadning-knivsta",
   },
@@ -68,7 +68,7 @@ export default function FlyttstadningKnivstaPage() {
     <div className="overflow-x-hidden">
       <ServiceSchema
         name="Flyttstädning i Knivsta"
-        description="Flyttstädning i Knivsta och Alsike med fast pris efter RUT. Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti."
+        description="Flyttstädning i Knivsta och Alsike med fast pris efter RUT. Komplett flyttstädning enligt checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti."
         path="/flyttstadning-knivsta"
         areaServed={["Knivsta", "Alsike", "Uppsala"]}
         priceFromSek={1750}
