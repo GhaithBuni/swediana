@@ -27,6 +27,7 @@ import {
   PopoverContent,
 } from "@/components/ui/popover";
 import { CalendarIcon } from "lucide-react";
+import { sv } from "date-fns/locale";
 import {
   Select,
   SelectContent,
@@ -56,6 +57,7 @@ export default function BookingDetailsCleaning() {
   );
 
   const [apartmentKeys, setApartmentKeys] = React.useState<string>("");
+  const [timeWindow, setTimeWindow] = React.useState<string>("Förmiddag");
 
   const [status, setStatus] = React.useState<{
     type: "idle" | "loading" | "success" | "error";
@@ -261,7 +263,7 @@ export default function BookingDetailsCleaning() {
                   email: String(f.email),
                   phone: String(f.phone || ""),
                   personalNumber: String(f.pnr || ""),
-                  message: String(f.message || ""),
+                  message: [String(f.message || ""), `Önskad tid: ${timeWindow}`, f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}` : ""].filter(Boolean).join(" | "),
                   keys: apartmentKeys as
                     | "Jag ska lämna nycklarna till er"
                     | "Jag ska vara hemma"
@@ -403,6 +405,7 @@ export default function BookingDetailsCleaning() {
                     }}
                     disabled={disabledMatcher}
                     weekStartsOn={1}
+                    locale={sv}
                     showOutsideDays
                     initialFocus
                     modifiers={{
@@ -476,6 +479,7 @@ export default function BookingDetailsCleaning() {
                 <SelectItem value="Jag ska lämna nycklarna till er">
                   Jag ska lämna nycklarna till er
                 </SelectItem>
+                <SelectItem value="Kodlås / portkod – se meddelande">Kodlås / portkod – se meddelande</SelectItem>
                 <SelectItem value="Jag ska vara hemma">
                   Jag ska vara hemma
                 </SelectItem>
@@ -483,6 +487,23 @@ export default function BookingDetailsCleaning() {
             </Select>
           </div>
 
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="space-y-2">
+              <Label>Önskad tid</Label>
+              <Select value={timeWindow} onValueChange={setTimeWindow}>
+                <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Förmiddag">Förmiddag</SelectItem>
+                  <SelectItem value="Eftermiddag">Eftermiddag</SelectItem>
+                  <SelectItem value="Flexibel – ni väljer">Flexibel – ni väljer</SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="text-sm text-muted-foreground">Vi bekräftar exakt tid inom en arbetsdag. Avbokning 24 timmar innan är inget problem.</p>
+            </div>
+            <Field id="portkod" label="Portkod / kodlås (om det finns)" inputProps={{ name: "portkod", placeholder: "Portkod" }} />
+            <Field id="floor" label="Våning och hiss" inputProps={{ name: "floor", placeholder: "T.ex. våning 3, hiss finns" }} />
+            <Field id="bathrooms" label="Antal badrum" inputProps={{ name: "bathrooms", inputMode: "numeric", placeholder: "1" }} />
+          </div>
           <div className="space-y-2">
             <Label htmlFor="message">Meddelande</Label>
             <Textarea
@@ -532,7 +553,7 @@ export default function BookingDetailsCleaning() {
                   <span>Skickar...</span>
                 </span>
               ) : (
-                "Boka"
+                "Skicka bokning – svar inom en arbetsdag"
               )}
             </Button>
           </div>

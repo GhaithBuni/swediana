@@ -154,17 +154,17 @@ export default function CookieConsent() {
       role="dialog"
       aria-modal="false"
       aria-label="Cookie-inställningar"
-      className="fixed bottom-0 left-0 right-0 z-[100] p-4 md:bottom-6 md:right-6 md:left-auto md:w-[420px] md:p-0"
+      className="fixed bottom-0 left-0 right-0 z-[100] p-2 sm:p-4 md:bottom-6 md:right-6 md:left-auto md:w-[420px] md:p-0"
     >
       <Card className="shadow-2xl border border-border/60 bg-white/95 backdrop-blur-md rounded-2xl">
-        <CardHeader className="pb-3">
+        <CardHeader className="pb-1 sm:pb-3">
           <CardTitle className="flex items-center gap-2 text-lg font-semibold text-[#3f3f3f]">
             <Cookie className="h-5 w-5 text-[#007a7b]" />
             Vi värdesätter din integritet
           </CardTitle>
         </CardHeader>
-        <CardContent className="space-y-4">
-          <p className="text-sm text-[#3f3f3f]/90 leading-relaxed">
+        <CardContent className="space-y-2 sm:space-y-4">
+          <p className="hidden sm:block text-sm text-[#3f3f3f]/90 leading-relaxed">
             Vi använder cookies och liknande tekniker för att webbplatsen ska
             fungera samt, med ditt samtycke, för statistik och marknadsföring.
             Läs mer i vår{" "}

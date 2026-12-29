@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useCleaningStore } from "@/stores/cleaningStore";
 import CleaningIncludes from "./CleaningIncludes";
+import { useState } from "react";
 import { X, Loader2 } from "lucide-react";
 
 const API_BASE = process.env.NEXT_PUBLIC_API_KEY || "";
@@ -33,6 +34,7 @@ export default function CleaningSummaryCard() {
     removeDiscount,
   } = useCleaningStore();
 
+  const [showDiscount, setShowDiscount] = useState(false);
   const handleApplyDiscount = async () => {
     await validateAndApplyDiscount(API_BASE);
   };
@@ -94,6 +96,8 @@ export default function CleaningSummaryCard() {
                   <X className="w-4 h-4" />
                 </Button>
               </div>
+            ) : !showDiscount ? (
+              <button type="button" onClick={() => setShowDiscount(true)} className="text-sm underline underline-offset-4 text-white/85">Har du rabattkod?</button>
             ) : (
               <>
                 <div className="flex items-center gap-2">

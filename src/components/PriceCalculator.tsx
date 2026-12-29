@@ -59,11 +59,13 @@ const priceFormatter = new Intl.NumberFormat("sv-SE");
 export default function PriceCalculator({ city }: { city?: string }) {
   const [kvm, setKvm] = useState(70);
   const [input, setInput] = useState("70");
+  const [withRut, setWithRut] = useState(true);
   const sliderId = useId();
   const inputId = useId();
   const interactedRef = useRef(false);
 
   const price = calculateFlyttstadningPrice(kvm);
+  const displayPrice = withRut ? price : price * 2;
 
   // Debounced GA4 event once the visitor actually uses the calculator
   // (not on page load).
@@ -153,10 +155,10 @@ export default function PriceCalculator({ city }: { city?: string }) {
 
       <div className="mt-8 rounded-2xl bg-[#e6f7f5] p-6 text-center">
         <p className="text-sm font-semibold uppercase tracking-wide text-teal-800">
-          Fast pris efter RUT
+          {withRut ? "Fast pris efter RUT" : "Fast pris före RUT"}
         </p>
         <p className="mt-2 text-4xl font-bold text-[#007a7b] sm:text-5xl">
-          {priceFormatter.format(price)} kr
+          {priceFormatter.format(displayPrice)} kr
         </p>
         <p className="mt-2 text-sm sm:text-base">
           {tariffBreakdown(kvm)}
@@ -168,6 +170,11 @@ export default function PriceCalculator({ city }: { city?: string }) {
           35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm
           och 28 kr/kvm däröver. Minimipris 1 750 kr efter RUT.
         </p>
+        <p className="mt-3 font-semibold text-teal-900">Allt ingår i det fasta priset: fönsterputs, persienner, extra badrum/toalett, inglasad dusch, balkong, förråd, garage och städmaterial. Inga tillval, inga dolda avgifter.</p>
+        <div className="mt-4 flex justify-center gap-2" role="group" aria-label="Pris med eller utan RUT">
+          <button type="button" onClick={() => setWithRut(true)} aria-pressed={withRut} className={`rounded-full px-4 py-2 text-sm font-bold ${withRut ? "bg-[#007a7b] text-white" : "bg-white text-teal-800 border border-teal-700"}`}>Med RUT</button>
+          <button type="button" onClick={() => setWithRut(false)} aria-pressed={!withRut} className={`rounded-full px-4 py-2 text-sm font-bold ${!withRut ? "bg-[#007a7b] text-white" : "bg-white text-teal-800 border border-teal-700"}`}>Utan RUT</button>
+        </div>
         <ul className="mt-4 flex flex-col items-center justify-center gap-2 text-base font-semibold sm:flex-row sm:gap-6">
           <li>
             <span aria-hidden className="text-teal-700">
@@ -196,7 +203,7 @@ export default function PriceCalculator({ city }: { city?: string }) {
           onClick={() => fireCalculatorUse(kvm, price, city)}
           className="inline-flex items-center justify-center rounded-full bg-[#007a7b] px-8 py-4 font-bold text-white shadow-lg transition hover:scale-105"
         >
-          Boka direkt – {priceFormatter.format(price)} kr
+          Boka – svar inom en arbetsdag · {priceFormatter.format(price)} kr efter RUT
         </Link>
         <Link
           href="/offert"
