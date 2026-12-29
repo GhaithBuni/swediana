@@ -4,7 +4,6 @@
 import * as React from "react";
 import { useRouter } from "next/navigation";
 
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -52,7 +51,7 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
   const [lastPhone, setLastPhone] = React.useState("");
   const resetCleaning = useCleaningStore((s) => s.resetCleaning);
 
-  const [cleanType, setCleanType] = React.useState<"typical" | "inspection">(
+  const [cleanType] = React.useState<"typical" | "inspection">(
     "typical",
   );
 
@@ -157,45 +156,6 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
 
   return (
     <section className="max-w-5xl space-y-8">
-      <div>
-        <h3 className="text-2xl font-semibold text-primary-foreground mb-4">
-          Vad ska städas?
-        </h3>
-
-        <RadioGroup
-          value={cleanType}
-          onValueChange={(v) => setCleanType(v as typeof cleanType)}
-          className="grid grid-cols-1 md:grid-cols-2 gap-10"
-        >
-          <div className="flex items-center gap-3">
-            <RadioGroupItem
-              id="typical-clean"
-              value="typical"
-              className="h-6 w-6 border-primary data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-            />
-            <Label
-              htmlFor="typical-clean"
-              className="text-foreground font-medium cursor-pointer"
-            >
-              Typiskt för storleken
-            </Label>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <RadioGroupItem
-              id="inspection-clean"
-              value="inspection"
-              className="h-6 w-6 border-primary data-[state=checked]:bg-primary data-[state=checked]:border-primary"
-            />
-            <Label
-              htmlFor="inspection-clean"
-              className="text-foreground font-medium cursor-pointer"
-            >
-              Boka en kostnadsfri besiktning
-            </Label>
-          </div>
-        </RadioGroup>
-      </div>
 
       <div>
         <h3 className="text-2xl font-semibold text-primary-foreground mb-4">
