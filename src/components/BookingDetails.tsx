@@ -24,15 +24,6 @@ import {
 import { CalendarIcon, Loader2 } from "lucide-react";
 import { useEffect } from "react";
 import { Calendar } from "@/components/ui/calendar";
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectLabel,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 export default function BookingDetails() {
   const router = useRouter();
 
@@ -63,10 +54,9 @@ export default function BookingDetails() {
   }>({ type: "idle" });
 
   const [errors, setErrors] = React.useState<Record<string, string>>({});
-  // Default to a valid backend enum value (shown selected below).
-  // "" was sent as apartmentKeys:"" and failed backend enum validation.
-  const [apartmentKeys, setApartmentKeys] =
-    React.useState<string>("Jag ska vara hemma");
+  // Lägenhetsnycklar field removed from UI (Ali 2026-12-29).
+  // Backend still requires apartmentKeys enum, so send internal default.
+  const apartmentKeys = "Jag ska vara hemma";
 
   // Clear error when user starts typing
   const clearError = (field: string) => {
@@ -259,12 +249,7 @@ export default function BookingDetails() {
                 email: String(f.email),
                 phone: String(f.phone || ""),
                 pnr: String(f.pnr || ""),
-                // Backend enum only allows the two values below;
-                // anything else (incl. empty) falls back to at-home.
-                keys:
-                  apartmentKeys === "Jag ska lämna nycklarna till er"
-                    ? "Jag ska lämna nycklarna till er"
-                    : "Jag ska vara hemma",
+                keys: apartmentKeys,
                 message: String(f.message || ""),
                 date: String(f.date || ""),
                 addressStreet: String(f.addressStreet || ""),
@@ -505,23 +490,6 @@ export default function BookingDetails() {
               {errors.pnr && (
                 <p className="text-sm text-red-500">{errors.pnr}</p>
               )}
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="keys">Lägenhetsnycklar</Label>
-              <Select value={apartmentKeys} onValueChange={setApartmentKeys}>
-                <SelectTrigger className="rounded-xl">
-                  <SelectValue placeholder="Välj alternativ" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Jag ska lämna nycklarna till er">
-                    Jag ska lämna nycklarna till er
-                  </SelectItem>
-                  <SelectItem value="Jag ska vara hemma">
-                    Jag ska vara hemma
-                  </SelectItem>
-                </SelectContent>
-              </Select>
             </div>
           </div>
 
