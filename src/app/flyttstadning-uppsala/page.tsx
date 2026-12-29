@@ -78,7 +78,7 @@ export default function FlyttstadningUppsalaPage() {
     <div className="overflow-x-hidden">
       <ServiceSchema
         name="Flyttstädning i Uppsala"
-        description="Flyttstädning i Uppsala med fast pris efter RUT. Fast pris för komplett flyttstädning enligt vår checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti."
+        description="Flyttstädning i Uppsala med fast pris efter RUT. Komplett flyttstädning enligt checklista. Fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti."
         path="/flyttstadning-uppsala"
         areaServed={["Uppsala"]}
         priceFromSek={1750}
@@ -94,8 +94,7 @@ export default function FlyttstadningUppsalaPage() {
             Flyttstädning i Uppsala – fast pris enligt checklista
           </h1>
           <p className="mt-6 text-base sm:text-xl max-w-3xl leading-relaxed">
-            Fast pris från 1 750 kr efter RUT. Fast pris för komplett
-            flyttstädning enligt vår checklista. Fönsterputs och städmaterial
+            Fast pris från 1 750 kr efter RUT. Komplett flyttstädning enligt checklista. Fönsterputs och städmaterial
             ingår, inklusive tvättmaskin, torktumlare och badrumsglas.
             Eventuella tillägg godkänns alltid av dig i förväg. 14 dagars
             besiktningsgaranti och betala efter utfört arbete.
@@ -255,7 +254,6 @@ export default function FlyttstadningUppsalaPage() {
           </p>
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <Link href="/boka-flyttstadning" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Boka – svar inom en arbetsdag</Link>
-            <Link href="/kontakt" className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Få gratis offert</Link>
             <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full border-2 border-white px-8 py-4 font-bold hover:scale-105 transition">Ring 010-808 56 25</a>
           </div>
         </div>
