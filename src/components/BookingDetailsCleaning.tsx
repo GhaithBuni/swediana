@@ -57,7 +57,7 @@ export default function BookingDetailsCleaning() {
   );
 
   const [apartmentKeys, setApartmentKeys] = React.useState<string>("");
-  const [timeWindow, setTimeWindow] = React.useState<string>("Förmiddag");
+  const [timeWindow, setTimeWindow] = React.useState<string>("");
 
   const [status, setStatus] = React.useState<{
     type: "idle" | "loading" | "success" | "error";
@@ -135,10 +135,11 @@ export default function BookingDetailsCleaning() {
   }
 
   const disabledMatcher = (date: Date) => {
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
+    const earliest = new Date();
+    earliest.setHours(0, 0, 0, 0);
+    earliest.setDate(earliest.getDate() + 1); // earliest tomorrow
     const day = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    return day < today || lockedSet.has(ymdFromDate(day));
+    return day < earliest || lockedSet.has(ymdFromDate(day));
   };
 
   // Clear error when user starts typing or picking date
@@ -263,7 +264,7 @@ export default function BookingDetailsCleaning() {
                   email: String(f.email),
                   phone: String(f.phone || ""),
                   personalNumber: String(f.pnr || ""),
-                  message: [String(f.message || ""), `Önskad tid: ${timeWindow}`, f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}` : ""].filter(Boolean).join(" | "),
+                  message: [String(f.message || ""), `Önskad tid: ${timeWindow || "Flexibel – ni väljer"}`, f.portkod ? `Portkod/kodlås: ${f.portkod}` : "", f.floor ? `Våning/hiss: ${f.floor}` : "", f.bathrooms ? `Antal badrum: ${f.bathrooms}` : "", postcode ? `Postnummer/ort: ${postcode}` : ""].filter(Boolean).join(" | "),
                   keys: apartmentKeys as
                     | "Jag ska lämna nycklarna till er"
                     | "Jag ska vara hemma"
@@ -416,9 +417,9 @@ export default function BookingDetailsCleaning() {
                         "opacity-40 line-through text-red-500 pointer-events-none",
                     }}
                     classNames={{
-                      caption: "flex items-center justify-between py-2 px-2",
+                      caption: "relative flex items-center justify-center py-2 px-10",
                       caption_label: "text-sm font-medium",
-                      nav: "flex items-center gap-1",
+                      nav: "absolute inset-x-1 top-1/2 flex -translate-y-1/2 items-center justify-between",
                       nav_button:
                         "h-8 w-8 rounded-md border bg-transparent hover:bg-accent",
                       table: "w-full border-collapse",
@@ -450,11 +451,23 @@ export default function BookingDetailsCleaning() {
               )}
             </div>
 
+            <div className="space-y-2">
+              <Label>Önskad tid</Label>
+              <Select value={timeWindow || undefined} onValueChange={setTimeWindow}>
+                <SelectTrigger className="rounded-xl"><SelectValue placeholder="Välj tid (valfritt)" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Förmiddag 08–12">Förmiddag 08–12</SelectItem>
+                  <SelectItem value="Eftermiddag 12–17">Eftermiddag 12–17</SelectItem>
+                  <SelectItem value="Flexibel – ni väljer">Flexibel – ni väljer</SelectItem>
+                </SelectContent>
+              </Select>
+              <p className="text-sm text-muted-foreground">Vi bekräftar exakt tid inom en arbetsdag. Avbokning 24 timmar innan är inget problem.</p>
+            </div>
             <Field
               id="pnr"
-              label="Personnummer"
+              label="Personnummer (valfritt)"
+              help="Behövs för RUT-avdrag – kan lämnas senare. Lämna tomt om du vill."
               error={errors.pnr}
-              required
               onChange={() => clearError("pnr")}
               inputProps={{ name: "pnr", placeholder: "ÅÅMMDD-XXXX" }}
             />
@@ -488,21 +501,9 @@ export default function BookingDetailsCleaning() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-2">
-              <Label>Önskad tid</Label>
-              <Select value={timeWindow} onValueChange={setTimeWindow}>
-                <SelectTrigger className="rounded-xl"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="Förmiddag">Förmiddag</SelectItem>
-                  <SelectItem value="Eftermiddag">Eftermiddag</SelectItem>
-                  <SelectItem value="Flexibel – ni väljer">Flexibel – ni väljer</SelectItem>
-                </SelectContent>
-              </Select>
-              <p className="text-sm text-muted-foreground">Vi bekräftar exakt tid inom en arbetsdag. Avbokning 24 timmar innan är inget problem.</p>
-            </div>
-            <Field id="portkod" label="Portkod / kodlås (om det finns)" inputProps={{ name: "portkod", placeholder: "Portkod" }} />
-            <Field id="floor" label="Våning och hiss" inputProps={{ name: "floor", placeholder: "T.ex. våning 3, hiss finns" }} />
-            <Field id="bathrooms" label="Antal badrum" inputProps={{ name: "bathrooms", inputMode: "numeric", placeholder: "1" }} />
+            <Field id="portkod" label="Portkod / kodlås (om det finns)" help="Påverkar inte priset – allt ingår." inputProps={{ name: "portkod", placeholder: "Portkod" }} />
+            <Field id="floor" label="Våning och hiss" help="Påverkar inte priset." inputProps={{ name: "floor", placeholder: "T.ex. våning 3, hiss finns" }} />
+            <Field id="bathrooms" label="Antal badrum" help="Extra badrum ingår – påverkar inte priset." inputProps={{ name: "bathrooms", inputMode: "numeric", placeholder: "1" }} />
           </div>
           <div className="space-y-2">
             <Label htmlFor="message">Meddelande</Label>
@@ -540,8 +541,16 @@ export default function BookingDetailsCleaning() {
             </p>
           )}
 
-          {/* Submit */}
-          <div className="flex justify-center sm:justify-start pt-4">
+          {/* Submit: honest CTA with price summary adjacent, sticky on mobile */}
+          <div className="sticky bottom-0 z-30 -mx-4 border-t bg-background/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0 sm:py-0 sm:pt-4">
+            <p className="mb-2 text-center text-sm font-semibold sm:text-left">
+              {propertySize ? `${propertySize} kvm · ` : ""}
+              {grandTotal > 0
+                ? `${new Intl.NumberFormat("sv-SE").format(grandTotal)} kr efter RUT · allt ingår`
+                : "Fast pris efter RUT · allt ingår"}
+              {" "}· Inte bindande – vi bekräftar datum och pris först.
+            </p>
+            <div className="flex justify-center sm:justify-start">
             <Button
               type="submit"
               disabled={status.type === "loading"}
@@ -553,9 +562,11 @@ export default function BookingDetailsCleaning() {
                   <span>Skickar...</span>
                 </span>
               ) : (
-                "Skicka bokning – svar inom en arbetsdag"
+                "Skicka förfrågan – inte bindande, svar inom en arbetsdag"
               )}
             </Button>
+            </div>
+            <p className="mt-2 text-center text-xs text-muted-foreground sm:text-left">Kostnadsfri avbokning fram till 24 timmar innan.</p>
           </div>
         </form>
       </div>
@@ -567,6 +578,7 @@ export default function BookingDetailsCleaning() {
 function Field({
   id,
   label,
+  help,
   required,
   type,
   error,
@@ -575,6 +587,7 @@ function Field({
 }: {
   id: string;
   label: string;
+  help?: string;
   required?: boolean;
   type?: React.InputHTMLAttributes<HTMLInputElement>["type"];
   error?: string;
@@ -595,6 +608,7 @@ function Field({
         }`}
         {...inputProps}
       />
+      {help && !error && <p className="text-sm text-muted-foreground">{help}</p>}
       {error && <p className="text-sm text-red-500">{error}</p>}
     </div>
   );

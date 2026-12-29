@@ -24,11 +24,13 @@ export function calculateFlyttstadningPrice(kvm: number): number {
   return Math.max(1750, total);
 }
 
-function tariffBreakdown(kvm: number): string {
-  if (kvm <= 60) return `${kvm} kvm × 35 kr/kvm efter RUT`;
+function tariffBreakdown(kvm: number, withRut: boolean): string {
+  const m = withRut ? 1 : 2;
+  const suffix = withRut ? "efter RUT" : "före RUT";
+  if (kvm <= 60) return `${kvm} kvm × ${35 * m} kr/kvm ${suffix}`;
   if (kvm <= 120)
-    return `60 kvm × 35 kr + ${kvm - 60} kvm × 30 kr efter RUT`;
-  return `60 kvm × 35 kr + 60 kvm × 30 kr + ${kvm - 120} kvm × 28 kr efter RUT`;
+    return `60 kvm × ${35 * m} kr + ${kvm - 60} kvm × ${30 * m} kr ${suffix}`;
+  return `60 kvm × ${35 * m} kr + 60 kvm × ${30 * m} kr + ${kvm - 120} kvm × ${28 * m} kr ${suffix}`;
 }
 
 function clampKvm(value: number): number {
@@ -92,7 +94,7 @@ export default function PriceCalculator({ city }: { city?: string }) {
   };
 
   return (
-    <div className="rounded-2xl border-2 border-[#007a7b]/20 bg-white p-6 shadow-lg sm:p-8">
+    <div className="scroll-mb-28 rounded-2xl border-2 border-[#007a7b]/20 bg-white p-6 pb-24 shadow-lg sm:p-8 lg:pb-8">
       <h2 className="text-2xl font-bold sm:text-3xl">
         Räkna ut ditt pris direkt
         {city ? ` – flyttstädning i ${city}` : ""}
@@ -161,14 +163,15 @@ export default function PriceCalculator({ city }: { city?: string }) {
           {priceFormatter.format(displayPrice)} kr
         </p>
         <p className="mt-2 text-sm sm:text-base">
-          {tariffBreakdown(kvm)}
+          {tariffBreakdown(kvm, withRut)}
           {calculateFlyttstadningPrice(kvm) <= 1750 && kvm * 35 < 1750
-            ? " · Minimipris 1 750 kr gäller"
+            ? ` · Minimipris ${withRut ? "1 750" : "3 500"} kr gäller`
             : ""}
         </p>
         <p className="mt-1 text-xs text-gray-600 sm:text-sm">
-          35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm
-          och 28 kr/kvm däröver. Minimipris 1 750 kr efter RUT.
+          {withRut
+            ? "35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm och 28 kr/kvm däröver. Minimipris 1 750 kr efter RUT."
+            : "70 kr/kvm för de första 60 kvm, därefter 60 kr/kvm upp till 120 kvm och 56 kr/kvm däröver. Minimipris 3 500 kr före RUT."}
         </p>
         <p className="mt-3 font-semibold text-teal-900">Allt ingår i det fasta priset: fönsterputs, persienner, extra badrum/toalett, inglasad dusch, balkong, förråd, garage och städmaterial. Inga tillval, inga dolda avgifter.</p>
         <div className="mt-4 flex justify-center gap-2" role="group" aria-label="Pris med eller utan RUT">
@@ -199,17 +202,11 @@ export default function PriceCalculator({ city }: { city?: string }) {
 
       <div className="mt-8 flex flex-col gap-4 sm:flex-row">
         <Link
-          href={`/boka-flyttstadning?kvm=${kvm}`}
+          href={`/boka-flyttstadning?kvm=${kvm}${city ? `&ort=${encodeURIComponent(city)}` : ""}`}
           onClick={() => fireCalculatorUse(kvm, price, city)}
           className="inline-flex items-center justify-center rounded-full bg-[#007a7b] px-8 py-4 font-bold text-white shadow-lg transition hover:scale-105"
         >
-          Boka – svar inom en arbetsdag · {priceFormatter.format(price)} kr efter RUT
-        </Link>
-        <Link
-          href="/offert"
-          className="inline-flex items-center justify-center rounded-full border-2 border-[#007a7b] px-8 py-4 font-bold text-teal-700 transition hover:scale-105"
-        >
-          Få gratis offert
+          Boka – svar inom en arbetsdag · {priceFormatter.format(displayPrice)} kr {withRut ? "efter RUT" : "före RUT"}
         </Link>
       </div>
       <p className="mt-4 text-sm sm:text-base">
