@@ -101,7 +101,7 @@ const Footer = () => (
           <h4 className="text-2xl font-semibold mb-2">Sociala medier</h4>
           <div className="flex flex-col items-center gap-3 mt-3">
             <Link
-              href="https://www.instagram.com/swediana/"
+              href="https://www.instagram.com/swedianaab/"
               className="flex items-center gap-2 p-2 hover:text-[#00ada1] transition-colors"
               target="_blank"
               rel="noopener noreferrer"
