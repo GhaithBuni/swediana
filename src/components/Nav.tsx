@@ -293,7 +293,11 @@ const Nav = () => {
       className={`
         w-full fixed top-0 z-50 
         transition-all duration-300 ease-in-out
-        bg-gradient-to-r from-[#007a7b] to-teal-600 backdrop-blur-md shadow-lg
+        ${
+          scrolled || pathname !== "/"
+            ? "bg-gradient-to-r from-[#007a7b] to-teal-600 backdrop-blur-md shadow-lg"
+            : "bg-transparent"
+        }
       `}
     >
       <Container>
