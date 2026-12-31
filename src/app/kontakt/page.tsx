@@ -319,7 +319,7 @@ const onSubmit = async (data: KontaktFormValues) => {
                     <div className="flex items-center gap-4">
                       <a
                         aria-label="Instagram"
-                        href="https://www.instagram.com/swediana/"
+                        href="https://www.instagram.com/swedianaab/"
                         className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110"
                       >
                         <Instagram size={20} />
