@@ -553,7 +553,7 @@ export default function Page() {
                   </a>
                   <a
                     aria-label="Facebook"
-                    href="https://www.facebook.com/swediana"
+                    href="https://www.facebook.com/share/1DB4nrMdgr/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110 touch-manipulation"
@@ -562,7 +562,7 @@ export default function Page() {
                   </a>
                   <a
                     aria-label="TikTok"
-                    href="https://www.tiktok.com/@swediana"
+                    href="https://www.tiktok.com/@swedianaab"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110 touch-manipulation"
