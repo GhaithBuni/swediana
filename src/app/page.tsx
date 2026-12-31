@@ -44,15 +44,7 @@ export default function Home() {
       {/* Trust block */}
       <section className="bg-[#007a7b] text-white py-4 px-4">
         <p className="max-w-5xl mx-auto text-center text-sm sm:text-base md:text-lg font-semibold leading-relaxed">
-          ISO 9001 &amp; ISO 14001 · ID06 · F-skatt · Ansvarsförsäkring ·{" "}
-          <a
-            href="https://www.reco.se/swediana-ab"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="underline underline-offset-4 hover:text-[#28ebde]"
-          >
-            4,3/5 på Reco (38 omdömen)
-          </a>
+          Din pålitliga städ- och flyttfirma
         </p>
       </section>
 
