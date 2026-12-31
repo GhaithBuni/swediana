@@ -373,6 +373,8 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
                     locale={sv}
                     showOutsideDays
                     initialFocus
+                    startMonth={new Date()}
+                    endMonth={new Date(new Date().getFullYear() + 1, 11)}
                     modifiers={{
                       locked: (day) => lockedSet.has(ymdFromDate(day)),
                     }}
@@ -381,24 +383,11 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
                         "opacity-40 line-through text-red-500 pointer-events-none",
                     }}
                     classNames={{
-                      caption: "relative flex items-center justify-center py-2 px-10 min-h-10",
+                      month_caption: "relative flex items-center justify-center py-2 px-10 min-h-10",
                       caption_label: "text-sm font-medium",
-                      nav: "absolute inset-x-0 top-0 flex items-center justify-between pointer-events-none",
-                      nav_button:
-                        "h-8 w-8 rounded-md border bg-white hover:bg-accent pointer-events-auto relative z-10",
-                      table: "w-full border-collapse",
-                      head_row:
-                        "grid grid-cols-7 text-xs text-muted-foreground",
-                      head_cell: "py-1 text-center",
-                      row: "grid grid-cols-7 mt-1",
-                      cell: "relative p-0",
-                      day: "h-10 w-10 p-0 mx-auto rounded-md hover:bg-accent aria-selected:opacity-100",
-                      day_selected:
-                        "bg-primary text-primary-foreground hover:bg-primary",
-                      day_today: "font-semibold underline",
-                      day_outside: "text-muted-foreground/50 opacity-60",
-                      day_disabled:
-                        "opacity-40 line-through pointer-events-none",
+                      nav: "absolute inset-x-0 top-0 flex items-center justify-between z-10",
+                      button_previous: "h-8 w-8 flex items-center justify-center rounded-md border bg-white hover:bg-accent pointer-events-auto relative z-10 cursor-pointer",
+                      button_next: "h-8 w-8 flex items-center justify-center rounded-md border bg-white hover:bg-accent pointer-events-auto relative z-10 cursor-pointer",
                     }}
                   />
                 </PopoverContent>
