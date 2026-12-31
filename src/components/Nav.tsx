@@ -109,7 +109,7 @@ const MobileNav = () => {
               alt="Swediana"
               width={150}
               height={52}
-              className="h-8 w-auto"
+              className="h-10 w-auto"
             />
           </Link>
         </SheetHeader>
@@ -313,7 +313,7 @@ const Nav = () => {
               alt="Swediana"
               width={200}
               height={69}
-              className="h-10 md:h-12 w-auto object-contain"
+              className="h-12 md:h-14 w-auto object-contain"
               priority
             />
           </Link>
