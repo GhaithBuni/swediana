@@ -253,7 +253,7 @@ export default function FlyttstadningStockholmPage() {
             besiktningsgaranti. Betala efter utfört arbete.
           </p>
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/boka-flyttstadning" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Boka – svar inom en arbetsdag</Link>
+            <Link href="/boka-flyttstadning" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition">Boka – bekräftas direkt efter BankID</Link>
             <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full border-2 border-white px-8 py-4 font-bold hover:scale-105 transition">Ring 010-808 56 25</a>
           </div>
         </div>
