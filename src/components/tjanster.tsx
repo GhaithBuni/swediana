@@ -240,9 +240,22 @@ export default function Services() {
                       byggstädning och fönsterputs. Fönsterputs ingår i flyttstädningen,
                       med 14 dagars besiktningsgaranti – och du betalar efter utfört arbete.
                     </p>
-                    <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
-                      <Link href="/flyttstadning-uppsala#pris" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-6 py-3 font-bold shadow-lg hover:scale-105 transition">
-                        Räkna ut ditt pris
+                    <div className="mt-6 flex justify-center">
+                      <Link href="/flyttstadning-uppsala#pris">
+                        <motion.div
+                          animate={prefersReducedMotion ? {} : pulseAnimation}
+                          whileHover={{ scale: 1.05 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="inline-flex items-center justify-center gap-2 sm:gap-3 rounded-full bg-[#28ebde] text-gray-900 px-6 sm:px-8 py-3 sm:py-4 font-bold text-sm sm:text-base shadow-lg shadow-[#28ebde]/50 transition-all duration-300 touch-manipulation cursor-pointer"
+                        >
+                          <span>Räkna ut ditt pris</span>
+                          <motion.div
+                            animate={prefersReducedMotion ? {} : { x: [0, 5, 0] }}
+                            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                          >
+                            <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+                          </motion.div>
+                        </motion.div>
                       </Link>
                     </div>
                   </div>
