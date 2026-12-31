@@ -82,8 +82,8 @@ export default function FlyttstadUppsalaPage() {
                 <span className="text-white text-xl">⚡</span>
               </div>
               <div className="text-left">
-                <p className="font-bold text-gray-900">Snabb återkoppling</p>
-                <p className="text-sm text-gray-600">Svar inom 24h</p>
+                <p className="font-bold text-gray-900">Direkt bekräftelse</p>
+                <p className="text-sm text-gray-600">Efter BankID-signering</p>
               </div>
             </div>
             
@@ -138,7 +138,7 @@ export default function FlyttstadUppsalaPage() {
             <div className="grid sm:grid-cols-3 gap-4 mb-8">
               <div className="flex items-start gap-3 text-white">
                 <span className="text-[#95fff8] text-2xl">•</span>
-                <span className="text-lg">Snabb återkoppling</span>
+                <span className="text-lg">Direkt bekräftelse</span>
               </div>
               <div className="flex items-start gap-3 text-white">
                 <span className="text-[#95fff8] text-2xl">•</span>
