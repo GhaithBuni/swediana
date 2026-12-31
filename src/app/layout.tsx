@@ -105,7 +105,7 @@ export default function RootLayout({
               ],
               sameAs: [
                 "https://www.facebook.com/swediana",
-                "https://www.instagram.com/swediana",
+                "https://www.instagram.com/swedianaab",
                 "https://www.tiktok.com/@swediana",
               ],
             }),
