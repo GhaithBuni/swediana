@@ -117,7 +117,7 @@ const BokaFlyttstadningPage = () => {
         <p className="text-sm font-semibold text-teal-800" aria-live="polite">{visible ? "Steg 2 av 2 – dina uppgifter" : "Steg 1 av 2 – yta och postnummer"}</p>
         {sizeInput > 0 && (
           <div className="flex flex-col items-center gap-2">
-            <p className="rounded-full bg-[#e6f7f5] px-5 py-2 font-bold text-[#007a7b]">Ditt fasta pris: {new Intl.NumberFormat("sv-SE").format(calculateFlyttstadningPrice(sizeInput) * (withRut ? 1 : 2))} kr {withRut ? "efter RUT" : "före RUT"} · allt ingår · svar inom en arbetsdag</p>
+            <p className="rounded-full bg-[#e6f7f5] px-5 py-2 font-bold text-[#007a7b]">Ditt fasta pris: {new Intl.NumberFormat("sv-SE").format(calculateFlyttstadningPrice(sizeInput) * (withRut ? 1 : 2))} kr {withRut ? "efter RUT" : "före RUT"} · allt ingår · bekräftas direkt efter BankID</p>
             <div className="flex gap-2" role="group" aria-label="Pris med eller utan RUT">
               <button type="button" onClick={() => setWithRut(true)} aria-pressed={withRut} className={`rounded-full px-4 py-1.5 text-sm font-bold ${withRut ? "bg-[#007a7b] text-white" : "bg-white text-teal-800 border border-teal-700"}`}>Med RUT</button>
               <button type="button" onClick={() => setWithRut(false)} aria-pressed={!withRut} className={`rounded-full px-4 py-1.5 text-sm font-bold ${!withRut ? "bg-[#007a7b] text-white" : "bg-white text-teal-800 border border-teal-700"}`}>Utan RUT</button>
