@@ -183,10 +183,7 @@ export default function Services() {
             custom={index}
             whileHover={prefersReducedMotion ? {} : { y: -8, transition: { duration: 0.3 } }}
           >
-            <Link 
-              href={item.href || "#"}
-              className="group block w-full"
-            >
+            <div className="group block w-full">
               <motion.div 
                 whileTap={{ scale: 0.98 }}
                 className="relative h-full bg-gradient-to-br from-[#0d4d4a] to-[#073532] rounded-xl sm:rounded-2xl p-6 sm:p-8 border border-[#95fff8]/20 hover:border-[#95fff8] transition-all duration-300 hover:shadow-2xl hover:shadow-[#95fff8]/30 active:scale-95"
@@ -233,6 +230,27 @@ export default function Services() {
                   {item.title}
                 </h3>
 
+                {index === 0 && (
+                  <div className="relative z-10 text-center mb-4 sm:mb-6 px-2">
+                    <h1 className="text-white font-bold leading-tight text-2xl sm:text-3xl lg:text-4xl">
+                      Flyttstädning och städning i Uppsala, Stockholm och Knivsta – din pålitliga städ- och flyttfirma
+                    </h1>
+                    <p className="mt-4 text-gray-200 text-sm sm:text-base leading-relaxed">
+                      Flyttstädning från 1 750 kr efter RUT, flytthjälp, företagsstädning,
+                      byggstädning och fönsterputs. Fönsterputs ingår i flyttstädningen,
+                      med 14 dagars besiktningsgaranti – och du betalar efter utfört arbete.
+                    </p>
+                    <div className="mt-6 flex flex-col sm:flex-row justify-center gap-3">
+                      <Link href="/flyttstadning-uppsala#pris" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-6 py-3 font-bold shadow-lg hover:scale-105 transition">
+                        Räkna ut ditt pris
+                      </Link>
+                      <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-6 py-3 font-bold shadow-lg hover:scale-105 transition">
+                        Ring 010-808 56 25
+                      </a>
+                    </div>
+                  </div>
+                )}
+
                 {/* Description */}
                 <p className="text-sm sm:text-base text-gray-300 leading-relaxed text-center mb-4 sm:mb-6 px-2 min-h-[80px] sm:min-h-[100px]">
                   {item.body}
@@ -267,6 +285,7 @@ export default function Services() {
 
                 {/* CTA Button */}
                 <div className="flex justify-center mt-auto pt-2 sm:pt-4">
+                  <Link href={item.href || "#"}>
                   <motion.div 
                     whileHover={{ scale: 1.05, gap: "1rem" }}
                     whileTap={{ scale: 0.95 }}
@@ -280,12 +299,13 @@ export default function Services() {
                       <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
                     </motion.div>
                   </motion.div>
+                  </Link>
                 </div>
 
                 {/* Hover Gradient Effect */}
                 <div className="absolute inset-0 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#95fff8]/0 to-[#95fff8]/0 group-hover:from-[#95fff8]/10 group-hover:to-transparent transition-all duration-300 pointer-events-none"></div>
               </motion.div>
-            </Link>
+            </div>
           </motion.div>
         ))}
       </motion.div>
