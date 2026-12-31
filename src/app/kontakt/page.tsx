@@ -326,14 +326,14 @@ const onSubmit = async (data: KontaktFormValues) => {
                       </a>
                       <a
                         aria-label="Facebook"
-                        href="https://www.facebook.com/swediana"
+                        href="https://www.facebook.com/share/1DB4nrMdgr/"
                         className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110"
                       >
                         <Facebook size={20} />
                       </a>
                       <a
                         aria-label="TikTok"
-                        href="https://www.tiktok.com/@swediana"
+                        href="https://www.tiktok.com/@swedianaab"
                         className="w-10 h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110"
                       >
                         <Music2 size={20} />
