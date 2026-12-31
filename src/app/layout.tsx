@@ -104,9 +104,9 @@ export default function RootLayout({
                 { "@type": "City", name: "Stockholm" },
               ],
               sameAs: [
-                "https://www.facebook.com/swediana",
+                "https://www.facebook.com/share/1DB4nrMdgr/",
                 "https://www.instagram.com/swedianaab",
-                "https://www.tiktok.com/@swediana",
+                "https://www.tiktok.com/@swedianaab",
               ],
             }),
           }}
