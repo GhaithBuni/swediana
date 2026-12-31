@@ -96,7 +96,7 @@ export default function FlyttstadningKnivstaPage() {
               href="/boka-flyttstadning"
               className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-8 py-4 font-bold shadow-lg hover:scale-105 transition"
             >
-              Boka – svar inom en arbetsdag
+              Boka – bekräftas direkt efter BankID
             </Link>
             <a
               href="tel:+46108085625"
@@ -211,7 +211,7 @@ export default function FlyttstadningKnivstaPage() {
             href="/boka-flyttstadning"
             className="inline-flex items-center justify-center rounded-full bg-[#007a7b] text-white px-8 py-4 font-bold shadow-lg hover:scale-105 transition"
           >
-            Boka – svar inom en arbetsdag
+            Boka – bekräftas direkt efter BankID
           </Link>
           <a
             href="tel:+46108085625"
