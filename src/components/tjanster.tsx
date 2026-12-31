@@ -283,7 +283,8 @@ export default function Services() {
                   </div>
                 )}
 
-                {/* CTA Button */}
+                {/* CTA Button (Flyttstädning already has Räkna ut ditt pris above) */}
+                {index !== 0 && (
                 <div className="flex justify-center mt-auto pt-2 sm:pt-4">
                   <Link href={item.href || "#"}>
                   <motion.div 
@@ -301,6 +302,7 @@ export default function Services() {
                   </motion.div>
                   </Link>
                 </div>
+                )}
 
                 {/* Hover Gradient Effect */}
                 <div className="absolute inset-0 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#95fff8]/0 to-[#95fff8]/0 group-hover:from-[#95fff8]/10 group-hover:to-transparent transition-all duration-300 pointer-events-none"></div>
