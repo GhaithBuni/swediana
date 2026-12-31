@@ -544,7 +544,7 @@ export default function Page() {
                 <div className="flex items-center gap-3 sm:gap-4">
                   <a
                     aria-label="Instagram"
-                    href="https://www.instagram.com/swediana/"
+                    href="https://www.instagram.com/swedianaab/"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-slate-800 hover:bg-[#0c8a84] flex items-center justify-center transition-all duration-200 hover:scale-110 touch-manipulation"
