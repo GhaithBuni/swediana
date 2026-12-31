@@ -41,7 +41,7 @@ export default function BookingThanks() {
           </motion.h1>
 
           <p className="mt-2 text-foreground/80">
-            Vi har tagit emot din förfrågan. En bekräftelse med
+            Din bokning är bekräftad. En bekräftelse med
             prisdetaljer skickas till din e-post.
           </p>
         </div>

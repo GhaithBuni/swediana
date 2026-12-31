@@ -276,7 +276,7 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
               resetCleaning();
               // Scrive BankID: backend returns signingUrl when configured.
               const signingUrl = (res as any)?.data?.signingUrl || (res as any)?.signingUrl;
-              if (signingUrl) { setStatus({ type: "success", text: "Bokningen är mottagen! Du skickas nu till signering med BankID…" }); window.location.href = signingUrl; return; }
+              if (signingUrl) { setStatus({ type: "success", text: "Nästan klart! Signera med BankID – sedan är din bokning bekräftad direkt." }); window.location.href = signingUrl; return; }
               router.replace("/bokning-tack");
             } catch (err) {
               // Preserve all entered data; offer retry + callback.
@@ -414,7 +414,7 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
                   <SelectItem value="Flexibel – ni väljer">Flexibel – ni väljer</SelectItem>
                 </SelectContent>
               </Select>
-              <p className="text-sm text-muted-foreground">Tiden är när vi börjar. Flexibel betyder att vi väljer starttid. Vi bekräftar exakt tid inom en arbetsdag. Avbokning 24 timmar innan är inget problem.</p>
+              <p className="text-sm text-muted-foreground">Tiden är när vi börjar. Flexibel betyder att vi väljer starttid. Bokningen bekräftas direkt när du signerat med BankID. Avbokning 24 timmar innan är inget problem.</p>
             </div>
             <Field
               id="pnr"
@@ -484,7 +484,7 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
               <a href="/integritetspolicy" target="_blank" rel="noreferrer" className="font-semibold text-teal-700 underline underline-offset-4">
                 villkoren och integritetspolicyn
               </a>
-              . Bokningen är inte bindande förrän vi bekräftat datum och pris.
+              . Bokningen bekräftas direkt när du signerat med BankID.
             </span>
           </label>
 
@@ -496,7 +496,7 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
               {grandTotal > 0
                 ? `${new Intl.NumberFormat("sv-SE").format(grandTotal * (withRut ? 1 : 2))} kr ${withRut ? "efter RUT" : "före RUT"} · allt ingår`
                 : `Fast pris ${withRut ? "efter RUT" : "före RUT"} · allt ingår`}
-              {" "}· Inte bindande – vi bekräftar datum och pris först.
+              {" "}· Bekräftas direkt efter BankID-signering.
             </p>
             <div className="flex justify-center sm:justify-start">
             <Button
@@ -510,7 +510,7 @@ export default function BookingDetailsCleaning({ withRut = true }: { withRut?: b
                   <span>Skickar...</span>
                 </span>
               ) : (
-                "Skicka förfrågan – inte bindande, svar inom en arbetsdag"
+                "Boka och signera med BankID"
               )}
             </Button>
             </div>
