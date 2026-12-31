@@ -105,10 +105,10 @@ const MobileNav = () => {
         <SheetHeader className="px-6 py-6 border-b border-white/10 flex flex-row items-center justify-between">
           <Link href="/" onClick={() => setIsOpen(false)}>
             <Image
-              src="/logo.svg"
+              src="/logo-white.png"
               alt="Swediana"
               width={150}
-              height={75}
+              height={52}
               className="h-8 w-auto"
             />
           </Link>
@@ -309,10 +309,10 @@ const Nav = () => {
             aria-label="Swediana – Hem"
           >
             <Image
-              src="/logo.svg"
+              src="/logo-white.png"
               alt="Swediana"
               width={200}
-              height={100}
+              height={69}
               className="h-10 md:h-12 w-auto object-contain"
               priority
             />
