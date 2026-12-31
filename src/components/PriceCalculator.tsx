@@ -206,7 +206,7 @@ export default function PriceCalculator({ city }: { city?: string }) {
           onClick={() => fireCalculatorUse(kvm, price, city)}
           className="inline-flex items-center justify-center rounded-full bg-[#007a7b] px-8 py-4 font-bold text-white shadow-lg transition hover:scale-105"
         >
-          Boka – svar inom en arbetsdag · {priceFormatter.format(displayPrice)} kr {withRut ? "efter RUT" : "före RUT"}
+          Boka – bekräftas direkt efter BankID · {priceFormatter.format(displayPrice)} kr {withRut ? "efter RUT" : "före RUT"}
         </Link>
       </div>
       <p className="mt-4 text-sm sm:text-base">
