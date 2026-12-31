@@ -244,9 +244,6 @@ export default function Services() {
                       <Link href="/flyttstadning-uppsala#pris" className="inline-flex items-center justify-center rounded-full bg-[#28ebde] text-gray-900 px-6 py-3 font-bold shadow-lg hover:scale-105 transition">
                         Räkna ut ditt pris
                       </Link>
-                      <a href="tel:+46108085625" className="inline-flex items-center justify-center rounded-full bg-white text-teal-700 px-6 py-3 font-bold shadow-lg hover:scale-105 transition">
-                        Ring 010-808 56 25
-                      </a>
                     </div>
                   </div>
                 )}
