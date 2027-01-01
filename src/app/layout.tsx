@@ -21,7 +21,13 @@ export const metadata: Metadata = {
   keywords: [
     "Swediana",
     "flytthjälp Uppsala",
+    "flyttstädning Uppsala",
     "flyttstäd Uppsala",
+    "flyttstädning pris",
+    "billig flyttstädning Uppsala",
+    "flyttstädning garanti",
+    "flyttstädning checklista",
+    "vad ingår i flyttstädning",
     "byggstäd Uppsala",
     "företagsstädning Uppsala",
     "flyttfirma Uppsala",
