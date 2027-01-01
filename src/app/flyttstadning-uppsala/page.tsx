@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   title: "Flyttstädning Uppsala – fast pris från 1 750 kr efter RUT",
   description:
     "Flyttstädning i Uppsala med fast pris efter RUT, komplett enligt checklista, fönsterputs och städmaterial ingår. 14 dagars besiktningsgaranti. Ring 010-808 56 25.",
+  keywords: ["flyttstädning Uppsala", "flyttstäd Uppsala", "flyttstädning pris", "billig flyttstädning Uppsala", "flyttstädning garanti", "flyttstädning checklista", "vad ingår i flyttstädning", "slutstädning Uppsala"],
   alternates: { canonical: "https://www.swediana.se/flyttstadning-uppsala" },
   openGraph: {
     type: "website",
@@ -54,6 +55,8 @@ const included = [
 const faqs = [
   { q: "Vad kostar flyttstädning i Uppsala?", a: "Priset efter RUT-avdrag räknas kumulativt: 35 kr/kvm för de första 60 kvm, därefter 30 kr/kvm upp till 120 kvm och 28 kr/kvm däröver. Minimipriset är 1 750 kr efter RUT. Exempel: 70 kvm = 2 400 kr och 150 kvm = 4 740 kr efter RUT." },
   { q: "Vad ingår i flyttstädningen?", a: "Allt ingår i det fasta priset: fönsterputs, städmaterial, persienner, extra badrum/toalett, inglasad duschhörna samt städning av balkong, förråd och garage. Inga tillval, inga dolda avgifter – du betalar aldrig mer än det fasta priset (vid kraftig nedsmutsning kan ett tillägg tillkomma, alltid godkänt av dig i förväg)." },
+  { q: "Var kan jag se checklistan för flyttstädningen?", a: "Checklistan för flyttstädning finns längre upp på den här sidan, rum för rum: kök, badrum, sovrum, vardagsrum, hall, fönster och vitvaror. Vi städar enligt checklistan så att bostaden klarar besiktningen, och 14 dagars besiktningsgaranti gäller om något ändå får anmärkning." },
+  { q: "Är er flyttstädning billig jämfört med andra i Uppsala?", a: "Vårt pris är fast och allt ingår – fönsterputs, persienner, extra badrum, balkong, förråd, garage och städmaterial – utan tillval eller dolda avgifter. Därför blir totalpriset ofta lägre än ett lägre startpris där tillägg tillkommer. 70 kvm kostar 2 400 kr efter RUT hos oss." },
   { q: "Ingår fönsterputs?", a: "Ja, fönsterputs ingår i priset för flyttstädning." },
   { q: "Vad innebär besiktningsgarantin?", a: "Garantin gäller i 14 dagar. Om besiktningen får anmärkningar på städningen kommer vi tillbaka och åtgärdar dem utan extra kostnad." },
   { q: "Hur gör jag om besiktningen får anmärkningar?", a: "Kontakta oss inom 14 dagar efter städtillfället, via telefon 010-808 56 25 eller e-post info@swediana.se, och beskriv anmärkningarna. Skicka gärna besiktningsprotokollet om du har ett. Vi bokar då en omstädning och åtgärdar anmärkningarna utan extra kostnad." },
@@ -192,6 +195,21 @@ export default function FlyttstadningUppsalaPage() {
 
           <TrustLine className="mt-8 text-center text-sm sm:text-base font-semibold" />
         </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
+        <h2 className="text-2xl sm:text-4xl font-bold">Billig flyttstädning i Uppsala – fast pris utan dolda tillägg</h2>
+        <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-3xl">
+          Letar du efter billig flyttstädning i Uppsala är totalpriset det som räknas. Hos Swediana
+          ingår allt i det fasta priset från 1 750 kr efter RUT: fönsterputs, persienner, extra
+          badrum och toalett, inglasad dusch, balkong, förråd, garage och städmaterial. Vi städar
+          enligt en tydlig checklista rum för rum, du betalar mot faktura efter utfört arbete och
+          14 dagars besiktningsgaranti ingår alltid. Räkna ut ditt pris direkt i kalkylatorn ovan
+          eller <Link href="/boka-flyttstadning" className="font-semibold text-teal-700 underline underline-offset-4">boka flyttstädning</Link> – bokningen bekräftas direkt efter BankID-signering.
+        </p>
+        <p className="mt-4 text-base sm:text-lg leading-relaxed max-w-3xl">
+          Vi utför även flyttstädning i <Link href="/flyttstadning-knivsta" className="font-semibold text-teal-700 underline underline-offset-4">Knivsta</Link> och <Link href="/flyttstadning-stockholm" className="font-semibold text-teal-700 underline underline-offset-4">Stockholm</Link> med samma fasta pris, checklista och besiktningsgaranti.
+        </p>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-14">
